@@ -1,0 +1,774 @@
+{
+  "Logging": {
+    "Enabled": true,
+    "MinimumLevel": "Information",
+    "Mode": "File",
+    "File": {
+      "Path": "%USERPROFILE%\\Documents\\Logs",
+      "FileName": "IAMENGINE-{yyyyMMdd}.log"
+    },
+    "EventLog": {
+      "LogName": "Application",
+      "Source": "IAMENGINE",
+      "EventIdInformation": 1000,
+      "EventIdWarning": 2000,
+      "EventIdError": 3000
+    }
+  },
+
+  "Default": {
+  "ActiveDirectory": {
+    "DefaultOU": "OU=Utilisateurs,DC=entreprise,DC=local",
+
+    "PasswordPolicy": {
+      "EntropyBits": 128
+    },
+
+    "Parameters": {
+
+      "Name": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Template",
+          "Template": "{Prenom} {Nom}",
+          "Transforms": []
+        }
+      },
+
+      "GivenName": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Field",
+          "Field": "Prenom",
+          "Transforms": []
+        }
+      },
+
+      "Surname": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Field",
+          "Field": "Nom",
+          "Transforms": []
+        }
+      },
+
+      "DisplayName": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Field",
+          "Field": "DisplayName",
+          "Transforms": []
+        }
+      },
+
+      "SamAccountName": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Template",
+          "Template": "n-{Prenom:2}{Nom}",
+          "Transforms": [ "RemoveDiacritics", "ToLower", "RemoveSpaces", "RemoveSpecialChars" ]
+        }
+      },
+
+      "UserPrincipalName": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Template",
+          "Template": "{Prenom}.{Nom}@entreprise.local",
+          "Transforms": [ "RemoveDiacritics", "ToLower", "RemoveSpaces" ]
+        }
+      },
+
+      "EmailAddress": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Field",
+          "Field": "Email",
+          "Transforms": []
+        }
+      },
+
+      "EmployeeID": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Field",
+          "Field": "IdentifiantRH",
+          "Transforms": []
+        }
+      },
+
+      "Department": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Field",
+          "Field": "NomEquipe",
+          "Transforms": []
+        }
+      },
+
+      "Enabled": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Conditional",
+          "Condition": {
+            "Field": "StatutRH",
+            "Operator": "Equals",
+            "Value": "Actif"
+          },
+          "TrueValue": true,
+          "FalseValue": false
+        }
+      },
+
+      "AccountExpirationDate": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Field",
+          "Field": "DateFin",
+          "Transforms": []
+        }
+      },
+
+      "Description": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Template",
+          "Template": "Compte créé par IAMENGINE — RH: {IdentifiantRH}",
+          "Transforms": []
+        }
+      },
+
+      "ChangePasswordAtLogon": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Static",
+          "Value": true
+        }
+      },
+
+      "AccountNotDelegated": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Static",
+          "Value": true
+        }
+      },
+
+      "SmartcardLogonRequired": {
+        "Enabled": false,
+        "ValueRule": {
+          "Type": "Static",
+          "Value": false
+        }
+      },
+
+      "CompoundIdentitySupported": {
+        "Enabled": false,
+        "ValueRule": {
+          "Type": "Static",
+          "Value": false
+        }
+      },
+
+      "KerberosEncryptionType": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Static",
+          "Value": "AES256"
+        }
+      },
+
+      "AuthenticationPolicy": {
+        "Enabled": false,
+        "ValueRule": {
+          "Type": "Static",
+          "Value": "MyAuthPolicy"
+        }
+      },
+
+      "AuthenticationPolicySilo": {
+        "Enabled": false,
+        "ValueRule": {
+          "Type": "Static",
+          "Value": "MyAuthPolicySilo"
+        }
+      }
+
+    },
+
+    "OtherAttributes": {
+
+      "telephoneNumber": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Field",
+          "Field": "Telephone",
+          "Transforms": []
+        }
+      },
+
+      "mobile": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Field",
+          "Field": "Portable",
+          "Transforms": []
+        }
+      },
+
+      "extensionAttribute1": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Static",
+          "Value": "IAMENGINE"
+        }
+      },
+
+      "extensionAttribute2": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Field",
+          "Field": "IdentifiantRH",
+          "Transforms": []
+        }
+      },
+
+      "info": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Template",
+          "Template": "Provisioned by IAMENGINE — RH: {IdentifiantRH} — Team: {NomEquipe}",
+          "Transforms": []
+        }
+      }
+
+    },
+          "ADGroupMember": {
+        "Enabled": true,
+        "Behavior": "add",
+        "Membership": [
+          {
+            "ValueRule": {
+              "Type": "Static",
+              "Value": "GRP-UTILISATEURS-STANDARD"
+            }
+          },
+          {
+            "ValueRule": {
+              "Type": "Template",
+              "Template": "GRP-{NomEquipe}",
+              "Transforms": [ "RemoveDiacritics", "ToUpper", "RemoveSpaces" ]
+            }
+          },
+          {
+            "ValueRule": {
+              "Type": "Conditional",
+              "Condition": { "Field": "StatutRH", "Operator": "Equals", "Value": "Actif" },
+              "TrueValue": "GRP-COMPTES-ACTIFS",
+              "FalseValue": null
+            }
+          }
+        ]
+      }
+
+  }
+  },
+    "Admin0": {
+  "ActiveDirectory": {
+    "DefaultOU": "OU=Administrateurs,DC=entreprise,DC=local",
+
+    "PasswordPolicy": {
+      "EntropyBits": 128
+    },
+
+    "Parameters": {
+
+      "Name": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Template",
+          "Template": "{Prenom} {Nom}",
+          "Transforms": []
+        }
+      },
+
+      "GivenName": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Field",
+          "Field": "Prenom",
+          "Transforms": []
+        }
+      },
+
+      "Surname": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Field",
+          "Field": "Nom",
+          "Transforms": []
+        }
+      },
+
+      "DisplayName": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Field",
+          "Field": "DisplayName",
+          "Transforms": []
+        }
+      },
+
+      "SamAccountName": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Template",
+          "Template": "adm-{Prenom:2}{Nom}",
+          "Transforms": [ "RemoveDiacritics", "ToLower", "RemoveSpaces", "RemoveSpecialChars" ]
+        }
+      },
+
+      "UserPrincipalName": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Template",
+          "Template": "adm-{Prenom}.{Nom}@entreprise.local",
+          "Transforms": [ "RemoveDiacritics", "ToLower", "RemoveSpaces" ]
+        }
+      },
+
+      "EmailAddress": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Field",
+          "Field": "Email",
+          "Transforms": []
+        }
+      },
+
+      "EmployeeID": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Field",
+          "Field": "IdentifiantRH",
+          "Transforms": []
+        }
+      },
+
+      "Department": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Field",
+          "Field": "NomEquipe",
+          "Transforms": []
+        }
+      },
+
+      "Enabled": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Conditional",
+          "Condition": {
+            "Field": "StatutRH",
+            "Operator": "Equals",
+            "Value": "Actif"
+          },
+          "TrueValue": true,
+          "FalseValue": false
+        }
+      },
+
+      "AccountExpirationDate": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Field",
+          "Field": "DateFin",
+          "Transforms": []
+        }
+      },
+
+      "Description": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Template",
+          "Template": "Compte créé par IAMENGINE — RH: {IdentifiantRH}",
+          "Transforms": []
+        }
+      },
+
+      "ChangePasswordAtLogon": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Static",
+          "Value": true
+        }
+      },
+
+      "AccountNotDelegated": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Static",
+          "Value": true
+        }
+      },
+
+      "SmartcardLogonRequired": {
+        "Enabled": false,
+        "ValueRule": {
+          "Type": "Static",
+          "Value": false
+        }
+      },
+
+      "CompoundIdentitySupported": {
+        "Enabled": false,
+        "ValueRule": {
+          "Type": "Static",
+          "Value": false
+        }
+      },
+
+      "KerberosEncryptionType": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Static",
+          "Value": "AES256"
+        }
+      },
+
+      "AuthenticationPolicy": {
+        "Enabled": false,
+        "ValueRule": {
+          "Type": "Static",
+          "Value": "MyAuthPolicy"
+        }
+      },
+
+      "AuthenticationPolicySilo": {
+        "Enabled": false,
+        "ValueRule": {
+          "Type": "Static",
+          "Value": "MyAuthPolicySilo"
+        }
+      }
+
+    },
+
+    "OtherAttributes": {
+
+      "telephoneNumber": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Field",
+          "Field": "Telephone",
+          "Transforms": []
+        }
+      },
+
+      "mobile": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Field",
+          "Field": "Portable",
+          "Transforms": []
+        }
+      },
+
+      "extensionAttribute1": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Static",
+          "Value": "IAMENGINE"
+        }
+      },
+
+      "extensionAttribute2": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Field",
+          "Field": "IdentifiantRH",
+          "Transforms": []
+        }
+      },
+
+      "info": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Template",
+          "Template": "Provisioned by IAMENGINE — RH: {IdentifiantRH} — Team: {NomEquipe}",
+          "Transforms": []
+        }
+      }
+
+    },
+         "ADGroupMember": {
+        "Enabled": true,
+        "Behavior": "add",
+        "Membership": [
+          {
+            "ValueRule": {
+              "Type": "Static",
+              "Value": "GRP-ADMINISTRATEURS-TIER1"
+            }
+          },
+          {
+            "ValueRule": {
+              "Type": "Static",
+              "Value": "GRP-ACCES-PRIVILEGED"
+            }
+          }
+        ]
+      }
+
+  }
+  },
+    "Admin1": {
+  "ActiveDirectory": {
+    "DefaultOU": "OU=SuperAdministrateurs,DC=entreprise,DC=local",
+
+    "PasswordPolicy": {
+      "EntropyBits": 128
+    },
+
+    "Parameters": {
+
+      "Name": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Template",
+          "Template": "{Prenom} {Nom}",
+          "Transforms": []
+        }
+      },
+
+      "GivenName": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Field",
+          "Field": "Prenom",
+          "Transforms": []
+        }
+      },
+
+      "Surname": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Field",
+          "Field": "Nom",
+          "Transforms": []
+        }
+      },
+
+      "DisplayName": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Field",
+          "Field": "DisplayName",
+          "Transforms": []
+        }
+      },
+
+      "SamAccountName": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Template",
+          "Template": "sadm-{Prenom:2}{Nom}",
+          "Transforms": [ "RemoveDiacritics", "ToLower", "RemoveSpaces", "RemoveSpecialChars" ]
+        }
+      },
+
+      "UserPrincipalName": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Template",
+          "Template": "sadm-{Prenom}.{Nom}@entreprise.local",
+          "Transforms": [ "RemoveDiacritics", "ToLower", "RemoveSpaces" ]
+        }
+      },
+
+      "EmailAddress": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Field",
+          "Field": "Email",
+          "Transforms": []
+        }
+      },
+
+      "EmployeeID": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Field",
+          "Field": "IdentifiantRH",
+          "Transforms": []
+        }
+      },
+
+      "Department": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Field",
+          "Field": "NomEquipe",
+          "Transforms": []
+        }
+      },
+
+      "Enabled": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Conditional",
+          "Condition": {
+            "Field": "StatutRH",
+            "Operator": "Equals",
+            "Value": "Actif"
+          },
+          "TrueValue": true,
+          "FalseValue": false
+        }
+      },
+
+      "AccountExpirationDate": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Field",
+          "Field": "DateFin",
+          "Transforms": []
+        }
+      },
+
+      "Description": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Template",
+          "Template": "Compte créé par IAMENGINE — RH: {IdentifiantRH}",
+          "Transforms": []
+        }
+      },
+
+      "ChangePasswordAtLogon": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Static",
+          "Value": true
+        }
+      },
+
+      "AccountNotDelegated": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Static",
+          "Value": true
+        }
+      },
+
+      "SmartcardLogonRequired": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Static",
+          "Value": true
+        }
+      },
+
+      "CompoundIdentitySupported": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Static",
+          "Value": true
+        }
+      },
+
+      "KerberosEncryptionType": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Static",
+          "Value": "AES256"
+        }
+      },
+
+      "AuthenticationPolicy": {
+        "Enabled": false,
+        "ValueRule": {
+          "Type": "Static",
+          "Value": "MyAuthPolicy"
+        }
+      },
+
+      "AuthenticationPolicySilo": {
+        "Enabled": false,
+        "ValueRule": {
+          "Type": "Static",
+          "Value": "MyAuthPolicySilo"
+        }
+      }
+
+    },
+
+    "OtherAttributes": {
+
+      "telephoneNumber": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Field",
+          "Field": "Telephone",
+          "Transforms": []
+        }
+      },
+
+      "mobile": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Field",
+          "Field": "Portable",
+          "Transforms": []
+        }
+      },
+
+      "extensionAttribute1": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Static",
+          "Value": "IAMENGINE"
+        }
+      },
+
+      "extensionAttribute2": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Field",
+          "Field": "IdentifiantRH",
+          "Transforms": []
+        }
+      },
+
+      "info": {
+        "Enabled": true,
+        "ValueRule": {
+          "Type": "Template",
+          "Template": "Provisioned by IAMENGINE — RH: {IdentifiantRH} — Team: {NomEquipe}",
+          "Transforms": []
+        }
+      }
+
+    },
+     "ADGroupMember": {
+        "Enabled": true,
+        "Behavior": "replace",
+        "Membership": [
+          {
+            "ValueRule": {
+              "Type": "Static",
+              "Value": "GRP-SUPER-ADMINISTRATEURS"
+            }
+          },
+          {
+            "ValueRule": {
+              "Type": "Static",
+              "Value": "GRP-ACCES-TIER0"
+            }
+          }
+        ]
+      }
+  }
+  }
+}

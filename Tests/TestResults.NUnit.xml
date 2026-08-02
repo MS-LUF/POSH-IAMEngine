@@ -1,0 +1,354 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<test-results xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="nunit_schema_2.5.xsd" name="Pester" total="71" errors="0" failures="10" not-run="0" inconclusive="0" ignored="0" skipped="0" invalid="0" date="2026-08-02" time="22:43:57">
+  <environment clr-version="4.0.30319.42000" user-domain="SHADOW-P40KSB9L" cwd="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE" platform="Microsoft Windows 11 Home|C:\WINDOWS|\Device\Harddisk0\Partition4" machine-name="SHADOW-P40KSB9L" nunit-version="2.5.8.0" os-version="10.0.26200" user="Shadow" />
+  <culture-info current-culture="en-US" current-uiculture="en-US" />
+  <test-suite type="TestFixture" name="Pester" executed="True" result="Failure" success="False" time="4.2127" asserts="0" description="Pester">
+    <results>
+      <test-suite type="TestFixture" name="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\ConvertTo-IAMNoDiacritics.Tests.ps1" executed="True" result="Failure" success="False" time="1.0481" asserts="0" description="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\ConvertTo-IAMNoDiacritics.Tests.ps1">
+        <results>
+          <test-suite type="TestFixture" name="ConvertTo-IAMNoDiacritics" executed="True" result="Failure" success="False" time="0.4752" asserts="0" description="ConvertTo-IAMNoDiacritics">
+            <results>
+              <test-suite type="TestFixture" name="ConvertTo-IAMNoDiacritics.Removing common accents" executed="True" result="Failure" success="False" time="0.3566" asserts="0" description="ConvertTo-IAMNoDiacritics.Removing common accents">
+                <results>
+                  <test-case description="Removes the acute accent: Ã© -&gt; e" name="ConvertTo-IAMNoDiacritics.Removing common accents.Removes the acute accent: Ã© -&gt; e" time="0.2327" asserts="0" success="False" result="Failure" executed="True">
+                    <failure>
+                      <message>Expected strings to be the same, but they were different.
+Expected length: 8
+Actual length:   10
+Strings differ at index 0.
+Expected: 'elephant'
+But was:  'A©lA©phant'
+           ^</message>
+                      <stack-trace>at ConvertTo-IAMNoDiacritics -String 'Ã©lÃ©phant' | Should -Be 'elephant', C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\ConvertTo-IAMNoDiacritics.Tests.ps1:9
+at &lt;ScriptBlock&gt;, C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\ConvertTo-IAMNoDiacritics.Tests.ps1:9</stack-trace>
+                    </failure>
+                  </test-case>
+                  <test-case description="Removes the grave accent: Ã  -&gt; a" name="ConvertTo-IAMNoDiacritics.Removing common accents.Removes the grave accent: Ã  -&gt; a" time="0.0109" asserts="0" success="False" result="Failure" executed="True">
+                    <failure>
+                      <message>Expected strings to be the same, but they were different.
+Expected length: 1
+Actual length:   2
+Strings differ at index 1.
+Expected: 'a'
+But was:  'A '
+           -^</message>
+                      <stack-trace>at ConvertTo-IAMNoDiacritics -String 'Ã ' | Should -Be 'a', C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\ConvertTo-IAMNoDiacritics.Tests.ps1:13
+at &lt;ScriptBlock&gt;, C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\ConvertTo-IAMNoDiacritics.Tests.ps1:13</stack-trace>
+                    </failure>
+                  </test-case>
+                  <test-case description="Removes the umlaut: Ã¼ -&gt; u" name="ConvertTo-IAMNoDiacritics.Removing common accents.Removes the umlaut: Ã¼ -&gt; u" time="0.0083" asserts="0" success="False" result="Failure" executed="True">
+                    <failure>
+                      <message>Expected strings to be the same, but they were different.
+Expected length: 4
+Actual length:   5
+Strings differ at index 0.
+Expected: 'uber'
+But was:  'A¼ber'
+           ^</message>
+                      <stack-trace>at ConvertTo-IAMNoDiacritics -String 'Ã¼ber' | Should -Be 'uber', C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\ConvertTo-IAMNoDiacritics.Tests.ps1:17
+at &lt;ScriptBlock&gt;, C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\ConvertTo-IAMNoDiacritics.Tests.ps1:17</stack-trace>
+                    </failure>
+                  </test-case>
+                  <test-case description="Removes the cedilla: Ã§ -&gt; c" name="ConvertTo-IAMNoDiacritics.Removing common accents.Removes the cedilla: Ã§ -&gt; c" time="0.0082" asserts="0" success="False" result="Failure" executed="True">
+                    <failure>
+                      <message>Expected strings to be the same, but they were different.
+Expected length: 5
+Actual length:   6
+Strings differ at index 2.
+Expected: 'facon'
+But was:  'faA§on'
+           --^</message>
+                      <stack-trace>at ConvertTo-IAMNoDiacritics -String 'faÃ§on' | Should -Be 'facon', C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\ConvertTo-IAMNoDiacritics.Tests.ps1:21
+at &lt;ScriptBlock&gt;, C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\ConvertTo-IAMNoDiacritics.Tests.ps1:21</stack-trace>
+                    </failure>
+                  </test-case>
+                  <test-case description="Removes the tilde: Ã± -&gt; n" name="ConvertTo-IAMNoDiacritics.Removing common accents.Removes the tilde: Ã± -&gt; n" time="0.0095" asserts="0" success="False" result="Failure" executed="True">
+                    <failure>
+                      <message>Expected strings to be the same, but they were different.
+Expected length: 5
+Actual length:   6
+Strings differ at index 2.
+Expected: 'senor'
+But was:  'seA±or'
+           --^</message>
+                      <stack-trace>at ConvertTo-IAMNoDiacritics -String 'seÃ±or' | Should -Be 'senor', C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\ConvertTo-IAMNoDiacritics.Tests.ps1:25
+at &lt;ScriptBlock&gt;, C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\ConvertTo-IAMNoDiacritics.Tests.ps1:25</stack-trace>
+                    </failure>
+                  </test-case>
+                  <test-case description="Removes the umlaut on e: Ã« -&gt; e" name="ConvertTo-IAMNoDiacritics.Removing common accents.Removes the umlaut on e: Ã« -&gt; e" time="0.0114" asserts="0" success="False" result="Failure" executed="True">
+                    <failure>
+                      <message>Expected strings to be the same, but they were different.
+Expected length: 4
+Actual length:   5
+Strings differ at index 2.
+Expected: 'Noel'
+But was:  'NoA«l'
+           --^</message>
+                      <stack-trace>at ConvertTo-IAMNoDiacritics -String 'NoÃ«l' | Should -Be 'Noel', C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\ConvertTo-IAMNoDiacritics.Tests.ps1:29
+at &lt;ScriptBlock&gt;, C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\ConvertTo-IAMNoDiacritics.Tests.ps1:29</stack-trace>
+                    </failure>
+                  </test-case>
+                  <test-case description="Handles a string with several types of diacritics" name="ConvertTo-IAMNoDiacritics.Removing common accents.Handles a string with several types of diacritics" time="0.0097" asserts="0" success="False" result="Failure" executed="True">
+                    <failure>
+                      <message>Expected strings to be the same, but they were different.
+Expected length: 13
+Actual length:   15
+Strings differ at index 0.
+Expected: 'Elodie Perier'
+But was:  'A‰lodie PA©rier'
+           ^</message>
+                      <stack-trace>at ConvertTo-IAMNoDiacritics -String 'Ã‰lodie PÃ©rier' | Should -Be 'Elodie Perier', C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\ConvertTo-IAMNoDiacritics.Tests.ps1:33
+at &lt;ScriptBlock&gt;, C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\ConvertTo-IAMNoDiacritics.Tests.ps1:33</stack-trace>
+                    </failure>
+                  </test-case>
+                  <test-case description="Handles a string with a circumflex accent: Ã¢ -&gt; a" name="ConvertTo-IAMNoDiacritics.Removing common accents.Handles a string with a circumflex accent: Ã¢ -&gt; a" time="0.0118" asserts="0" success="False" result="Failure" executed="True">
+                    <failure>
+                      <message>Expected strings to be the same, but they were different.
+Expected length: 7
+Actual length:   8
+Strings differ at index 3.
+Expected: 'chateau'
+But was:  'chA¢teau'
+           ---^</message>
+                      <stack-trace>at ConvertTo-IAMNoDiacritics -String 'chÃ¢teau' | Should -Be 'chateau', C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\ConvertTo-IAMNoDiacritics.Tests.ps1:37
+at &lt;ScriptBlock&gt;, C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\ConvertTo-IAMNoDiacritics.Tests.ps1:37</stack-trace>
+                    </failure>
+                  </test-case>
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="ConvertTo-IAMNoDiacritics.Strings without diacritics" executed="True" result="Success" success="True" time="0.4555" asserts="0" description="ConvertTo-IAMNoDiacritics.Strings without diacritics">
+                <results>
+                  <test-case description="Leaves an ASCII string unchanged" name="ConvertTo-IAMNoDiacritics.Strings without diacritics.Leaves an ASCII string unchanged" time="0.0126" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Leaves digits and special characters unchanged" name="ConvertTo-IAMNoDiacritics.Strings without diacritics.Leaves digits and special characters unchanged" time="0.0068" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Returns an unchanged empty string" name="ConvertTo-IAMNoDiacritics.Strings without diacritics.Returns an unchanged empty string" time="0.0049" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Preserves case" name="ConvertTo-IAMNoDiacritics.Strings without diacritics.Preserves case" time="0.0656" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+            </results>
+          </test-suite>
+        </results>
+      </test-suite>
+      <test-suite type="TestFixture" name="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\Invoke-IAMValueRule.Tests.ps1" executed="True" result="Success" success="True" time="0.3491" asserts="0" description="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\Invoke-IAMValueRule.Tests.ps1">
+        <results>
+          <test-suite type="TestFixture" name="Invoke-IAMValueRule" executed="True" result="Success" success="True" time="0.1312" asserts="0" description="Invoke-IAMValueRule">
+            <results>
+              <test-suite type="TestFixture" name="Invoke-IAMValueRule.Field type" executed="True" result="Success" success="True" time="0.0568" asserts="0" description="Invoke-IAMValueRule.Field type">
+                <results>
+                  <test-case description="Returns the direct value of the CSV field" name="Invoke-IAMValueRule.Field type.Returns the direct value of the CSV field" time="0.021" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Throws an exception if the Field property is missing" name="Invoke-IAMValueRule.Field type.Throws an exception if the Field property is missing" time="0.0312" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Invoke-IAMValueRule.Template type" executed="True" result="Success" success="True" time="0.0862" asserts="0" description="Invoke-IAMValueRule.Template type">
+                <results>
+                  <test-case description="Resolves a multi-field template" name="Invoke-IAMValueRule.Template type.Resolves a multi-field template" time="0.0173" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Throws an exception if the Template property is missing" name="Invoke-IAMValueRule.Template type.Throws an exception if the Template property is missing" time="0.0074" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Invoke-IAMValueRule.Static type" executed="True" result="Success" success="True" time="0.1265" asserts="0" description="Invoke-IAMValueRule.Static type">
+                <results>
+                  <test-case description="Returns a string value" name="Invoke-IAMValueRule.Static type.Returns a string value" time="0.0096" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Returns a boolean value" name="Invoke-IAMValueRule.Static type.Returns a boolean value" time="0.008" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Returns $null if Value is $null" name="Invoke-IAMValueRule.Static type.Returns $null if Value is $null" time="0.0177" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+            </results>
+          </test-suite>
+        </results>
+      </test-suite>
+      <test-suite type="TestFixture" name="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\Resolve-IAMConfigProfiles.Tests.ps1" executed="True" result="Success" success="True" time="0.3171" asserts="0" description="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\Resolve-IAMConfigProfiles.Tests.ps1">
+        <results>
+          <test-suite type="TestFixture" name="Resolve-IAMConfigProfiles" executed="True" result="Success" success="True" time="0.1757" asserts="0" description="Resolve-IAMConfigProfiles">
+            <results>
+              <test-suite type="TestFixture" name="Resolve-IAMConfigProfiles.Simple format â€” ActiveDirectory key at the root level" executed="True" result="Success" success="True" time="0.0908" asserts="0" description="Resolve-IAMConfigProfiles.Simple format â€” ActiveDirectory key at the root level">
+                <results>
+                  <test-case description="Returns a hashtable object" name="Resolve-IAMConfigProfiles.Simple format â€” ActiveDirectory key at the root level.Returns a hashtable object" time="0.0339" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="The hashtable contains a Default entry" name="Resolve-IAMConfigProfiles.Simple format â€” ActiveDirectory key at the root level.The hashtable contains a Default entry" time="0.0065" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="The Default profile contains the original ActiveDirectory section" name="Resolve-IAMConfigProfiles.Simple format â€” ActiveDirectory key at the root level.The Default profile contains the original ActiveDirectory section" time="0.0119" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Resolve-IAMConfigProfiles.Multi-profile format â€” named keys at the root level" executed="True" result="Success" success="True" time="0.1277" asserts="0" description="Resolve-IAMConfigProfiles.Multi-profile format â€” named keys at the root level">
+                <results>
+                  <test-case description="Returns a hashtable with as many entries as valid profiles" name="Resolve-IAMConfigProfiles.Multi-profile format â€” named keys at the root level.Returns a hashtable with as many entries as valid profiles" time="0.0166" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="All profile names are present in the hashtable" name="Resolve-IAMConfigProfiles.Multi-profile format â€” named keys at the root level.All profile names are present in the hashtable" time="0.0055" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Each profile exposes its own ActiveDirectory section" name="Resolve-IAMConfigProfiles.Multi-profile format â€” named keys at the root level.Each profile exposes its own ActiveDirectory section" time="0.0063" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Resolve-IAMConfigProfiles.Invalid config â€” no profile with an ActiveDirectory section" executed="True" result="Success" success="True" time="0.144" asserts="0" description="Resolve-IAMConfigProfiles.Invalid config â€” no profile with an ActiveDirectory section">
+                <results>
+                  <test-case description="Throws an exception if no valid profile is found" name="Resolve-IAMConfigProfiles.Invalid config â€” no profile with an ActiveDirectory section.Throws an exception if no valid profile is found" time="0.0108" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Resolve-IAMConfigProfiles.Multi-profile format â€” profile without ActiveDirectory is skipped" executed="True" result="Success" success="True" time="0.1571" asserts="0" description="Resolve-IAMConfigProfiles.Multi-profile format â€” profile without ActiveDirectory is skipped">
+                <results>
+                  <test-case description="Skips profiles lacking an ActiveDirectory section" name="Resolve-IAMConfigProfiles.Multi-profile format â€” profile without ActiveDirectory is skipped.Skips profiles lacking an ActiveDirectory section" time="0.0086" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Resolve-IAMConfigProfiles.Case-insensitivity of profile keys" executed="True" result="Success" success="True" time="0.1701" asserts="0" description="Resolve-IAMConfigProfiles.Case-insensitivity of profile keys">
+                <results>
+                  <test-case description="ContainsKey is case-insensitive" name="Resolve-IAMConfigProfiles.Case-insensitivity of profile keys.ContainsKey is case-insensitive" time="0.0085" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+            </results>
+          </test-suite>
+        </results>
+      </test-suite>
+      <test-suite type="TestFixture" name="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\Resolve-IAMTemplate.Tests.ps1" executed="True" result="Success" success="True" time="0.4107" asserts="0" description="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\Resolve-IAMTemplate.Tests.ps1">
+        <results>
+          <test-suite type="TestFixture" name="Resolve-IAMTemplate" executed="True" result="Success" success="True" time="0.1781" asserts="0" description="Resolve-IAMTemplate">
+            <results>
+              <test-suite type="TestFixture" name="Resolve-IAMTemplate.Token {Field} â€” full value" executed="True" result="Success" success="True" time="0.063" asserts="0" description="Resolve-IAMTemplate.Token {Field} â€” full value">
+                <results>
+                  <test-case description="Substitutes a simple token" name="Resolve-IAMTemplate.Token {Field} â€” full value.Substitutes a simple token" time="0.019" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Substitutes several tokens in the same template" name="Resolve-IAMTemplate.Token {Field} â€” full value.Substitutes several tokens in the same template" time="0.0058" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Preserves literal text around tokens" name="Resolve-IAMTemplate.Token {Field} â€” full value.Preserves literal text around tokens" time="0.0074" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Returns an empty string for a missing field" name="Resolve-IAMTemplate.Token {Field} â€” full value.Returns an empty string for a missing field" time="0.0051" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Returns an empty string for an empty field" name="Resolve-IAMTemplate.Token {Field} â€” full value.Returns an empty string for an empty field" time="0.0186" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Resolve-IAMTemplate.Token {Field:N} â€” first N characters" executed="True" result="Success" success="True" time="0.1212" asserts="0" description="Resolve-IAMTemplate.Token {Field:N} â€” first N characters">
+                <results>
+                  <test-case description="Returns the first 2 characters" name="Resolve-IAMTemplate.Token {Field:N} â€” first N characters.Returns the first 2 characters" time="0.0146" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Returns the first 1 character" name="Resolve-IAMTemplate.Token {Field:N} â€” first N characters.Returns the first 1 character" time="0.0115" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Returns the full value if N &gt;= field length" name="Resolve-IAMTemplate.Token {Field:N} â€” first N characters.Returns the full value if N &gt;= field length" time="0.0073" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Returns an empty string if N = 0" name="Resolve-IAMTemplate.Token {Field:N} â€” first N characters.Returns an empty string if N = 0" time="0.007" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Combines a short token and a full token" name="Resolve-IAMTemplate.Token {Field:N} â€” first N characters.Combines a short token and a full token" time="0.0071" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Resolve-IAMTemplate.Token {Field:Start:Length} â€” substring" executed="True" result="Success" success="True" time="0.1718" asserts="0" description="Resolve-IAMTemplate.Token {Field:Start:Length} â€” substring">
+                <results>
+                  <test-case description="Extracts a substring starting at index 0" name="Resolve-IAMTemplate.Token {Field:Start:Length} â€” substring.Extracts a substring starting at index 0" time="0.0121" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Extracts a substring starting at a non-zero index" name="Resolve-IAMTemplate.Token {Field:Start:Length} â€” substring.Extracts a substring starting at a non-zero index" time="0.0074" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Truncates if Length exceeds the end of the string" name="Resolve-IAMTemplate.Token {Field:Start:Length} â€” substring.Truncates if Length exceeds the end of the string" time="0.0076" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Returns an empty string if Start &gt;= field length" name="Resolve-IAMTemplate.Token {Field:Start:Length} â€” substring.Returns an empty string if Start &gt;= field length" time="0.0156" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+            </results>
+          </test-suite>
+        </results>
+      </test-suite>
+      <test-suite type="TestFixture" name="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\Test-IAMEventLogSourceExists.Tests.ps1" executed="True" result="Failure" success="False" time="0.1551" asserts="0" description="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\Test-IAMEventLogSourceExists.Tests.ps1">
+        <results>
+          <test-suite type="TestFixture" name="Test-IAMEventLogSourceExists" executed="True" result="Failure" success="False" time="0.0345" asserts="0" description="Test-IAMEventLogSourceExists">
+            <results>
+              <test-case description="Returns $false for a source name that is not registered" name="Test-IAMEventLogSourceExists.Returns $false for a source name that is not registered" time="0.0232" asserts="0" success="False" result="Failure" executed="True">
+                <failure>
+                  <message>SecurityException: The source was not found, but some or all event logs could not be searched.  Inaccessible logs: Security.
+MethodInvocationException: Exception calling "SourceExists" with "1" argument(s): "The source was not found, but some or all event logs could not be searched.  Inaccessible logs: Security."</message>
+                  <stack-trace>at Test-IAMEventLogSourceExists, C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Private\Test-IAMEventLogSourceExists.ps1:18
+at &lt;ScriptBlock&gt;, C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\Test-IAMEventLogSourceExists.Tests.ps1:7</stack-trace>
+                </failure>
+              </test-case>
+              <test-case description="Returns a boolean value" name="Test-IAMEventLogSourceExists.Returns a boolean value" time="0.0066" asserts="0" success="False" result="Failure" executed="True">
+                <failure>
+                  <message>SecurityException: The source was not found, but some or all event logs could not be searched.  Inaccessible logs: Security.
+MethodInvocationException: Exception calling "SourceExists" with "1" argument(s): "The source was not found, but some or all event logs could not be searched.  Inaccessible logs: Security."</message>
+                  <stack-trace>at Test-IAMEventLogSourceExists, C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Private\Test-IAMEventLogSourceExists.ps1:18
+at &lt;ScriptBlock&gt;, C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\Test-IAMEventLogSourceExists.Tests.ps1:11</stack-trace>
+                </failure>
+              </test-case>
+            </results>
+          </test-suite>
+        </results>
+      </test-suite>
+      <test-suite type="TestFixture" name="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\Write-IAMEventLogEntry.Tests.ps1" executed="True" result="Success" success="True" time="0.9755" asserts="0" description="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\Write-IAMEventLogEntry.Tests.ps1">
+        <results>
+          <test-suite type="TestFixture" name="Write-IAMEventLogEntry" executed="True" result="Success" success="True" time="0.7941" asserts="0" description="Write-IAMEventLogEntry">
+            <results>
+              <test-suite type="TestFixture" name="Write-IAMEventLogEntry.Defaults" executed="True" result="Success" success="True" time="0.4924" asserts="0" description="Write-IAMEventLogEntry.Defaults">
+                <results>
+                  <test-case description="Uses LogName &quot;Application&quot; and Source &quot;IAMENGINE&quot; when not configured" name="Write-IAMEventLogEntry.Defaults.Uses LogName &quot;Application&quot; and Source &quot;IAMENGINE&quot; when not configured" time="0.4289" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Uses default event IDs 1000/2000/3000 for Information/Warning/Error" name="Write-IAMEventLogEntry.Defaults.Uses default event IDs 1000/2000/3000 for Information/Warning/Error" time="0.0561" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Write-IAMEventLogEntry.Config-driven event IDs and target" executed="True" result="Success" success="True" time="0.6221" asserts="0" description="Write-IAMEventLogEntry.Config-driven event IDs and target">
+                <results>
+                  <test-case description="Uses the per-level event IDs from EventLogConfig" name="Write-IAMEventLogEntry.Config-driven event IDs and target.Uses the per-level event IDs from EventLogConfig" time="0.0889" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Uses a custom LogName and Source when configured" name="Write-IAMEventLogEntry.Config-driven event IDs and target.Uses a custom LogName and Source when configured" time="0.0297" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Write-IAMEventLogEntry.Event source registration" executed="True" result="Success" success="True" time="0.7074" asserts="0" description="Write-IAMEventLogEntry.Event source registration">
+                <results>
+                  <test-case description="Registers the source via New-EventLog when it does not already exist" name="Write-IAMEventLogEntry.Event source registration.Registers the source via New-EventLog when it does not already exist" time="0.0509" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Skips New-EventLog when the source already exists" name="Write-IAMEventLogEntry.Event source registration.Skips New-EventLog when the source already exists" time="0.0255" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Write-IAMEventLogEntry.Failure handling" executed="True" result="Success" success="True" time="0.7875" asserts="0" description="Write-IAMEventLogEntry.Failure handling">
+                <results>
+                  <test-case description="Returns $false instead of throwing when Write-EventLog fails" name="Write-IAMEventLogEntry.Failure handling.Returns $false instead of throwing when Write-EventLog fails" time="0.0377" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Returns $false instead of throwing when source registration fails" name="Write-IAMEventLogEntry.Failure handling.Returns $false instead of throwing when source registration fails" time="0.0347" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+            </results>
+          </test-suite>
+        </results>
+      </test-suite>
+      <test-suite type="TestFixture" name="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\Write-IAMFileLogEntry.Tests.ps1" executed="True" result="Success" success="True" time="0.3238" asserts="0" description="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\Write-IAMFileLogEntry.Tests.ps1">
+        <results>
+          <test-suite type="TestFixture" name="Write-IAMFileLogEntry" executed="True" result="Success" success="True" time="0.1878" asserts="0" description="Write-IAMFileLogEntry">
+            <results>
+              <test-suite type="TestFixture" name="Write-IAMFileLogEntry.Explicit File config" executed="True" result="Success" success="True" time="0.0986" asserts="0" description="Write-IAMFileLogEntry.Explicit File config">
+                <results>
+                  <test-case description="Creates the target folder if it does not exist and returns $true" name="Write-IAMFileLogEntry.Explicit File config.Creates the target folder if it does not exist and returns $true" time="0.023" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Appends successive lines to the same file" name="Write-IAMFileLogEntry.Explicit File config.Appends successive lines to the same file" time="0.0127" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Expands environment variables in Path" name="Write-IAMFileLogEntry.Explicit File config.Expands environment variables in Path" time="0.0082" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Substitutes {yyyyMMdd} in the filename with the current date" name="Write-IAMFileLogEntry.Explicit File config.Substitutes {yyyyMMdd} in the filename with the current date" time="0.0075" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Write-IAMFileLogEntry.Default path resolution (FileConfig absent)" executed="True" result="Success" success="True" time="0.1232" asserts="0" description="Write-IAMFileLogEntry.Default path resolution (FileConfig absent)">
+                <results>
+                  <test-case description="Falls back to USERPROFILE\Documents\Logs and the default filename pattern" name="Write-IAMFileLogEntry.Default path resolution (FileConfig absent).Falls back to USERPROFILE\Documents\Logs and the default filename pattern" time="0.0141" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Write-IAMFileLogEntry.Failure handling" executed="True" result="Success" success="True" time="0.1822" asserts="0" description="Write-IAMFileLogEntry.Failure handling">
+                <results>
+                  <test-case description="Returns $false instead of throwing when the target cannot be written" name="Write-IAMFileLogEntry.Failure handling.Returns $false instead of throwing when the target cannot be written" time="0.0515" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+            </results>
+          </test-suite>
+        </results>
+      </test-suite>
+      <test-suite type="TestFixture" name="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\Write-IAMLog.Tests.ps1" executed="True" result="Success" success="True" time="0.5595" asserts="0" description="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\Write-IAMLog.Tests.ps1">
+        <results>
+          <test-suite type="TestFixture" name="Write-IAMLog" executed="True" result="Success" success="True" time="0.4208" asserts="0" description="Write-IAMLog">
+            <results>
+              <test-suite type="TestFixture" name="Write-IAMLog.Logging disabled or absent" executed="True" result="Success" success="True" time="0.0577" asserts="0" description="Write-IAMLog.Logging disabled or absent">
+                <results>
+                  <test-case description="Does nothing when LogConfig is $null" name="Write-IAMLog.Logging disabled or absent.Does nothing when LogConfig is $null" time="0.0401" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Does nothing when Logging.Enabled is $false" name="Write-IAMLog.Logging disabled or absent.Does nothing when Logging.Enabled is $false" time="0.0124" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Write-IAMLog.MinimumLevel filtering" executed="True" result="Success" success="True" time="0.2201" asserts="0" description="Write-IAMLog.MinimumLevel filtering">
+                <results>
+                  <test-case description="Skips a level below MinimumLevel" name="Write-IAMLog.MinimumLevel filtering.Skips a level below MinimumLevel" time="0.0144" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Writes a level at or above MinimumLevel" name="Write-IAMLog.MinimumLevel filtering.Writes a level at or above MinimumLevel" time="0.0483" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Defaults to Information when MinimumLevel is absent" name="Write-IAMLog.MinimumLevel filtering.Defaults to Information when MinimumLevel is absent" time="0.0297" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Defaults to Information when MinimumLevel is an unrecognized value" name="Write-IAMLog.MinimumLevel filtering.Defaults to Information when MinimumLevel is an unrecognized value" time="0.0649" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Write-IAMLog.Mode dispatch" executed="True" result="Success" success="True" time="0.2936" asserts="0" description="Write-IAMLog.Mode dispatch">
+                <results>
+                  <test-case description="Uses file logging by default (Mode absent)" name="Write-IAMLog.Mode dispatch.Uses file logging by default (Mode absent)" time="0.0183" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Uses Event Log when Mode = EventLog and does not fall back to file on success" name="Write-IAMLog.Mode dispatch.Uses Event Log when Mode = EventLog and does not fall back to file on success" time="0.0261" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Falls back to file logging when the Event Log write fails" name="Write-IAMLog.Mode dispatch.Falls back to file logging when the Event Log write fails" time="0.0242" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Write-IAMLog.Message content" executed="True" result="Success" success="True" time="0.3442" asserts="0" description="Write-IAMLog.Message content">
+                <results>
+                  <test-case description="Passes a line containing the level tag and message text to the file writer" name="Write-IAMLog.Message content.Passes a line containing the level tag and message text to the file writer" time="0.0208" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Forwards the EventLog config section to the event log writer" name="Write-IAMLog.Message content.Forwards the EventLog config section to the event log writer" time="0.0242" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Write-IAMLog.Both targets fail" executed="True" result="Success" success="True" time="0.4162" asserts="0" description="Write-IAMLog.Both targets fail">
+                <results>
+                  <test-case description="Surfaces an Error-level failure via Write-Warning without throwing" name="Write-IAMLog.Both targets fail.Surfaces an Error-level failure via Write-Warning without throwing" time="0.0342" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Surfaces a non-Error failure via Write-Verbose without throwing" name="Write-IAMLog.Both targets fail.Surfaces a non-Error failure via Write-Verbose without throwing" time="0.0302" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+            </results>
+          </test-suite>
+        </results>
+      </test-suite>
+    </results>
+  </test-suite>
+</test-results>

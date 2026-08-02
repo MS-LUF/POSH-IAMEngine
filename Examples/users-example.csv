@@ -1,0 +1,5 @@
+Nom;Prenom;DisplayName;Email;IdentifiantRH;NomManager;IdentifiantRHManager;NomEquipe;StatutRH;DateDebut;DateFin;Telephone;Portable;Roles
+Dupont;Jean;Jean Dupont;jean.dupont@entreprise.com;RH001;Martin Pierre;RH000;Informatique;Actif;2024-01-15;;+33 1 23 45 67 01;+33 6 12 34 56 01;Admin0,Admin1
+Martin;Marie;Marie Martin;marie.martin@entreprise.com;RH002;Dupont Jean;RH001;Ressources Humaines;Actif;2024-02-01;2025-12-31;+33 1 23 45 67 02;;
+Périer;Élodie;Élodie Périer;elodie.perier@entreprise.com;RH003;Dupont Jean;RH001;Informatique;Actif;2024-03-10;;+33 1 23 45 67 03;+33 6 12 34 56 03;
+Bernard;Anne-Sophie;Anne-Sophie Bernard;as.bernard@entreprise.com;RH004;Martin Pierre;RH000;Finance;Inactif;2023-09-01;2024-12-31;+33 1 23 45 67 04;;
