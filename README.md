@@ -3,12 +3,8 @@
 Multi-backend identity provisioning PowerShell module. It creates user accounts in multiple directories (Active Directory, Entra ID, application REST APIs) from a CSV file and a JSON configuration file, without writing a line of code for each new use case.
 
 ## Version
-### Note
-- version will be published on PowerShell Gallery starting 0.5.0 version
 ### 0.3.x
 - support only Active Directory backend. Other backend (Entra and Rest API) will be implemented in the next release.
-### Last version
-- **0.3.1**
 
 ## Supported backends
 
@@ -285,7 +281,7 @@ Available operators: `Equals`, `NotEquals`, `Contains`, `StartsWith`, `EndsWith`
 
 ### Transforms
 
-Transforms are applied in array order, after the value is resolved:
+Transforms are applied in array order, after the value is resolved. Most are plain strings; `MaxLength` is a parameterized transform written as an object instead:
 
 | Transform | Effect |
 |---|---|
@@ -295,6 +291,36 @@ Transforms are applied in array order, after the value is resolved:
 | `Trim` | Removes leading/trailing whitespace |
 | `RemoveSpaces` | Removes all spaces |
 | `RemoveSpecialChars` | Keeps only `a-z A-Z 0-9 - _ .` |
+| `{ "Type": "MaxLength", "Length": N, "OnExceed": "Truncate"\|"Error" }` | Caps the **resolved attribute value** to `N` characters. `OnExceed` defaults to `Truncate`; `Error` rejects the value instead — the parameter/attribute fails to resolve like any other `ValueRule` error (`ValueRuleResolutionFailed`) |
+
+```json
+"SamAccountName": {
+  "Enabled": true,
+  "ValueRule": {
+    "Type": "Template",
+    "Template": "n-{Prenom:2}{Nom}",
+    "Transforms": [
+      "RemoveDiacritics", "ToLower", "RemoveSpaces", "RemoveSpecialChars",
+      { "Type": "MaxLength", "Length": 20, "OnExceed": "Error" }
+    ]
+  }
+}
+```
+
+### FieldConstraints — maximum size of a CSV field
+
+The optional `FieldConstraints` section (per profile, sibling of `Parameters`/`OtherAttributes`/`ADGroupMember`) caps the **raw CSV field value** wherever that field is consumed — by a `Field` ValueRule, or by any `{FieldName}` token inside a `Template` — without having to repeat `{FieldName:N}` slicing in every template that references it.
+
+```json
+"FieldConstraints": {
+  "NomEquipe": { "MaxLength": 20, "OnExceed": "Truncate" },
+  "Prenom":    { "MaxLength": 30, "OnExceed": "Error" }
+}
+```
+
+- `MaxLength` is required; `OnExceed` is optional and defaults to `Truncate`.
+- The constraint is applied to the raw field value **before** any explicit `{FieldName:N}` / `{FieldName:Start:Length}` slicing in a template — the explicit slice always operates on the already-capped value.
+- Attribute-level `MaxLength` transforms (above) and `FieldConstraints` are independent and can be combined: `FieldConstraints` protects composition (e.g. a group name built from `{NomEquipe}`), while an attribute's `MaxLength` transform protects the final value regardless of how it was composed (important for AD hard limits such as `sAMAccountName` ≤ 20 characters).
 
 ---
 
@@ -484,6 +510,7 @@ IAMENGINE/
 │   ├── Invoke-IAMValueRule.ps1            # JSON rule engine
 │   ├── New-IAMRandomPassword.ps1          # Password generator
 │   ├── Resolve-IAMConfigProfiles.ps1      # Simple/multi-profile JSON normalization
+│   ├── Limit-IAMFieldLength.ps1           # MaxLength transform / FieldConstraints primitive (truncate or error)
 │   ├── Write-IAMLog.ps1                   # Logging orchestration (level filter, mode dispatch, fallback)
 │   ├── Write-IAMFileLogEntry.ps1          # File-mode log writer
 │   ├── Write-IAMEventLogEntry.ps1         # Windows Event Log-mode log writer

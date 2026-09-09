@@ -1,5 +1,6 @@
 BeforeAll {
     . "$PSScriptRoot\..\..\Private\ConvertTo-IAMNoDiacritics.ps1"
+    . "$PSScriptRoot\..\..\Private\Limit-IAMFieldLength.ps1"
     . "$PSScriptRoot\..\..\Private\Resolve-IAMTemplate.ps1"
     . "$PSScriptRoot\..\..\Private\Invoke-IAMValueRule.ps1"
 
@@ -203,6 +204,91 @@ Describe 'Invoke-IAMValueRule' {
         It 'Throws an exception for an unknown transform' {
             $rule = [PSCustomObject]@{ Type = 'Static'; Value = 'test'; Transforms = @('TransformInexistant') }
             { Invoke-IAMValueRule -Rule $rule -CsvRow $script:Row } | Should -Throw "*TransformInexistant*"
+        }
+    }
+
+    Context 'MaxLength transform (parameterized)' {
+        It 'Truncates the resolved value to Length characters (default OnExceed)' {
+            $rule = [PSCustomObject]@{
+                Type = 'Static'; Value = 'IAMENGINE'
+                Transforms = @([PSCustomObject]@{ Type = 'MaxLength'; Length = 4 })
+            }
+            Invoke-IAMValueRule -Rule $rule -CsvRow $script:Row | Should -Be 'IAME'
+        }
+
+        It 'Leaves a value within Length unchanged' {
+            $rule = [PSCustomObject]@{
+                Type = 'Static'; Value = 'ABC'
+                Transforms = @([PSCustomObject]@{ Type = 'MaxLength'; Length = 10; OnExceed = 'Truncate' })
+            }
+            Invoke-IAMValueRule -Rule $rule -CsvRow $script:Row | Should -Be 'ABC'
+        }
+
+        It 'Throws when the value exceeds Length and OnExceed is Error' {
+            $rule = [PSCustomObject]@{
+                Type = 'Static'; Value = 'IAMENGINE'
+                Transforms = @([PSCustomObject]@{ Type = 'MaxLength'; Length = 4; OnExceed = 'Error' })
+            }
+            { Invoke-IAMValueRule -Rule $rule -CsvRow $script:Row } | Should -Throw "*exceeds the maximum allowed length*"
+        }
+
+        It 'Combines with a preceding string transform' {
+            $rule = [PSCustomObject]@{
+                Type = 'Field'; Field = 'Nom'
+                Transforms = @('ToUpper', [PSCustomObject]@{ Type = 'MaxLength'; Length = 3 })
+            }
+            Invoke-IAMValueRule -Rule $rule -CsvRow $script:Row | Should -Be 'PÉR'
+        }
+
+        It 'Throws an exception if the Length property is missing' {
+            $rule = [PSCustomObject]@{
+                Type = 'Static'; Value = 'IAMENGINE'
+                Transforms = @([PSCustomObject]@{ Type = 'MaxLength' })
+            }
+            { Invoke-IAMValueRule -Rule $rule -CsvRow $script:Row } | Should -Throw "*Length*"
+        }
+
+        It 'Throws an exception for an unknown parameterized transform type' {
+            $rule = [PSCustomObject]@{
+                Type = 'Static'; Value = 'test'
+                Transforms = @([PSCustomObject]@{ Type = 'Fantaisie' })
+            }
+            { Invoke-IAMValueRule -Rule $rule -CsvRow $script:Row } | Should -Throw "*Fantaisie*"
+        }
+    }
+
+    Context 'FieldConstraints' {
+        It 'Truncates a Field-type value per FieldConstraints (Truncate mode)' {
+            $rule = [PSCustomObject]@{ Type = 'Field'; Field = 'Nom'; Transforms = @() }
+            $constraints = [PSCustomObject]@{ Nom = [PSCustomObject]@{ MaxLength = 3; OnExceed = 'Truncate' } }
+            Invoke-IAMValueRule -Rule $rule -CsvRow $script:Row -FieldConstraints $constraints | Should -Be 'Pér'
+        }
+
+        It 'Throws for a Field-type value exceeding FieldConstraints (Error mode)' {
+            $rule = [PSCustomObject]@{ Type = 'Field'; Field = 'Nom'; Transforms = @() }
+            $constraints = [PSCustomObject]@{ Nom = [PSCustomObject]@{ MaxLength = 3; OnExceed = 'Error' } }
+            { Invoke-IAMValueRule -Rule $rule -CsvRow $script:Row -FieldConstraints $constraints } |
+                Should -Throw "*CSV field 'Nom'*"
+        }
+
+        It 'Applies FieldConstraints to fields referenced inside a Template' {
+            $rule = [PSCustomObject]@{ Type = 'Template'; Template = '{Prenom:2}{Nom}'; Transforms = @() }
+            $constraints = [PSCustomObject]@{ Nom = [PSCustomObject]@{ MaxLength = 3; OnExceed = 'Truncate' } }
+            Invoke-IAMValueRule -Rule $rule -CsvRow $script:Row -FieldConstraints $constraints | Should -Be 'ÉlPér'
+        }
+
+        It 'Is unaffected when FieldConstraints is omitted' {
+            $rule = [PSCustomObject]@{ Type = 'Field'; Field = 'Nom'; Transforms = @() }
+            Invoke-IAMValueRule -Rule $rule -CsvRow $script:Row | Should -Be 'Périer'
+        }
+
+        It 'Combines with an attribute-level MaxLength transform' {
+            $rule = [PSCustomObject]@{
+                Type = 'Template'; Template = 'GRP-{Nom}'
+                Transforms = @('ToUpper', [PSCustomObject]@{ Type = 'MaxLength'; Length = 6 })
+            }
+            $constraints = [PSCustomObject]@{ Nom = [PSCustomObject]@{ MaxLength = 3; OnExceed = 'Truncate' } }
+            Invoke-IAMValueRule -Rule $rule -CsvRow $script:Row -FieldConstraints $constraints | Should -Be 'GRP-PÉ'
         }
     }
 }

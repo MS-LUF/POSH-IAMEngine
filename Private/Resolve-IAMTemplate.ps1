@@ -7,13 +7,21 @@ function Resolve-IAMTemplate {
           {FieldName}           Full field value
           {FieldName:N}         First N characters of the field value
           {FieldName:Start:Len} Substring starting at index Start with length Len
+
+        If FieldConstraints declares a MaxLength for a referenced field, the raw field value
+        is capped (truncated or rejected, per OnExceed) before any {FieldName:N} slicing is
+        applied — the explicit slicing always operates on the already-capped value.
     #>
     param(
         [Parameter(Mandatory)]
         [string]$Template,
 
         [Parameter(Mandatory)]
-        [hashtable]$Data
+        [hashtable]$Data,
+
+        [Parameter()]
+        [AllowNull()]
+        $FieldConstraints
     )
 
     $pattern = '\{(\w+)(?::(\d+)(?::(\d+))?)?\}'
@@ -21,6 +29,13 @@ function Resolve-IAMTemplate {
         param($match)
         $fieldName = $match.Groups[1].Value
         $value     = if ($Data.ContainsKey($fieldName)) { [string]$Data[$fieldName] } else { '' }
+
+        $constraintProp = if ($FieldConstraints) { $FieldConstraints.PSObject.Properties[$fieldName] } else { $null }
+        if ($constraintProp -and $constraintProp.Value.MaxLength) {
+            $onExceed = if ($constraintProp.Value.OnExceed) { [string]$constraintProp.Value.OnExceed } else { 'Truncate' }
+            $value = Limit-IAMFieldLength -Value $value -MaxLength ([int]$constraintProp.Value.MaxLength) `
+                -OnExceed $onExceed -Context "CSV field '$fieldName'"
+        }
 
         if ($match.Groups[2].Success) {
             $arg1 = [int]$match.Groups[2].Value

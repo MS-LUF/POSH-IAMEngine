@@ -24,6 +24,10 @@
       "EntropyBits": 128
     },
 
+    "FieldConstraints": {
+      "NomEquipe": { "MaxLength": 20, "OnExceed": "Truncate" }
+    },
+
     "Parameters": {
 
       "Name": {
@@ -67,7 +71,10 @@
         "ValueRule": {
           "Type": "Template",
           "Template": "n-{Prenom:2}{Nom}",
-          "Transforms": [ "RemoveDiacritics", "ToLower", "RemoveSpaces", "RemoveSpecialChars" ]
+          "Transforms": [
+            "RemoveDiacritics", "ToLower", "RemoveSpaces", "RemoveSpecialChars",
+            { "Type": "MaxLength", "Length": 20, "OnExceed": "Error" }
+          ]
         }
       },
 
@@ -280,6 +287,10 @@
 
     "PasswordPolicy": {
       "EntropyBits": 128
+    },
+
+    "FieldConstraints": {
+      "NomEquipe": { "MaxLength": 20, "OnExceed": "Truncate" }
     },
 
     "Parameters": {
@@ -529,6 +540,10 @@
 
     "PasswordPolicy": {
       "EntropyBits": 128
+    },
+
+    "FieldConstraints": {
+      "NomEquipe": { "MaxLength": 20, "OnExceed": "Truncate" }
     },
 
     "Parameters": {

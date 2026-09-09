@@ -196,7 +196,7 @@
                       if (-not $paramConfig.Enabled) { continue }
 
                       try {
-                          $value = Invoke-IAMValueRule -Rule $paramConfig.ValueRule -CsvRow $csvRow
+                          $value = Invoke-IAMValueRule -Rule $paramConfig.ValueRule -CsvRow $csvRow -FieldConstraints $adConfig.FieldConstraints
                           if ($null -ne $value -and ($value -isnot [string] -or $value -ne '')) {
                               $resolvedParams[$paramName] = $value
                           }
@@ -214,7 +214,7 @@
                           if (-not $attrConfig.Enabled) { continue }
 
                           try {
-                              $value = Invoke-IAMValueRule -Rule $attrConfig.ValueRule -CsvRow $csvRow
+                              $value = Invoke-IAMValueRule -Rule $attrConfig.ValueRule -CsvRow $csvRow -FieldConstraints $adConfig.FieldConstraints
                               if ($null -ne $value -and ($value -isnot [string] -or $value -ne '')) {
                                   $otherAttrs[$attrName] = $value
                               }
@@ -358,7 +358,7 @@
 
                           foreach ($mDef in $grpConfig.Membership) {
                               try {
-                                  $gn = Invoke-IAMValueRule -Rule $mDef.ValueRule -CsvRow $csvRow
+                                  $gn = Invoke-IAMValueRule -Rule $mDef.ValueRule -CsvRow $csvRow -FieldConstraints $adConfig.FieldConstraints
                                   if ($null -ne $gn -and ($gn -isnot [string] -or $gn -ne '')) {
                                       $grpResolved.Add([string]$gn)
                                   }
@@ -458,7 +458,7 @@
                           $wgNames = [System.Collections.Generic.List[string]]::new()
                           foreach ($mDef in $adConfig.ADGroupMember.Membership) {
                               try {
-                                  $gn = Invoke-IAMValueRule -Rule $mDef.ValueRule -CsvRow $csvRow
+                                  $gn = Invoke-IAMValueRule -Rule $mDef.ValueRule -CsvRow $csvRow -FieldConstraints $adConfig.FieldConstraints
                                   if ($null -ne $gn -and ($gn -isnot [string] -or $gn -ne '')) { $wgNames.Add([string]$gn) }
                               } catch { }
                           }

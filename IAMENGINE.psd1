@@ -1,5 +1,5 @@
 @{
-    ModuleVersion     = '0.3.1'
+    ModuleVersion     = '0.3.2'
     GUID              = 'c3282c60-71bd-4b6b-ad39-21ee26a3007d'
     Author            = 'Lucas CUEFF'
     CompanyName       = 'lucas-cueff.com'
@@ -20,7 +20,7 @@
     PrivateData = @{
         PSData = @{
             Tags       = @('IAM', 'ActiveDirectory', 'EntraID', 'Identity', 'Provisioning')
-            ProjectUri = 'https://github.com/MS-LUF/POSH-IAMEngine'
+            ProjectUri = ''
             LicenseUri = 'https://perldoc.perl.org/perlartistic'
         }
     }

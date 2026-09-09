@@ -1,6 +1,7 @@
 BeforeAll {
     . "$PSScriptRoot\..\Stubs\ActiveDirectory.Stubs.ps1"
     . "$PSScriptRoot\..\..\Private\ConvertTo-IAMNoDiacritics.ps1"
+    . "$PSScriptRoot\..\..\Private\Limit-IAMFieldLength.ps1"
     . "$PSScriptRoot\..\..\Private\Resolve-IAMTemplate.ps1"
     . "$PSScriptRoot\..\..\Private\Invoke-IAMValueRule.ps1"
     . "$PSScriptRoot\..\..\Private\New-IAMRandomPassword.ps1"
@@ -588,6 +589,110 @@ Describe 'New-CustomADUser' {
             Should -Invoke 'New-ADUser' -Times 1 -ParameterFilter {
                 $SmartcardLogonRequired -eq $false
             }
+        }
+    }
+
+    # -----------------------------------------------------------------------
+    Context 'FieldConstraints and MaxLength transform' {
+        BeforeAll {
+            $script:FcConfigPath = Join-Path $TestDrive 'fc-config.json'
+            @'
+{
+  "ActiveDirectory": {
+    "DefaultOU": "OU=Users,DC=test,DC=local",
+    "PasswordPolicy": { "EntropyBits": 40 },
+    "FieldConstraints": {
+      "NomEquipe": { "MaxLength": 5, "OnExceed": "Truncate" }
+    },
+    "Parameters": {
+      "Name":           { "Enabled": true, "ValueRule": { "Type": "Template", "Template": "{Prenom} {Nom}", "Transforms": [] } },
+      "SamAccountName": { "Enabled": true, "ValueRule": { "Type": "Template", "Template": "{Prenom}.{Nom}", "Transforms": ["ToLower", "RemoveSpaces", { "Type": "MaxLength", "Length": 8, "OnExceed": "Truncate" }] } },
+      "GivenName":      { "Enabled": true, "ValueRule": { "Type": "Field",    "Field": "Prenom",            "Transforms": [] } },
+      "Surname":        { "Enabled": true, "ValueRule": { "Type": "Field",    "Field": "Nom",               "Transforms": [] } },
+      "Department":     { "Enabled": true, "ValueRule": { "Type": "Field",    "Field": "NomEquipe",         "Transforms": [] } }
+    },
+    "OtherAttributes": {
+      "info": { "Enabled": true, "ValueRule": { "Type": "Template", "Template": "Team: {NomEquipe}", "Transforms": [] } }
+    }
+  }
+}
+'@ | Set-Content $script:FcConfigPath -Encoding UTF8
+
+            $script:FcCsvPath = Join-Path $TestDrive 'fc-users.csv'
+            "Prenom;Nom;NomEquipe`nJean;Dupont;Informatique" |
+                Set-Content $script:FcCsvPath -Encoding UTF8
+
+            Mock 'Get-ADUser' { return $null }
+            Mock 'New-ADUser' {
+                [PSCustomObject]@{ SamAccountName = $SamAccountName; ObjectClass = 'user' }
+            }
+        }
+
+        It 'Truncates a Field-type parameter per FieldConstraints (Truncate mode)' {
+            New-CustomADUser -ConfigPath $script:FcConfigPath -CsvPath $script:FcCsvPath | Out-Null
+            Should -Invoke 'New-ADUser' -Times 1 -ParameterFilter {
+                $Department -eq 'Infor'
+            }
+        }
+
+        It 'Applies FieldConstraints to a field referenced inside an OtherAttributes template' {
+            New-CustomADUser -ConfigPath $script:FcConfigPath -CsvPath $script:FcCsvPath | Out-Null
+            Should -Invoke 'New-ADUser' -Times 1 -ParameterFilter {
+                $OtherAttributes -is [hashtable] -and $OtherAttributes['info'] -eq 'Team: Infor'
+            }
+        }
+
+        It 'Truncates the resolved attribute value per an attribute-level MaxLength transform' {
+            $result = New-CustomADUser -ConfigPath $script:FcConfigPath -CsvPath $script:FcCsvPath
+            $result.SamAccountName | Should -Be 'jean.dup'
+        }
+
+        It 'Writes a non-terminating error and skips the row when FieldConstraints OnExceed is Error and the field exceeds MaxLength' {
+            $errCfg = Join-Path $TestDrive 'fc-error-field.json'
+            @'
+{
+  "ActiveDirectory": {
+    "DefaultOU": "OU=Users,DC=test,DC=local",
+    "PasswordPolicy": { "EntropyBits": 40 },
+    "FieldConstraints": {
+      "NomEquipe": { "MaxLength": 5, "OnExceed": "Error" }
+    },
+    "Parameters": {
+      "Name":           { "Enabled": true, "ValueRule": { "Type": "Template", "Template": "{Prenom} {Nom}", "Transforms": [] } },
+      "SamAccountName": { "Enabled": true, "ValueRule": { "Type": "Template", "Template": "{Prenom}.{Nom}", "Transforms": ["ToLower", "RemoveSpaces"] } },
+      "Department":     { "Enabled": true, "ValueRule": { "Type": "Field",    "Field": "NomEquipe",         "Transforms": [] } }
+    }
+  }
+}
+'@ | Set-Content $errCfg -Encoding UTF8
+
+            $resultErrors = @()
+            $result = New-CustomADUser -ConfigPath $errCfg -CsvPath $script:FcCsvPath -ErrorAction SilentlyContinue -ErrorVariable resultErrors
+            $result | Should -BeNullOrEmpty
+            $resultErrors.Count | Should -BeGreaterThan 0
+            $resultErrors[0]    | Should -Match "CSV field 'NomEquipe'"
+        }
+
+        It 'Writes a non-terminating error and skips the row when an attribute-level MaxLength transform OnExceed is Error and exceeded' {
+            $errCfg2 = Join-Path $TestDrive 'fc-error-attribute.json'
+            @'
+{
+  "ActiveDirectory": {
+    "DefaultOU": "OU=Users,DC=test,DC=local",
+    "PasswordPolicy": { "EntropyBits": 40 },
+    "Parameters": {
+      "Name":           { "Enabled": true, "ValueRule": { "Type": "Template", "Template": "{Prenom} {Nom}", "Transforms": [] } },
+      "SamAccountName": { "Enabled": true, "ValueRule": { "Type": "Template", "Template": "{Prenom}.{Nom}", "Transforms": ["ToLower", "RemoveSpaces", { "Type": "MaxLength", "Length": 5, "OnExceed": "Error" }] } }
+    }
+  }
+}
+'@ | Set-Content $errCfg2 -Encoding UTF8
+
+            $resultErrors = @()
+            $result = New-CustomADUser -ConfigPath $errCfg2 -CsvPath $script:FcCsvPath -ErrorAction SilentlyContinue -ErrorVariable resultErrors
+            $result | Should -BeNullOrEmpty
+            $resultErrors.Count | Should -BeGreaterThan 0
+            $resultErrors[0]    | Should -Match 'exceeds the maximum allowed length'
         }
     }
 }

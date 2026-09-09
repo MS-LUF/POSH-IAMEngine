@@ -1,4 +1,5 @@
 BeforeAll {
+    . "$PSScriptRoot\..\..\Private\Limit-IAMFieldLength.ps1"
     . "$PSScriptRoot\..\..\Private\Resolve-IAMTemplate.ps1"
 
     $script:Row = @{
@@ -71,6 +72,44 @@ Describe 'Resolve-IAMTemplate' {
 
         It 'Returns an empty string if Start >= field length' {
             Resolve-IAMTemplate -Template '{Nom:99:3}' -Data $script:Row | Should -Be ''
+        }
+    }
+
+    Context 'FieldConstraints' {
+        It 'Truncates the field value before substitution (Truncate mode)' {
+            $constraints = [PSCustomObject]@{ Equipe = [PSCustomObject]@{ MaxLength = 5; OnExceed = 'Truncate' } }
+            Resolve-IAMTemplate -Template '{Equipe}' -Data $script:Row -FieldConstraints $constraints | Should -Be 'Infor'
+        }
+
+        It 'Applies the constraint before explicit {Field:Start:Length} slicing' {
+            $constraints = [PSCustomObject]@{ Equipe = [PSCustomObject]@{ MaxLength = 5; OnExceed = 'Truncate' } }
+            # Without the constraint, {Equipe:0:10} on 'Informatique' (12 chars) would return 'Informatiq'.
+            Resolve-IAMTemplate -Template '{Equipe:0:10}' -Data $script:Row -FieldConstraints $constraints | Should -Be 'Infor'
+        }
+
+        It 'Throws when the field exceeds MaxLength and OnExceed is Error' {
+            $constraints = [PSCustomObject]@{ Equipe = [PSCustomObject]@{ MaxLength = 5; OnExceed = 'Error' } }
+            { Resolve-IAMTemplate -Template '{Equipe}' -Data $script:Row -FieldConstraints $constraints } |
+                Should -Throw "*CSV field 'Equipe'*"
+        }
+
+        It 'Leaves the value unchanged when it is within MaxLength' {
+            $constraints = [PSCustomObject]@{ Prenom = [PSCustomObject]@{ MaxLength = 10; OnExceed = 'Error' } }
+            Resolve-IAMTemplate -Template '{Prenom}' -Data $script:Row -FieldConstraints $constraints | Should -Be 'Jean'
+        }
+
+        It 'Does not affect fields not listed in FieldConstraints' {
+            $constraints = [PSCustomObject]@{ Equipe = [PSCustomObject]@{ MaxLength = 5; OnExceed = 'Truncate' } }
+            Resolve-IAMTemplate -Template '{Nom}' -Data $script:Row -FieldConstraints $constraints | Should -Be 'Dupont'
+        }
+
+        It 'Ignores a constraint entry without a MaxLength property' {
+            $constraints = [PSCustomObject]@{ Equipe = [PSCustomObject]@{ OnExceed = 'Truncate' } }
+            Resolve-IAMTemplate -Template '{Equipe}' -Data $script:Row -FieldConstraints $constraints | Should -Be 'Informatique'
+        }
+
+        It 'Behaves identically when FieldConstraints is omitted' {
+            Resolve-IAMTemplate -Template '{Equipe}' -Data $script:Row | Should -Be 'Informatique'
         }
     }
 }
