@@ -4,9 +4,14 @@ BeforeAll {
     . "$PSScriptRoot\..\..\Private\Resolve-IAMTemplate.ps1"
     . "$PSScriptRoot\..\..\Private\Invoke-IAMValueRule.ps1"
 
+    # Accented characters are built from their code points so this file stays ASCII
+    # (Windows PowerShell 5.1 reads BOM-less UTF-8 files as ANSI).
+    $script:eAcute    = [char]0x00E9   # e acute
+    $script:capEAcute = [char]0x00C9   # E acute
+
     $script:Row = @{
-        Prenom    = 'Élodie'
-        Nom       = 'Périer'
+        Prenom    = "$($capEAcute)lodie"
+        Nom       = "P$($eAcute)rier"
         Statut    = 'Actif'
         Quantite  = '10'
         Telephone = '+33123456789'
@@ -30,7 +35,7 @@ Describe 'Invoke-IAMValueRule' {
     Context 'Template type' {
         It 'Resolves a multi-field template' {
             $rule = [PSCustomObject]@{ Type = 'Template'; Template = '{Prenom} {Nom}'; Transforms = @() }
-            Invoke-IAMValueRule -Rule $rule -CsvRow $script:Row | Should -Be 'Élodie Périer'
+            Invoke-IAMValueRule -Rule $rule -CsvRow $script:Row | Should -Be "$($capEAcute)lodie P$($eAcute)rier"
         }
 
         It 'Throws an exception if the Template property is missing' {
@@ -56,8 +61,8 @@ Describe 'Invoke-IAMValueRule' {
         }
     }
 
-    Context 'Conditional type — operators' {
-        It 'Operator Equals: true condition → TrueValue' {
+    Context 'Conditional type - operators' {
+        It 'Operator Equals: true condition -> TrueValue' {
             $rule = [PSCustomObject]@{
                 Type      = 'Conditional'
                 Condition = [PSCustomObject]@{ Field = 'Statut'; Operator = 'Equals'; Value = 'Actif' }
@@ -66,7 +71,7 @@ Describe 'Invoke-IAMValueRule' {
             Invoke-IAMValueRule -Rule $rule -CsvRow $script:Row | Should -Be $true
         }
 
-        It 'Operator Equals: false condition → FalseValue' {
+        It 'Operator Equals: false condition -> FalseValue' {
             $rule = [PSCustomObject]@{
                 Type      = 'Conditional'
                 Condition = [PSCustomObject]@{ Field = 'Statut'; Operator = 'Equals'; Value = 'Inactif' }
@@ -237,7 +242,7 @@ Describe 'Invoke-IAMValueRule' {
                 Type = 'Field'; Field = 'Nom'
                 Transforms = @('ToUpper', [PSCustomObject]@{ Type = 'MaxLength'; Length = 3 })
             }
-            Invoke-IAMValueRule -Rule $rule -CsvRow $script:Row | Should -Be 'PÉR'
+            Invoke-IAMValueRule -Rule $rule -CsvRow $script:Row | Should -Be "P$($capEAcute)R"
         }
 
         It 'Throws an exception if the Length property is missing' {
@@ -261,7 +266,7 @@ Describe 'Invoke-IAMValueRule' {
         It 'Truncates a Field-type value per FieldConstraints (Truncate mode)' {
             $rule = [PSCustomObject]@{ Type = 'Field'; Field = 'Nom'; Transforms = @() }
             $constraints = [PSCustomObject]@{ Nom = [PSCustomObject]@{ MaxLength = 3; OnExceed = 'Truncate' } }
-            Invoke-IAMValueRule -Rule $rule -CsvRow $script:Row -FieldConstraints $constraints | Should -Be 'Pér'
+            Invoke-IAMValueRule -Rule $rule -CsvRow $script:Row -FieldConstraints $constraints | Should -Be "P$($eAcute)r"
         }
 
         It 'Throws for a Field-type value exceeding FieldConstraints (Error mode)' {
@@ -274,12 +279,12 @@ Describe 'Invoke-IAMValueRule' {
         It 'Applies FieldConstraints to fields referenced inside a Template' {
             $rule = [PSCustomObject]@{ Type = 'Template'; Template = '{Prenom:2}{Nom}'; Transforms = @() }
             $constraints = [PSCustomObject]@{ Nom = [PSCustomObject]@{ MaxLength = 3; OnExceed = 'Truncate' } }
-            Invoke-IAMValueRule -Rule $rule -CsvRow $script:Row -FieldConstraints $constraints | Should -Be 'ÉlPér'
+            Invoke-IAMValueRule -Rule $rule -CsvRow $script:Row -FieldConstraints $constraints | Should -Be "$($capEAcute)lP$($eAcute)r"
         }
 
         It 'Is unaffected when FieldConstraints is omitted' {
             $rule = [PSCustomObject]@{ Type = 'Field'; Field = 'Nom'; Transforms = @() }
-            Invoke-IAMValueRule -Rule $rule -CsvRow $script:Row | Should -Be 'Périer'
+            Invoke-IAMValueRule -Rule $rule -CsvRow $script:Row | Should -Be "P$($eAcute)rier"
         }
 
         It 'Combines with an attribute-level MaxLength transform' {
@@ -288,7 +293,7 @@ Describe 'Invoke-IAMValueRule' {
                 Transforms = @('ToUpper', [PSCustomObject]@{ Type = 'MaxLength'; Length = 6 })
             }
             $constraints = [PSCustomObject]@{ Nom = [PSCustomObject]@{ MaxLength = 3; OnExceed = 'Truncate' } }
-            Invoke-IAMValueRule -Rule $rule -CsvRow $script:Row -FieldConstraints $constraints | Should -Be 'GRP-PÉ'
+            Invoke-IAMValueRule -Rule $rule -CsvRow $script:Row -FieldConstraints $constraints | Should -Be "GRP-P$($capEAcute)"
         }
     }
 }

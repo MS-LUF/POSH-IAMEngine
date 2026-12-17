@@ -1,4 +1,5 @@
 function ConvertTo-IAMNoDiacritics {
+    [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseSingularNouns', '', Justification = 'Private helper; Diacritics names what is removed, a singular noun would be misleading.')]
     param(
         [Parameter(Mandatory)]
         [AllowEmptyString()]

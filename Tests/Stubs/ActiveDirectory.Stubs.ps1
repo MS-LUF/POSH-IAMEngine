@@ -2,6 +2,7 @@
   # Loaded by public cmdlet tests to provide mockable targets without requiring the RSAT module.
 
   function Get-ADUser {
+      [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSReviewUnusedParameter', '', Justification = 'Test stub: declares the parameters of the real cmdlet so Pester mocks can bind and assert them; the body is always mocked.')]
       [CmdletBinding()]
       param(
           [string]$Filter,
@@ -11,6 +12,8 @@
   }
 
   function New-ADUser {
+      [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSShouldProcess', '', Justification = 'Test stub: always replaced by a Pester mock; it only declares the parameters and -WhatIf of the real cmdlet.')]
+      [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSReviewUnusedParameter', '', Justification = 'Test stub: declares the parameters of the real cmdlet so Pester mocks can bind and assert them; the body is always mocked.')]
       [CmdletBinding(SupportsShouldProcess)]
       param(
           [string]$Name,
@@ -40,6 +43,8 @@
   }
 
   function Set-ADUser {
+      [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSShouldProcess', '', Justification = 'Test stub: always replaced by a Pester mock; it only declares the parameters and -WhatIf of the real cmdlet.')]
+      [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSReviewUnusedParameter', '', Justification = 'Test stub: declares the parameters of the real cmdlet so Pester mocks can bind and assert them; the body is always mocked.')]
       [CmdletBinding(SupportsShouldProcess)]
       param(
           [string]$Identity,
@@ -69,6 +74,7 @@
   }
 
   function Get-ADGroupMember {
+      [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSReviewUnusedParameter', '', Justification = 'Test stub: declares the parameters of the real cmdlet so Pester mocks can bind and assert them; the body is always mocked.')]
       [CmdletBinding()]
       param(
           [string]$Identity,
@@ -77,6 +83,8 @@
   }
 
   function Add-ADGroupMember {
+      [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSShouldProcess', '', Justification = 'Test stub: always replaced by a Pester mock; it only declares the parameters and -WhatIf of the real cmdlet.')]
+      [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSReviewUnusedParameter', '', Justification = 'Test stub: declares the parameters of the real cmdlet so Pester mocks can bind and assert them; the body is always mocked.')]
       [CmdletBinding(SupportsShouldProcess)]
       param(
           [string]$Identity,
@@ -86,6 +94,8 @@
   }
 
   function Remove-ADGroupMember {
+      [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSShouldProcess', '', Justification = 'Test stub: always replaced by a Pester mock; it only declares the parameters and -WhatIf of the real cmdlet.')]
+      [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSReviewUnusedParameter', '', Justification = 'Test stub: declares the parameters of the real cmdlet so Pester mocks can bind and assert them; the body is always mocked.')]
       [CmdletBinding(SupportsShouldProcess)]
       param(
           [string]$Identity,

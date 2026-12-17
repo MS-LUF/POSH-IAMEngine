@@ -7,10 +7,11 @@ Pester 5 unit test suite covering all private and public functions of the module
 ## Prerequisites
 
 - PowerShell 5.1 or higher
-- Pester 5.0 or higher (the RSAT / ActiveDirectory module is **not** required)
+- PSScriptAnalyzer (`Install-Module PSScriptAnalyzer -Scope CurrentUser`): the runner's analysis phase is mandatory
+- Pester 5.x (the RSAT / ActiveDirectory module is **not** required). The runner uses the newest installed Pester 5.x, even when Pester 6 is also installed.
 
 ```powershell
-Install-Module Pester -MinimumVersion 5.0 -Force -SkipPublisherCheck
+Install-Module Pester -MinimumVersion 5.0 -MaximumVersion 5.99.99 -Force -SkipPublisherCheck
 ```
 
 ---
@@ -26,11 +27,20 @@ Install-Module Pester -MinimumVersion 5.0 -Force -SkipPublisherCheck
 
 # Filter by tag
 .\Tests\Run-Tests.ps1 -Tag Unit
+
+# Run the suite under Windows PowerShell 5.1 and PowerShell 7 (the full test plan)
+.\Tests\Run-Tests.ps1 -Shell Both
 ```
 
-The runner exits with code `0` if all tests pass, or with the number of failures as the exit code — compatible with CI/CD pipelines.
+The runner has two phases: the Pester tests, then **PSScriptAnalyzer** on the whole repository, with its **default rules at every severity** (Error, Warning, Information): the same analysis as the CI pipeline, which fails on any finding. `-Settings PSGallery` checks only about 20 rules: do not use it to judge a change. The analysis is mandatory: it always runs after the tests, even when they failed, and a missing PSScriptAnalyzer fails the run. With `-Shell Both` the tests run under both editions and the analysis runs once, after them.
 
-The XML report is written to `Tests\TestResults.*.xml`.
+The runner exits with code `0` if everything passes. Otherwise the exit code is the number of failed tests, plus the number of test files that failed to load or run (a file that does not parse counts no failed test, so it is counted separately), plus the number of PSScriptAnalyzer findings. With `-Shell Both` it is the sum of both test runs and the analysis. Before 0.3.7 the runner always exited with `0`.
+
+The XML report is written to `Tests\TestResults.<Format>.xml` (`Tests\TestResults.<Format>.<Desktop|Core>.xml` with `-Shell Both`). Reports are ignored by git.
+
+### Encoding
+
+Windows PowerShell 5.1 reads BOM-less UTF-8 files as ANSI, so a non-ASCII character in a PowerShell file (em dash, arrow, accented letter) can change a test or stop the file from parsing. Every `.ps1`, `.psm1` and `.psd1` file of the repository must stay ASCII: `Tests\Encoding.Tests.ps1` fails on any non-ASCII line and names it. Tests that need accented input build it from code points, e.g. `[char]0x00E9`.
 
 ---
 
@@ -38,24 +48,37 @@ The XML report is written to `Tests\TestResults.*.xml`.
 
 ```
 Tests/
-├── Run-Tests.ps1                              # Pester 5 runner
+├── Run-Tests.ps1                              # Pester 5 runner (-Shell Both: 5.1 + 7)
+├── Encoding.Tests.ps1                         # Every PowerShell file of the repository is ASCII
 ├── README.md                                  # This file
 ├── Stubs/
-│   └── ActiveDirectory.Stubs.ps1             # Get/New/Set-ADUser stubs
+│   ├── ActiveDirectory.Stubs.ps1             # Get/New/Set-ADUser stubs
+│   └── Modules/
+│       ├── IAMENGINE.FakeBackend/            # Test double of a backend plugin (implements the contract, records calls)
+│       └── IAMENGINE.PartialBackend/         # Broken plugin (no run-level contract functions)
 ├── Private/
 │   ├── ConvertTo-IAMNoDiacritics.Tests.ps1
+│   ├── Find-IAMIdentityCollision.Tests.ps1
+│   ├── Get-IAMADIdentityEntry.Tests.ps1
+│   ├── Import-IAMBackendPlugin.Tests.ps1
 │   ├── Resolve-IAMTemplate.Tests.ps1
 │   ├── Invoke-IAMValueRule.Tests.ps1
 │   ├── New-IAMRandomPassword.Tests.ps1
-│   └── Resolve-IAMConfigProfiles.Tests.ps1
+│   ├── ConvertTo-IAMSecureString.Tests.ps1
+│   ├── Resolve-IAMConfigProfiles.Tests.ps1
+│   └── ...                                   # Limit-IAMFieldLength, logging functions
 └── Public/
     ├── New-CustomADUser.Tests.ps1
+    ├── New-CustomBackendUser.Tests.ps1
+    ├── Set-CustomBackendUser.Tests.ps1
     └── Set-CustomADUser.Tests.ps1
 ```
 
 ---
 
-## Coverage — 222 tests
+## Coverage — 467 tests
+
+The total counts every file and is the same on Windows PowerShell 5.1 and PowerShell 7 (0.3.11), including one encoding test per PowerShell file of the repository. Some per-function counts below predate later additions.
 
 ### Private functions
 
@@ -85,6 +108,12 @@ Tests/
 | Unknown type | Exception with type name |
 | Transforms | `RemoveDiacritics`, `ToLower`, `ToUpper`, `Trim`, `RemoveSpaces`, `RemoveSpecialChars`, chaining, no-op on boolean, unknown transform |
 
+#### `ConvertTo-IAMSecureString` — 3 tests
+
+| Context | Tests |
+|---|---|
+| Conversion | Returns a `SecureString`, keeps every character, refuses an empty password |
+
 #### `New-IAMRandomPassword` — 15 tests
 
 | Context | Tests |
@@ -95,7 +124,7 @@ Tests/
 | Randomness | Two calls produce different passwords |
 | Parameter validation | `EntropyBits` < 40 → error; `EntropyBits` > 512 → error |
 
-#### `Resolve-IAMConfigProfiles` — 9 tests
+#### `Resolve-IAMConfigProfiles` — 14 tests
 
 | Context | Tests |
 |---|---|
@@ -104,6 +133,26 @@ Tests/
 | Invalid config | No valid profile → exception |
 | Profile without `ActiveDirectory` | Skipped (count and key) |
 | Case-insensitivity | `ContainsKey` case-insensitive (`admin0` / `ADMIN0` / `Admin0`) |
+| Backend plugin sections (`-SectionName`) | Only profiles with the section, `Backends` never a profile, `ActiveDirectory` still the default, simple format with the section at the root, section named in the error |
+
+#### `Find-IAMIdentityCollision` — 12 tests
+
+| Context | Tests |
+|---|---|
+| Collisions | Empty input; two lines with one identity and different keys (both reported, keyed `line|role`, exact message); identities compared without case; equal keys (case and spaces ignored) are no collision; a missing key is one (3 cases); one line under two roles is none; every role of a colliding line reported, other lines listed in order; same-key partners still stop when a third line differs; entries without identity and `$null` ignored, dictionaries accepted; role matched without case |
+
+#### `Get-IAMADIdentityEntry` — 5 tests
+
+| Context | Tests |
+|---|---|
+| AD identities | CSV line, `SamAccountName` and `EmployeeID` with `FieldConstraints`; one entry per role, no key when `EmployeeID` is disabled; no entry for an unknown role or a failing rule (lines still counted); empty `EmployeeID` gives no key; no row |
+
+#### `Import-IAMBackendPlugin` — 12 tests
+
+| Context | Tests |
+|---|---|
+| A plugin that honours the contract | Imported globally with its description, contract functions exposed through the module, already-loaded module reused (not reloaded), `MinimumVersion` met |
+| Refusals | `Module` missing, `MinimumVersion` not a version, module not found (with the fix), module older than `MinimumVersion`, module that is not a plugin, contract major ≠ 1, missing capability (lists what the plugin provides), missing run-level contract function |
 
 ---
 
@@ -113,7 +162,7 @@ The AD cmdlets (`Get-ADUser`, `New-ADUser`, `Set-ADUser`, `Get-ADGroupMember`, `
 
 Each test file creates its JSON and CSV files in `$TestDrive` (an isolated temporary directory, automatically cleaned up by Pester between `Describe` blocks).
 
-#### `New-CustomADUser` — 70 tests
+#### `New-CustomADUser` — 75 tests
 
 | Context | Tests |
 |---|---|
@@ -139,8 +188,9 @@ Each test file creates its JSON and CSV files in `$TestDrive` (an isolated tempo
 | ADGroupMember — `Conditional` with null FalseValue | `Add-ADGroupMember` ×1 (only the non-null group), `Resolved` contains only the non-null group |
 | ADGroupMember — `-WhatIf` | `Add-ADGroupMember` not called, `GroupMembership` null |
 | ADGroupMember — `Add-ADGroupMember` error | Non-terminating error, `Status = Created` maintained, `GroupMembership.Errors` populated |
+| Batch pre-flight | Namesakes (same `SamAccountName`, different `EmployeeID`) both stopped with `IdentityCollision`, exact message without the keys, other rows created, no `Get-ADUser` for them; under `-WhatIf` too; same `EmployeeID` is no collision; a profile without `EmployeeID` collides, but not one line under two roles; collisions counted `Failed` in the summary |
 
-#### `Set-CustomADUser` — 74 tests
+#### `Set-CustomADUser` — 77 tests
 
 | Context | Tests |
 |---|---|
@@ -168,8 +218,42 @@ Each test file creates its JSON and CSV files in `$TestDrive` (an isolated tempo
 | ADGroupMember — `add` mode (already a member) | `Add-ADGroupMember` not called, `Added.Count = 2` (groups visited) |
 | ADGroupMember — `replace` mode (Remove + Add) | `Get-ADUser` with `MemberOf`, `Remove-ADGroupMember` ×2 with correct DNs, `Add-ADGroupMember` for the target group, `Removed.Count = 2`, `Added` contains the target group, `Behavior = replace` |
 | ADGroupMember — `replace` mode (empty MemberOf) | `Remove-ADGroupMember` not called, `Add-ADGroupMember` called for the target group |
+| Batch pre-flight | Namesakes updated by neither, with and without `-WhatIf`, other rows updated; same `EmployeeID` (case ignored) is no collision |
 | ADGroupMember — `-WhatIf` | `Add-ADGroupMember` not called, `Get-ADGroupMember` not called |
 | ADGroupMember — `Remove-ADGroupMember` error | Non-terminating error, `Status = Updated` maintained, `GroupMembership.Errors` populated |
+
+#### `New-CustomBackendUser` — 69 tests
+
+No mock: the cmdlet loads the **fake plugin** `Tests/Stubs/Modules/IAMENGINE.FakeBackend` (added to `PSModulePath` for the test run), which implements the plugin contract, records every call, and is told how to behave per first name (`Initialize-FakeBackend -Outcome @{ Anna = 'Failed' }`).
+
+| Context | Tests |
+|---|---|
+| Successful creation | Plugin result returned with `Status = Created`, `InputRow` = CSV row, only enabled non-empty values passed, contract call order (describe, check, connect, create ×N, disconnect), `Backends` block and role → profile map given to the plugin, `WhatIf = $false` passed explicitly |
+| Roles | One account per role with that profile, unknown role → `RoleNotFoundInConfig` and other roles processed, case-insensitive |
+| Per-account failures | `AlreadyExists` / `Failed` results with the plugin errors and the run goes on, `ValueRuleResolutionFailed` without a plugin call, `BackendNoResult` |
+| `-ErrorAction` | Not passed when not given, `SilentlyContinue` silences plugin errors, `Stop` stops at the first refused account after disconnecting |
+| Plugin error that stops the run | Terminating, disconnected first, no further row |
+| `-WhatIf` / `-Confirm` | Passed to the plugin; connects and disconnects anyway |
+| Backend selection | `-Backend` case-insensitive, several backends without `-Backend`, unknown backend, no `Backends` section, no profile for the backend |
+| Refusals before any account | Missing capability, module not found, configuration refused (no connection), connection error (nothing created), invalid JSON |
+| Group membership | Created account added to the resolved groups (empty names skipped) after the account, `GroupMembership` set; account stays `Created` when a group is pending or fails; no group for `AlreadyExists` / `Failed`, a disabled `GroupMember` or `-WhatIf`; a failing `Membership` rule recorded in `GroupMembership.Errors`; plugin error while adding groups stops the run after disconnecting; warning without the `GroupMember` capability; added / pending / failed / preview log lines |
+| Stages (contract 1.1) | `Prepare` calls `Initialize-IAMBackendAccount` only (`Staged`, no group, `-WhatIf` passed, plugin `AlreadyExists` / `Failed` counted); `Complete` calls `New-IAMBackendAccount -Prepared` and adds groups to created accounts; `All` passes no `-Prepared`; `Deferred` counted apart, no group, final warning; `Conflict` counted apart, logged as an error, no group; `Prepare` / `Complete` refused without `PrepareAccount`; a contract 1.0 plugin still runs with `All` |
+| Batch pre-flight (contract 1.2) | Namesakes stopped with `IdentityCollision` before any call for them, other rows created; no HR key in the message; under `-WhatIf` and before the connection; same key is no collision, a missing key is one; one line under two roles is none; resolved values and role given with `-ErrorAction SilentlyContinue`, no `-WhatIf`; rows with failing rules left out; a plugin error for one row silenced; a plugin throw stops the run before connecting; `Prepare` and `Complete` stop namesakes too; a plugin without `Identity` runs as before with one warning; collisions logged as errors and counted `Failed` |
+| Logging | Start / result / summary lines, a one-row CSV counted as 1 user on 5.1, no password and no resolved value in the log |
+| Simple format | Backend block at the root as `Default` |
+
+#### `Set-CustomBackendUser` — 15 tests
+
+Same fake plugin. The run is shared with `New-CustomBackendUser` (private `Invoke-IAMBackendRun`), whose tests cover backend selection, roles, value rules and refusals; these tests cover what the update changes.
+
+| Context | Tests |
+|---|---|
+| Successful update | `Status = Updated` with `InputRow`, `Set-IAMBackendAccount` called (never `New-IAMBackendAccount`) in the contract order, resolved values such as `Enabled` from a `Conditional` rule |
+| Per-account outcomes | `NotFound` / `Failed` results with the plugin errors and the run goes on |
+| Plugin requirements | Missing `SetAccount` capability (no connection), plugin error that stops the run after disconnecting |
+| `-WhatIf`, `-Confirm`, `-ErrorAction` | Passed to the plugin; `-ErrorAction Stop` stops at the first refused account |
+| Batch pre-flight (contract 1.2) | Namesakes without HR key updated by neither, with and without `-WhatIf`; a plugin without `Identity` runs as before with one warning |
+| Logging and warnings | `Updated` / `was not found` / summary with the update statuses, preview logged as "would update", `GroupMember` warning |
 
 ---
 

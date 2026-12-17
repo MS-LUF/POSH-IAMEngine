@@ -5,7 +5,9 @@ function Write-IAMFileLogEntry {
     .DESCRIPTION
         Creates the target folder if needed. Defaults to '$env:USERPROFILE\Documents\Logs' and a
         filename of 'IAMENGINE-{yyyyMMdd}.log' when the File section (or its members) is absent.
-        Never throws — returns $false on any failure so the caller can fall back gracefully.
+        Never throws - returns $false on any failure so the caller can fall back gracefully.
+        Writes under -WhatIf too: a cmdlet run with -WhatIf passes $WhatIfPreference to the
+        functions it calls, and the log of a preview is not a change to preview.
     .PARAMETER Line
         The fully formatted log line to append.
     .PARAMETER FileConfig
@@ -36,10 +38,10 @@ function Write-IAMFileLogEntry {
 
     try {
         if (-not (Test-Path -Path $folder -PathType Container)) {
-            New-Item -Path $folder -ItemType Directory -Force -ErrorAction Stop | Out-Null
+            New-Item -Path $folder -ItemType Directory -Force -ErrorAction Stop -WhatIf:$false -Confirm:$false | Out-Null
         }
         $filePath = Join-Path $folder $fileName
-        Add-Content -Path $filePath -Value $Line -Encoding UTF8 -ErrorAction Stop
+        Add-Content -Path $filePath -Value $Line -Encoding UTF8 -ErrorAction Stop -WhatIf:$false -Confirm:$false
         return $true
     } catch {
         return $false

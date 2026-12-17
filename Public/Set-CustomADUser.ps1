@@ -43,6 +43,13 @@
             - 'replace' behavior: fetches the user's current MemberOf, calls Remove-ADGroupMember
               for all current groups, then Add-ADGroupMember for the desired groups.
 
+          Batch pre-flight: before the first update, every row and role is resolved to its
+          SamAccountName and its HR key (the EmployeeID parameter, when the profile enables it). Two
+          rows on different CSV lines that resolve to the same SamAccountName with different or
+          missing HR keys are namesakes: none of them is processed, each gets an IdentityCollision
+          error and counts as Failed. This also runs under -WhatIf. The same line under two roles,
+          or the same EmployeeID on two lines, is not a collision.
+
       .PARAMETER ConfigPath
           Path to the JSON configuration file describing the AD parameter mapping rules.
           The same file used with New-CustomADUser is compatible.
@@ -135,12 +142,17 @@
           $countFailed   = 0
           $countWhatIf   = 0
 
+          # Batch pre-flight: rows that would write to the same account for different people stop here.
+          $collisions = Find-IAMIdentityCollision -Entry @(Get-IAMADIdentityEntry -Users @($users) -Profiles $profiles) -Label 'AD account'
+
           Write-Verbose "Config loaded from '$ConfigPath' ($($profiles.Count) profile(s)). Processing $($users.Count) user(s) from '$CsvPath'."
           Write-IAMLog -Level Information -Message "Set-CustomADUser started: config='$ConfigPath' ($($profiles.Count) profile(s)), csv='$CsvPath' ($($users.Count) user(s))." -LogConfig $LogConfig
       }
 
       process {
+          $csvLine = 1
           foreach ($user in $users) {
+              $csvLine++
               $csvRow = @{}
               $user.PSObject.Properties | ForEach-Object { $csvRow[$_.Name] = $_.Value }
 
@@ -162,6 +174,21 @@
                               ),
                               'RoleNotFoundInConfig',
                               [System.Management.Automation.ErrorCategory]::ObjectNotFound,
+                              $role
+                          )
+                      )
+                      continue
+                  }
+
+                  if ($collisions.ContainsKey("$csvLine|$role")) {
+                      $collisionMsg = $collisions["$csvLine|$role"]
+                      $countFailed++
+                      Write-IAMLog -Level Error -Message $collisionMsg -LogConfig $LogConfig
+                      $PSCmdlet.WriteError(
+                          [System.Management.Automation.ErrorRecord]::new(
+                              [System.InvalidOperationException]::new($collisionMsg),
+                              'IdentityCollision',
+                              [System.Management.Automation.ErrorCategory]::InvalidData,
                               $role
                           )
                       )
@@ -460,7 +487,12 @@
                               try {
                                   $gn = Invoke-IAMValueRule -Rule $mDef.ValueRule -CsvRow $csvRow -FieldConstraints $adConfig.FieldConstraints
                                   if ($null -ne $gn -and ($gn -isnot [string] -or $gn -ne '')) { $wgNames.Add([string]$gn) }
-                              } catch { }
+                              } catch {
+                                  # Shown in the preview instead of being dropped: the real run would
+                                  # record this failure in GroupMembership.Errors.
+                                  Write-Verbose "WhatIf: a group value rule could not be resolved for '$samAccountName': $($_.Exception.Message)"
+                                  $wgNames.Add("<unresolved: $($_.Exception.Message)>")
+                              }
                           }
                           $grpWhatIf = "`n  ADGroupMember ($wgBehav): $($wgNames -join ', ')"
                       }

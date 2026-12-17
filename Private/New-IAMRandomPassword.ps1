@@ -5,12 +5,13 @@ function New-IAMRandomPassword {
     .DESCRIPTION
         Computes the required character count as ceil(EntropyBits / log2(charsetSize)).
         The charset is 69 characters (upper + lower + digits + special), giving ~6.11 bits
-        per character. Examples: 80 bits → 14 chars, 128 bits → 21 chars, 256 bits → 42 chars.
+        per character. Examples: 80 bits -> 14 chars, 128 bits -> 21 chars, 256 bits -> 42 chars.
 
         At least one character from each category is guaranteed to satisfy AD complexity rules.
     .PARAMETER EntropyBits
         Desired password entropy in bits. Defaults to 128.
     #>
+    [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseShouldProcessForStateChangingFunctions', '', Justification = 'Only generates and returns a string; it changes no system state.')]
     param(
         [ValidateRange(40, 512)]
         [int]$EntropyBits = 128

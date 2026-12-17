@@ -4,25 +4,25 @@ function Invoke-IAMValueRule {
         Resolves a JSON value rule to a concrete value given a CSV row.
     .DESCRIPTION
         Supported rule types:
-          Field       — direct value from a CSV column
-          Template    — string template with {Field}, {Field:N}, {Field:Start:Len} tokens
-          Static      — fixed value defined in the config
-          Conditional — value depends on a condition evaluated against the CSV row
+          Field       - direct value from a CSV column
+          Template    - string template with {Field}, {Field:N}, {Field:Start:Len} tokens
+          Static      - fixed value defined in the config
+          Conditional - value depends on a condition evaluated against the CSV row
 
         Supported transforms (applied in order after value resolution):
-          RemoveDiacritics  — strip accent marks (é→e, à→a, ü→u …)
-          ToLower           — lowercase
-          ToUpper           — uppercase
-          Trim              — strip leading/trailing whitespace
-          RemoveSpaces      — remove all whitespace characters
-          RemoveSpecialChars — keep only alphanumeric, hyphen, underscore, dot
+          RemoveDiacritics  - strip accent marks (e.g. e-acute -> e, a-grave -> a, u-umlaut -> u)
+          ToLower           - lowercase
+          ToUpper           - uppercase
+          Trim              - strip leading/trailing whitespace
+          RemoveSpaces      - remove all whitespace characters
+          RemoveSpecialChars - keep only alphanumeric, hyphen, underscore, dot
           { "Type": "MaxLength", "Length": N, "OnExceed": "Truncate"|"Error" }
-                            — cap the resolved attribute value to N characters (OnExceed
+                            - cap the resolved attribute value to N characters (OnExceed
                               defaults to "Truncate"; "Error" rejects the value instead)
 
         FieldConstraints (optional) declares a MaxLength per CSV field, applied to the raw
         field value wherever it is consumed (Field rules, and each {FieldName} token inside
-        Template rules) — independently of which attribute/transform ends up using it.
+        Template rules) - independently of which attribute/transform ends up using it.
     #>
     param(
         [Parameter(Mandatory)]
@@ -78,7 +78,7 @@ function Invoke-IAMValueRule {
         }
     }
 
-    # Apply transforms sequentially — only on string values
+    # Apply transforms sequentially - only on string values
     if ($Rule.Transforms -and ($value -is [string])) {
         foreach ($transform in $Rule.Transforms) {
             if ($transform -is [string]) {

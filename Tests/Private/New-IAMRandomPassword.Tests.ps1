@@ -1,14 +1,14 @@
 BeforeAll {
     . "$PSScriptRoot\..\..\Private\New-IAMRandomPassword.ps1"
 
-    # Charset mirroring the function's definition — used to verify output composition
+    # Charset mirroring the function's definition - used to verify output composition
     $script:Upper   = 'ABCDEFGHJKLMNPQRSTUVWXYZ'
     $script:Lower   = 'abcdefghjkmnpqrstuvwxyz'
     $script:Digits  = '23456789'
     $script:Special = '!@#$%^&*()-_=+'
 
     # Expected lengths: ceil(bits / log2(69))
-    # log2(69) ≈ 6.1084 — charset is 24+23+8+14 = 69 chars
+    # log2(69) ~= 6.1084 - charset is 24+23+8+14 = 69 chars
     $script:ExpectedLength = @{
         40  = 7
         80  = 14
@@ -20,19 +20,19 @@ BeforeAll {
 Describe 'New-IAMRandomPassword' {
 
     Context 'Length generated per entropy level' {
-        It 'Entropy 40 bits → 7 characters' {
+        It 'Entropy 40 bits -> 7 characters' {
             (New-IAMRandomPassword -EntropyBits 40).Length | Should -Be 7
         }
 
-        It 'Entropy 80 bits → 14 characters' {
+        It 'Entropy 80 bits -> 14 characters' {
             (New-IAMRandomPassword -EntropyBits 80).Length | Should -Be 14
         }
 
-        It 'Entropy 128 bits (default) → 21 characters' {
+        It 'Entropy 128 bits (default) -> 21 characters' {
             (New-IAMRandomPassword -EntropyBits 128).Length | Should -Be 21
         }
 
-        It 'Entropy 256 bits → 42 characters' {
+        It 'Entropy 256 bits -> 42 characters' {
             (New-IAMRandomPassword -EntropyBits 256).Length | Should -Be 42
         }
 

@@ -1,0 +1,1140 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<test-results xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="nunit_schema_2.5.xsd" name="Pester" total="467" errors="0" failures="0" not-run="0" inconclusive="0" ignored="0" skipped="0" invalid="0" date="2026-11-26" time="14:41:54">
+  <environment clr-version="4.0.30319.42000" user-domain="SHADOW-P40KSB9L" cwd="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE" platform="Microsoft Windows 11 Home|C:\WINDOWS|\Device\Harddisk0\Partition4" machine-name="SHADOW-P40KSB9L" nunit-version="2.5.8.0" os-version="10.0.26300" user="Shadow" />
+  <culture-info current-culture="en-US" current-uiculture="en-US" />
+  <test-suite type="TestFixture" name="Pester" executed="True" result="Success" success="True" time="16.0274" asserts="0" description="Pester">
+    <results>
+      <test-suite type="TestFixture" name="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Encoding.Tests.ps1" executed="True" result="Success" success="True" time="1.2184" asserts="0" description="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Encoding.Tests.ps1">
+        <results>
+          <test-suite type="TestFixture" name="Repository encoding" executed="True" result="Success" success="True" time="0.6714" asserts="0" description="Repository encoding">
+            <results>
+              <test-suite type="ParameterizedTest" name="Repository encoding.Finds PowerShell files to check" executed="True" result="Success" success="True" time="0.1128" asserts="0" description="Finds PowerShell files to check">
+                <results>
+                  <test-case description="Finds PowerShell files to check" name="Repository encoding.Finds PowerShell files to check(45)" time="0.1128" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="ParameterizedTest" name="Repository encoding.&lt;Name&gt; contains only ASCII characters" executed="True" result="Success" success="True" time="0.5065" asserts="0" description="&lt;Name&gt; contains only ASCII characters">
+                <results>
+                  <test-case description="Private\ConvertTo-IAMNoDiacritics.ps1 contains only ASCII characters" name="Repository encoding.Private\ConvertTo-IAMNoDiacritics.ps1 contains only ASCII characters" time="0.0309" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Private\ConvertTo-IAMSecureString.ps1 contains only ASCII characters" name="Repository encoding.Private\ConvertTo-IAMSecureString.ps1 contains only ASCII characters" time="0.0059" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Private\Find-IAMIdentityCollision.ps1 contains only ASCII characters" name="Repository encoding.Private\Find-IAMIdentityCollision.ps1 contains only ASCII characters" time="0.0061" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Private\Get-IAMADIdentityEntry.ps1 contains only ASCII characters" name="Repository encoding.Private\Get-IAMADIdentityEntry.ps1 contains only ASCII characters" time="0.0087" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Private\Import-IAMBackendPlugin.ps1 contains only ASCII characters" name="Repository encoding.Private\Import-IAMBackendPlugin.ps1 contains only ASCII characters" time="0.0065" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Private\Invoke-IAMBackendRun.ps1 contains only ASCII characters" name="Repository encoding.Private\Invoke-IAMBackendRun.ps1 contains only ASCII characters" time="0.0074" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Private\Invoke-IAMValueRule.ps1 contains only ASCII characters" name="Repository encoding.Private\Invoke-IAMValueRule.ps1 contains only ASCII characters" time="0.0059" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Private\Limit-IAMFieldLength.ps1 contains only ASCII characters" name="Repository encoding.Private\Limit-IAMFieldLength.ps1 contains only ASCII characters" time="0.0057" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Private\New-IAMRandomPassword.ps1 contains only ASCII characters" name="Repository encoding.Private\New-IAMRandomPassword.ps1 contains only ASCII characters" time="0.0057" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Private\Resolve-IAMConfigProfiles.ps1 contains only ASCII characters" name="Repository encoding.Private\Resolve-IAMConfigProfiles.ps1 contains only ASCII characters" time="0.0064" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Private\Resolve-IAMTemplate.ps1 contains only ASCII characters" name="Repository encoding.Private\Resolve-IAMTemplate.ps1 contains only ASCII characters" time="0.029" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Private\Test-IAMEventLogSourceExists.ps1 contains only ASCII characters" name="Repository encoding.Private\Test-IAMEventLogSourceExists.ps1 contains only ASCII characters" time="0.0059" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Private\Write-IAMEventLogEntry.ps1 contains only ASCII characters" name="Repository encoding.Private\Write-IAMEventLogEntry.ps1 contains only ASCII characters" time="0.0056" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Private\Write-IAMFileLogEntry.ps1 contains only ASCII characters" name="Repository encoding.Private\Write-IAMFileLogEntry.ps1 contains only ASCII characters" time="0.0085" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Private\Write-IAMLog.ps1 contains only ASCII characters" name="Repository encoding.Private\Write-IAMLog.ps1 contains only ASCII characters" time="0.0091" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Public\New-CustomADUser.ps1 contains only ASCII characters" name="Repository encoding.Public\New-CustomADUser.ps1 contains only ASCII characters" time="0.0123" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Public\New-CustomBackendUser.ps1 contains only ASCII characters" name="Repository encoding.Public\New-CustomBackendUser.ps1 contains only ASCII characters" time="0.0139" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Public\Set-CustomADUser.ps1 contains only ASCII characters" name="Repository encoding.Public\Set-CustomADUser.ps1 contains only ASCII characters" time="0.016" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Public\Set-CustomBackendUser.ps1 contains only ASCII characters" name="Repository encoding.Public\Set-CustomBackendUser.ps1 contains only ASCII characters" time="0.0102" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Tests\Private\ConvertTo-IAMNoDiacritics.Tests.ps1 contains only ASCII characters" name="Repository encoding.Tests\Private\ConvertTo-IAMNoDiacritics.Tests.ps1 contains only ASCII characters" time="0.0174" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Tests\Private\ConvertTo-IAMSecureString.Tests.ps1 contains only ASCII characters" name="Repository encoding.Tests\Private\ConvertTo-IAMSecureString.Tests.ps1 contains only ASCII characters" time="0.008" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Tests\Private\Find-IAMIdentityCollision.Tests.ps1 contains only ASCII characters" name="Repository encoding.Tests\Private\Find-IAMIdentityCollision.Tests.ps1 contains only ASCII characters" time="0.0088" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Tests\Private\Get-IAMADIdentityEntry.Tests.ps1 contains only ASCII characters" name="Repository encoding.Tests\Private\Get-IAMADIdentityEntry.Tests.ps1 contains only ASCII characters" time="0.0063" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Tests\Private\Import-IAMBackendPlugin.Tests.ps1 contains only ASCII characters" name="Repository encoding.Tests\Private\Import-IAMBackendPlugin.Tests.ps1 contains only ASCII characters" time="0.0112" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Tests\Private\Invoke-IAMValueRule.Tests.ps1 contains only ASCII characters" name="Repository encoding.Tests\Private\Invoke-IAMValueRule.Tests.ps1 contains only ASCII characters" time="0.0066" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Tests\Private\Limit-IAMFieldLength.Tests.ps1 contains only ASCII characters" name="Repository encoding.Tests\Private\Limit-IAMFieldLength.Tests.ps1 contains only ASCII characters" time="0.0063" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Tests\Private\New-IAMRandomPassword.Tests.ps1 contains only ASCII characters" name="Repository encoding.Tests\Private\New-IAMRandomPassword.Tests.ps1 contains only ASCII characters" time="0.0077" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Tests\Private\Resolve-IAMConfigProfiles.Tests.ps1 contains only ASCII characters" name="Repository encoding.Tests\Private\Resolve-IAMConfigProfiles.Tests.ps1 contains only ASCII characters" time="0.0076" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Tests\Private\Resolve-IAMTemplate.Tests.ps1 contains only ASCII characters" name="Repository encoding.Tests\Private\Resolve-IAMTemplate.Tests.ps1 contains only ASCII characters" time="0.0087" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Tests\Private\Test-IAMEventLogSourceExists.Tests.ps1 contains only ASCII characters" name="Repository encoding.Tests\Private\Test-IAMEventLogSourceExists.Tests.ps1 contains only ASCII characters" time="0.0066" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Tests\Private\Write-IAMEventLogEntry.Tests.ps1 contains only ASCII characters" name="Repository encoding.Tests\Private\Write-IAMEventLogEntry.Tests.ps1 contains only ASCII characters" time="0.0095" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Tests\Private\Write-IAMFileLogEntry.Tests.ps1 contains only ASCII characters" name="Repository encoding.Tests\Private\Write-IAMFileLogEntry.Tests.ps1 contains only ASCII characters" time="0.0739" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Tests\Private\Write-IAMLog.Tests.ps1 contains only ASCII characters" name="Repository encoding.Tests\Private\Write-IAMLog.Tests.ps1 contains only ASCII characters" time="0.0264" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Tests\Public\New-CustomADUser.Tests.ps1 contains only ASCII characters" name="Repository encoding.Tests\Public\New-CustomADUser.Tests.ps1 contains only ASCII characters" time="0.0149" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Tests\Public\New-CustomBackendUser.Tests.ps1 contains only ASCII characters" name="Repository encoding.Tests\Public\New-CustomBackendUser.Tests.ps1 contains only ASCII characters" time="0.014" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Tests\Public\Set-CustomADUser.Tests.ps1 contains only ASCII characters" name="Repository encoding.Tests\Public\Set-CustomADUser.Tests.ps1 contains only ASCII characters" time="0.0163" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Tests\Public\Set-CustomBackendUser.Tests.ps1 contains only ASCII characters" name="Repository encoding.Tests\Public\Set-CustomBackendUser.Tests.ps1 contains only ASCII characters" time="0.0061" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Tests\Stubs\Modules\IAMENGINE.FakeBackend\IAMENGINE.FakeBackend.psd1 contains only ASCII characters" name="Repository encoding.Tests\Stubs\Modules\IAMENGINE.FakeBackend\IAMENGINE.FakeBackend.psd1 contains only ASCII characters" time="0.0051" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Tests\Stubs\Modules\IAMENGINE.FakeBackend\IAMENGINE.FakeBackend.psm1 contains only ASCII characters" name="Repository encoding.Tests\Stubs\Modules\IAMENGINE.FakeBackend\IAMENGINE.FakeBackend.psm1 contains only ASCII characters" time="0.0066" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Tests\Stubs\Modules\IAMENGINE.PartialBackend\IAMENGINE.PartialBackend.psm1 contains only ASCII characters" name="Repository encoding.Tests\Stubs\Modules\IAMENGINE.PartialBackend\IAMENGINE.PartialBackend.psm1 contains only ASCII characters" time="0.0052" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Tests\Stubs\ActiveDirectory.Stubs.ps1 contains only ASCII characters" name="Repository encoding.Tests\Stubs\ActiveDirectory.Stubs.ps1 contains only ASCII characters" time="0.0055" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Tests\Encoding.Tests.ps1 contains only ASCII characters" name="Repository encoding.Tests\Encoding.Tests.ps1 contains only ASCII characters" time="0.007" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Tests\Run-Tests.ps1 contains only ASCII characters" name="Repository encoding.Tests\Run-Tests.ps1 contains only ASCII characters" time="0.0056" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="IAMENGINE.psd1 contains only ASCII characters" name="Repository encoding.IAMENGINE.psd1 contains only ASCII characters" time="0.0065" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="IAMENGINE.psm1 contains only ASCII characters" name="Repository encoding.IAMENGINE.psm1 contains only ASCII characters" time="0.0089" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+            </results>
+          </test-suite>
+        </results>
+      </test-suite>
+      <test-suite type="TestFixture" name="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\ConvertTo-IAMNoDiacritics.Tests.ps1" executed="True" result="Success" success="True" time="0.239" asserts="0" description="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\ConvertTo-IAMNoDiacritics.Tests.ps1">
+        <results>
+          <test-suite type="TestFixture" name="ConvertTo-IAMNoDiacritics" executed="True" result="Success" success="True" time="0.1566" asserts="0" description="ConvertTo-IAMNoDiacritics">
+            <results>
+              <test-suite type="TestFixture" name="ConvertTo-IAMNoDiacritics.Removing common accents" executed="True" result="Success" success="True" time="0.1158" asserts="0" description="ConvertTo-IAMNoDiacritics.Removing common accents">
+                <results>
+                  <test-case description="Removes the acute accent: e acute -&gt; e" name="ConvertTo-IAMNoDiacritics.Removing common accents.Removes the acute accent: e acute -&gt; e" time="0.0491" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Removes the grave accent: a grave -&gt; a" name="ConvertTo-IAMNoDiacritics.Removing common accents.Removes the grave accent: a grave -&gt; a" time="0.0064" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Removes the umlaut: u umlaut -&gt; u" name="ConvertTo-IAMNoDiacritics.Removing common accents.Removes the umlaut: u umlaut -&gt; u" time="0.0063" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Removes the cedilla: c cedilla -&gt; c" name="ConvertTo-IAMNoDiacritics.Removing common accents.Removes the cedilla: c cedilla -&gt; c" time="0.007" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Removes the tilde: n tilde -&gt; n" name="ConvertTo-IAMNoDiacritics.Removing common accents.Removes the tilde: n tilde -&gt; n" time="0.0068" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Removes the umlaut on e: e umlaut -&gt; e" name="ConvertTo-IAMNoDiacritics.Removing common accents.Removes the umlaut on e: e umlaut -&gt; e" time="0.0139" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Handles a string with several types of diacritics" name="ConvertTo-IAMNoDiacritics.Removing common accents.Handles a string with several types of diacritics" time="0.0121" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Handles a string with a circumflex accent: a circumflex -&gt; a" name="ConvertTo-IAMNoDiacritics.Removing common accents.Handles a string with a circumflex accent: a circumflex -&gt; a" time="0.0067" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="ConvertTo-IAMNoDiacritics.Strings without diacritics" executed="True" result="Success" success="True" time="0.1501" asserts="0" description="ConvertTo-IAMNoDiacritics.Strings without diacritics">
+                <results>
+                  <test-case description="Leaves an ASCII string unchanged" name="ConvertTo-IAMNoDiacritics.Strings without diacritics.Leaves an ASCII string unchanged" time="0.0083" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Leaves digits and special characters unchanged" name="ConvertTo-IAMNoDiacritics.Strings without diacritics.Leaves digits and special characters unchanged" time="0.0065" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Returns an unchanged empty string" name="ConvertTo-IAMNoDiacritics.Strings without diacritics.Returns an unchanged empty string" time="0.0062" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Preserves case" name="ConvertTo-IAMNoDiacritics.Strings without diacritics.Preserves case" time="0.0063" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+            </results>
+          </test-suite>
+        </results>
+      </test-suite>
+      <test-suite type="TestFixture" name="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\ConvertTo-IAMSecureString.Tests.ps1" executed="True" result="Success" success="True" time="0.1579" asserts="0" description="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\ConvertTo-IAMSecureString.Tests.ps1">
+        <results>
+          <test-suite type="TestFixture" name="ConvertTo-IAMSecureString" executed="True" result="Success" success="True" time="0.0931" asserts="0" description="ConvertTo-IAMSecureString">
+            <results>
+              <test-case description="Returns a SecureString" name="ConvertTo-IAMSecureString.Returns a SecureString" time="0.0374" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Keeps every character of the password" name="ConvertTo-IAMSecureString.Keeps every character of the password" time="0.0174" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Refuses an empty password" name="ConvertTo-IAMSecureString.Refuses an empty password" time="0.0314" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+        </results>
+      </test-suite>
+      <test-suite type="TestFixture" name="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\Find-IAMIdentityCollision.Tests.ps1" executed="True" result="Success" success="True" time="0.2297" asserts="0" description="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\Find-IAMIdentityCollision.Tests.ps1">
+        <results>
+          <test-suite type="TestFixture" name="Find-IAMIdentityCollision" executed="True" result="Success" success="True" time="0.1618" asserts="0" description="Find-IAMIdentityCollision">
+            <results>
+              <test-case description="Returns an empty table for no entry" name="Find-IAMIdentityCollision.Returns an empty table for no entry" time="0.0316" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Reports both lines of one identity with different keys, keyed line|role" name="Find-IAMIdentityCollision.Reports both lines of one identity with different keys, keyed line|role" time="0.0294" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Compares identities without regard to case" name="Find-IAMIdentityCollision.Compares identities without regard to case" time="0.0071" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Is not a collision when the keys are equal (case and spaces ignored)" name="Find-IAMIdentityCollision.Is not a collision when the keys are equal (case and spaces ignored)" time="0.0066" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Is not a collision for one line under two roles, even without a key" name="Find-IAMIdentityCollision.Is not a collision for one line under two roles, even without a key" time="0.0071" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Reports every role of a colliding line, and lists the other lines in order" name="Find-IAMIdentityCollision.Reports every role of a colliding line, and lists the other lines in order" time="0.0123" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Leaves out a line whose only partners have its own key" name="Find-IAMIdentityCollision.Leaves out a line whose only partners have its own key" time="0.0164" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Ignores entries without an identity, and accepts dictionaries" name="Find-IAMIdentityCollision.Ignores entries without an identity, and accepts dictionaries" time="0.0119" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Matches the role of a key without regard to case" name="Find-IAMIdentityCollision.Matches the role of a key without regard to case" time="0.01" asserts="0" success="True" result="Success" executed="True" />
+              <test-suite type="ParameterizedTest" name="Find-IAMIdentityCollision.Is a collision when either key is missing" executed="True" result="Success" success="True" time="0.0214" asserts="0" description="Is a collision when either key is missing">
+                <results>
+                  <test-case description="Is a collision when either key is missing" name="Find-IAMIdentityCollision.Is a collision when either key is missing(&quot;K2&quot;,null)" time="0.0092" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Is a collision when either key is missing" name="Find-IAMIdentityCollision.Is a collision when either key is missing(&quot;&quot;,&quot;K1&quot;)" time="0.0057" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Is a collision when either key is missing" name="Find-IAMIdentityCollision.Is a collision when either key is missing(null,null)" time="0.0064" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+            </results>
+          </test-suite>
+        </results>
+      </test-suite>
+      <test-suite type="TestFixture" name="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\Get-IAMADIdentityEntry.Tests.ps1" executed="True" result="Success" success="True" time="0.3044" asserts="0" description="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\Get-IAMADIdentityEntry.Tests.ps1">
+        <results>
+          <test-suite type="TestFixture" name="Get-IAMADIdentityEntry" executed="True" result="Success" success="True" time="0.1351" asserts="0" description="Get-IAMADIdentityEntry">
+            <results>
+              <test-case description="Gives each row its CSV line, SamAccountName and EmployeeID, with the FieldConstraints applied" name="Get-IAMADIdentityEntry.Gives each row its CSV line, SamAccountName and EmployeeID, with the FieldConstraints applied" time="0.0761" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Gives one entry per role, and no key when the profile does not enable EmployeeID" name="Get-IAMADIdentityEntry.Gives one entry per role, and no key when the profile does not enable EmployeeID" time="0.0197" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Gives no entry for an unknown role or a rule that fails, and keeps counting the lines" name="Get-IAMADIdentityEntry.Gives no entry for an unknown role or a rule that fails, and keeps counting the lines" time="0.0115" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Gives no key for an empty EmployeeID" name="Get-IAMADIdentityEntry.Gives no key for an empty EmployeeID" time="0.0098" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Returns nothing for no row" name="Get-IAMADIdentityEntry.Returns nothing for no row" time="0.0092" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+        </results>
+      </test-suite>
+      <test-suite type="TestFixture" name="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\Import-IAMBackendPlugin.Tests.ps1" executed="True" result="Success" success="True" time="0.4084" asserts="0" description="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\Import-IAMBackendPlugin.Tests.ps1">
+        <results>
+          <test-suite type="TestFixture" name="Import-IAMBackendPlugin" executed="True" result="Success" success="True" time="0.3204" asserts="0" description="Import-IAMBackendPlugin">
+            <results>
+              <test-suite type="TestFixture" name="Import-IAMBackendPlugin.A plugin that honours the contract" executed="True" result="Success" success="True" time="0.1662" asserts="0" description="Import-IAMBackendPlugin.A plugin that honours the contract">
+                <results>
+                  <test-case description="Imports the module named in Module, globally, and returns it with its description" name="Import-IAMBackendPlugin.A plugin that honours the contract.Imports the module named in Module, globally, and returns it with its description" time="0.0786" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Exposes the contract functions through the module, for module-qualified calls" name="Import-IAMBackendPlugin.A plugin that honours the contract.Exposes the contract functions through the module, for module-qualified calls" time="0.0236" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Reuses a module that is already loaded" name="Import-IAMBackendPlugin.A plugin that honours the contract.Reuses a module that is already loaded" time="0.0344" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Accepts a MinimumVersion the module meets" name="Import-IAMBackendPlugin.A plugin that honours the contract.Accepts a MinimumVersion the module meets" time="0.0228" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Import-IAMBackendPlugin.Refusals" executed="True" result="Success" success="True" time="0.3137" asserts="0" description="Import-IAMBackendPlugin.Refusals">
+                <results>
+                  <test-case description="Requires Backends..Module" name="Import-IAMBackendPlugin.Refusals.Requires Backends..Module" time="0.0204" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Refuses a MinimumVersion that is not a version" name="Import-IAMBackendPlugin.Refusals.Refuses a MinimumVersion that is not a version" time="0.009" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Refuses a module that cannot be found, saying how to fix it" name="Import-IAMBackendPlugin.Refusals.Refuses a module that cannot be found, saying how to fix it" time="0.0141" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Refuses a module older than MinimumVersion" name="Import-IAMBackendPlugin.Refusals.Refuses a module older than MinimumVersion" time="0.014" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Refuses a module that is not a plugin" name="Import-IAMBackendPlugin.Refusals.Refuses a module that is not a plugin" time="0.0102" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Refuses another contract major version" name="Import-IAMBackendPlugin.Refusals.Refuses another contract major version" time="0.0218" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Refuses a plugin without a required capability, listing what it provides" name="Import-IAMBackendPlugin.Refusals.Refuses a plugin without a required capability, listing what it provides" time="0.0277" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Refuses a plugin that does not export the run-level contract functions" name="Import-IAMBackendPlugin.Refusals.Refuses a plugin that does not export the run-level contract functions" time="0.0228" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+            </results>
+          </test-suite>
+        </results>
+      </test-suite>
+      <test-suite type="TestFixture" name="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\Invoke-IAMValueRule.Tests.ps1" executed="True" result="Success" success="True" time="0.5613" asserts="0" description="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\Invoke-IAMValueRule.Tests.ps1">
+        <results>
+          <test-suite type="TestFixture" name="Invoke-IAMValueRule" executed="True" result="Success" success="True" time="0.4364" asserts="0" description="Invoke-IAMValueRule">
+            <results>
+              <test-suite type="TestFixture" name="Invoke-IAMValueRule.Field type" executed="True" result="Success" success="True" time="0.04" asserts="0" description="Invoke-IAMValueRule.Field type">
+                <results>
+                  <test-case description="Returns the direct value of the CSV field" name="Invoke-IAMValueRule.Field type.Returns the direct value of the CSV field" time="0.0223" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Throws an exception if the Field property is missing" name="Invoke-IAMValueRule.Field type.Throws an exception if the Field property is missing" time="0.011" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Invoke-IAMValueRule.Template type" executed="True" result="Success" success="True" time="0.0647" asserts="0" description="Invoke-IAMValueRule.Template type">
+                <results>
+                  <test-case description="Resolves a multi-field template" name="Invoke-IAMValueRule.Template type.Resolves a multi-field template" time="0.0087" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Throws an exception if the Template property is missing" name="Invoke-IAMValueRule.Template type.Throws an exception if the Template property is missing" time="0.0095" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Invoke-IAMValueRule.Static type" executed="True" result="Success" success="True" time="0.0988" asserts="0" description="Invoke-IAMValueRule.Static type">
+                <results>
+                  <test-case description="Returns a string value" name="Invoke-IAMValueRule.Static type.Returns a string value" time="0.0115" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Returns a boolean value" name="Invoke-IAMValueRule.Static type.Returns a boolean value" time="0.0078" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Returns $null if Value is $null" name="Invoke-IAMValueRule.Static type.Returns $null if Value is $null" time="0.0059" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Invoke-IAMValueRule.Conditional type - operators" executed="True" result="Success" success="True" time="0.1882" asserts="0" description="Invoke-IAMValueRule.Conditional type - operators">
+                <results>
+                  <test-case description="Operator Equals: true condition -&gt; TrueValue" name="Invoke-IAMValueRule.Conditional type - operators.Operator Equals: true condition -&gt; TrueValue" time="0.0108" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Operator Equals: false condition -&gt; FalseValue" name="Invoke-IAMValueRule.Conditional type - operators.Operator Equals: false condition -&gt; FalseValue" time="0.0074" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Operator NotEquals" name="Invoke-IAMValueRule.Conditional type - operators.Operator NotEquals" time="0.0065" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Operator Contains" name="Invoke-IAMValueRule.Conditional type - operators.Operator Contains" time="0.0064" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Operator StartsWith" name="Invoke-IAMValueRule.Conditional type - operators.Operator StartsWith" time="0.0062" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Operator EndsWith" name="Invoke-IAMValueRule.Conditional type - operators.Operator EndsWith" time="0.0064" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Operator GreaterThan: numeric" name="Invoke-IAMValueRule.Conditional type - operators.Operator GreaterThan: numeric" time="0.0101" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Operator LessThan: numeric" name="Invoke-IAMValueRule.Conditional type - operators.Operator LessThan: numeric" time="0.007" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Throws an exception for an unknown operator" name="Invoke-IAMValueRule.Conditional type - operators.Throws an exception for an unknown operator" time="0.0116" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Throws an exception if the Condition property is missing" name="Invoke-IAMValueRule.Conditional type - operators.Throws an exception if the Condition property is missing" time="0.0093" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Invoke-IAMValueRule.Unknown type" executed="True" result="Success" success="True" time="0.204" asserts="0" description="Invoke-IAMValueRule.Unknown type">
+                <results>
+                  <test-case description="Throws an exception for an unknown rule type" name="Invoke-IAMValueRule.Unknown type.Throws an exception for an unknown rule type" time="0.0094" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Invoke-IAMValueRule.Transforms" executed="True" result="Success" success="True" time="0.2954" asserts="0" description="Invoke-IAMValueRule.Transforms">
+                <results>
+                  <test-case description="RemoveDiacritics removes accents" name="Invoke-IAMValueRule.Transforms.RemoveDiacritics removes accents" time="0.0075" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="ToLower lowercases" name="Invoke-IAMValueRule.Transforms.ToLower lowercases" time="0.0063" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="ToUpper uppercases" name="Invoke-IAMValueRule.Transforms.ToUpper uppercases" time="0.0138" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Trim removes leading and trailing spaces" name="Invoke-IAMValueRule.Transforms.Trim removes leading and trailing spaces" time="0.0072" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="RemoveSpaces removes all spaces" name="Invoke-IAMValueRule.Transforms.RemoveSpaces removes all spaces" time="0.0072" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="RemoveSpecialChars keeps only a-z A-Z 0-9 - _ ." name="Invoke-IAMValueRule.Transforms.RemoveSpecialChars keeps only a-z A-Z 0-9 - _ ." time="0.0069" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Chains RemoveDiacritics then ToLower" name="Invoke-IAMValueRule.Transforms.Chains RemoveDiacritics then ToLower" time="0.0073" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Chains several transforms on a template" name="Invoke-IAMValueRule.Transforms.Chains several transforms on a template" time="0.0121" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Does not apply transforms to a non-string value (boolean)" name="Invoke-IAMValueRule.Transforms.Does not apply transforms to a non-string value (boolean)" time="0.007" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Throws an exception for an unknown transform" name="Invoke-IAMValueRule.Transforms.Throws an exception for an unknown transform" time="0.0088" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Invoke-IAMValueRule.MaxLength transform (parameterized)" executed="True" result="Success" success="True" time="0.3686" asserts="0" description="Invoke-IAMValueRule.MaxLength transform (parameterized)">
+                <results>
+                  <test-case description="Truncates the resolved value to Length characters (default OnExceed)" name="Invoke-IAMValueRule.MaxLength transform (parameterized).Truncates the resolved value to Length characters (default OnExceed)" time="0.0182" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Leaves a value within Length unchanged" name="Invoke-IAMValueRule.MaxLength transform (parameterized).Leaves a value within Length unchanged" time="0.0077" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Throws when the value exceeds Length and OnExceed is Error" name="Invoke-IAMValueRule.MaxLength transform (parameterized).Throws when the value exceeds Length and OnExceed is Error" time="0.0111" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Combines with a preceding string transform" name="Invoke-IAMValueRule.MaxLength transform (parameterized).Combines with a preceding string transform" time="0.0082" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Throws an exception if the Length property is missing" name="Invoke-IAMValueRule.MaxLength transform (parameterized).Throws an exception if the Length property is missing" time="0.0106" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Throws an exception for an unknown parameterized transform type" name="Invoke-IAMValueRule.MaxLength transform (parameterized).Throws an exception for an unknown parameterized transform type" time="0.0101" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Invoke-IAMValueRule.FieldConstraints" executed="True" result="Success" success="True" time="0.4278" asserts="0" description="Invoke-IAMValueRule.FieldConstraints">
+                <results>
+                  <test-case description="Truncates a Field-type value per FieldConstraints (Truncate mode)" name="Invoke-IAMValueRule.FieldConstraints.Truncates a Field-type value per FieldConstraints (Truncate mode)" time="0.0116" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Throws for a Field-type value exceeding FieldConstraints (Error mode)" name="Invoke-IAMValueRule.FieldConstraints.Throws for a Field-type value exceeding FieldConstraints (Error mode)" time="0.0092" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Applies FieldConstraints to fields referenced inside a Template" name="Invoke-IAMValueRule.FieldConstraints.Applies FieldConstraints to fields referenced inside a Template" time="0.0122" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Is unaffected when FieldConstraints is omitted" name="Invoke-IAMValueRule.FieldConstraints.Is unaffected when FieldConstraints is omitted" time="0.0065" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Combines with an attribute-level MaxLength transform" name="Invoke-IAMValueRule.FieldConstraints.Combines with an attribute-level MaxLength transform" time="0.0117" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+            </results>
+          </test-suite>
+        </results>
+      </test-suite>
+      <test-suite type="TestFixture" name="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\Limit-IAMFieldLength.Tests.ps1" executed="True" result="Success" success="True" time="0.2435" asserts="0" description="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\Limit-IAMFieldLength.Tests.ps1">
+        <results>
+          <test-suite type="TestFixture" name="Limit-IAMFieldLength" executed="True" result="Success" success="True" time="0.1531" asserts="0" description="Limit-IAMFieldLength">
+            <results>
+              <test-suite type="TestFixture" name="Limit-IAMFieldLength.Values within the limit" executed="True" result="Success" success="True" time="0.0225" asserts="0" description="Limit-IAMFieldLength.Values within the limit">
+                <results>
+                  <test-case description="Returns the value unchanged when shorter than MaxLength" name="Limit-IAMFieldLength.Values within the limit.Returns the value unchanged when shorter than MaxLength" time="0.009" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Returns the value unchanged when exactly MaxLength" name="Limit-IAMFieldLength.Values within the limit.Returns the value unchanged when exactly MaxLength" time="0.0067" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Limit-IAMFieldLength.Truncate mode (default)" executed="True" result="Success" success="True" time="0.0446" asserts="0" description="Limit-IAMFieldLength.Truncate mode (default)">
+                <results>
+                  <test-case description="Truncates a value exceeding MaxLength" name="Limit-IAMFieldLength.Truncate mode (default).Truncates a value exceeding MaxLength" time="0.0081" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Truncates explicitly when OnExceed is Truncate" name="Limit-IAMFieldLength.Truncate mode (default).Truncates explicitly when OnExceed is Truncate" time="0.0073" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Limit-IAMFieldLength.Error mode" executed="True" result="Success" success="True" time="0.0938" asserts="0" description="Limit-IAMFieldLength.Error mode">
+                <results>
+                  <test-case description="Throws when the value exceeds MaxLength and OnExceed is Error" name="Limit-IAMFieldLength.Error mode.Throws when the value exceeds MaxLength and OnExceed is Error" time="0.0144" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Includes the Context text in the error message" name="Limit-IAMFieldLength.Error mode.Includes the Context text in the error message" time="0.0099" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Includes the max length and actual length in the error message" name="Limit-IAMFieldLength.Error mode.Includes the max length and actual length in the error message" time="0.0091" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Does not throw when the value is within the limit" name="Limit-IAMFieldLength.Error mode.Does not throw when the value is within the limit" time="0.0082" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Limit-IAMFieldLength.Non-string values" executed="True" result="Success" success="True" time="0.1244" asserts="0" description="Limit-IAMFieldLength.Non-string values">
+                <results>
+                  <test-case description="Returns $true unchanged" name="Limit-IAMFieldLength.Non-string values.Returns $true unchanged" time="0.0087" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Returns $null unchanged" name="Limit-IAMFieldLength.Non-string values.Returns $null unchanged" time="0.0074" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Returns an empty string unchanged" name="Limit-IAMFieldLength.Non-string values.Returns an empty string unchanged" time="0.0068" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Limit-IAMFieldLength.Invalid OnExceed value" executed="True" result="Success" success="True" time="0.1466" asserts="0" description="Limit-IAMFieldLength.Invalid OnExceed value">
+                <results>
+                  <test-case description="Throws for an unrecognized OnExceed value" name="Limit-IAMFieldLength.Invalid OnExceed value.Throws for an unrecognized OnExceed value" time="0.0141" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+            </results>
+          </test-suite>
+        </results>
+      </test-suite>
+      <test-suite type="TestFixture" name="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\New-IAMRandomPassword.Tests.ps1" executed="True" result="Success" success="True" time="0.4948" asserts="0" description="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\New-IAMRandomPassword.Tests.ps1">
+        <results>
+          <test-suite type="TestFixture" name="New-IAMRandomPassword" executed="True" result="Success" success="True" time="0.4097" asserts="0" description="New-IAMRandomPassword">
+            <results>
+              <test-suite type="TestFixture" name="New-IAMRandomPassword.Length generated per entropy level" executed="True" result="Success" success="True" time="0.0718" asserts="0" description="New-IAMRandomPassword.Length generated per entropy level">
+                <results>
+                  <test-case description="Entropy 40 bits -&gt; 7 characters" name="New-IAMRandomPassword.Length generated per entropy level.Entropy 40 bits -&gt; 7 characters" time="0.0287" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Entropy 80 bits -&gt; 14 characters" name="New-IAMRandomPassword.Length generated per entropy level.Entropy 80 bits -&gt; 14 characters" time="0.0078" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Entropy 128 bits (default) -&gt; 21 characters" name="New-IAMRandomPassword.Length generated per entropy level.Entropy 128 bits (default) -&gt; 21 characters" time="0.0113" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Entropy 256 bits -&gt; 42 characters" name="New-IAMRandomPassword.Length generated per entropy level.Entropy 256 bits -&gt; 42 characters" time="0.0089" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Calling without a parameter uses 128 bits by default" name="New-IAMRandomPassword.Length generated per entropy level.Calling without a parameter uses 128 bits by default" time="0.0078" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="New-IAMRandomPassword.Active Directory complexity compliance" executed="True" result="Success" success="True" time="0.1175" asserts="0" description="New-IAMRandomPassword.Active Directory complexity compliance">
+                <results>
+                  <test-case description="Contains at least one uppercase letter from the charset" name="New-IAMRandomPassword.Active Directory complexity compliance.Contains at least one uppercase letter from the charset" time="0.0085" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Contains at least one lowercase letter from the charset" name="New-IAMRandomPassword.Active Directory complexity compliance.Contains at least one lowercase letter from the charset" time="0.0061" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Contains at least one digit from the charset" name="New-IAMRandomPassword.Active Directory complexity compliance.Contains at least one digit from the charset" time="0.0093" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Contains at least one special character from the charset" name="New-IAMRandomPassword.Active Directory complexity compliance.Contains at least one special character from the charset" time="0.0062" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Contains only characters from the allowed charset" name="New-IAMRandomPassword.Active Directory complexity compliance.Contains only characters from the allowed charset" time="0.006" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="New-IAMRandomPassword.Ambiguous characters excluded from the charset" executed="True" result="Success" success="True" time="0.3595" asserts="0" description="New-IAMRandomPassword.Ambiguous characters excluded from the charset">
+                <results>
+                  <test-case description="Does not generate the character 0 (zero)" name="New-IAMRandomPassword.Ambiguous characters excluded from the charset.Does not generate the character 0 (zero)" time="0.1279" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Does not generate the character 1 (one)" name="New-IAMRandomPassword.Ambiguous characters excluded from the charset.Does not generate the character 1 (one)" time="0.1075" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="New-IAMRandomPassword.Randomness" executed="True" result="Success" success="True" time="0.3762" asserts="0" description="New-IAMRandomPassword.Randomness">
+                <results>
+                  <test-case description="Two successive calls produce different passwords" name="New-IAMRandomPassword.Randomness.Two successive calls produce different passwords" time="0.0105" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="New-IAMRandomPassword.Parameter validation" executed="True" result="Success" success="True" time="0.4032" asserts="0" description="New-IAMRandomPassword.Parameter validation">
+                <results>
+                  <test-case description="Throws an error if EntropyBits is less than 40" name="New-IAMRandomPassword.Parameter validation.Throws an error if EntropyBits is less than 40" time="0.0095" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Throws an error if EntropyBits is greater than 512" name="New-IAMRandomPassword.Parameter validation.Throws an error if EntropyBits is greater than 512" time="0.0111" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+            </results>
+          </test-suite>
+        </results>
+      </test-suite>
+      <test-suite type="TestFixture" name="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\Resolve-IAMConfigProfiles.Tests.ps1" executed="True" result="Success" success="True" time="0.2566" asserts="0" description="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\Resolve-IAMConfigProfiles.Tests.ps1">
+        <results>
+          <test-suite type="TestFixture" name="Resolve-IAMConfigProfiles" executed="True" result="Success" success="True" time="0.1763" asserts="0" description="Resolve-IAMConfigProfiles">
+            <results>
+              <test-suite type="TestFixture" name="Resolve-IAMConfigProfiles.Simple format - ActiveDirectory key at the root level" executed="True" result="Success" success="True" time="0.0375" asserts="0" description="Resolve-IAMConfigProfiles.Simple format - ActiveDirectory key at the root level">
+                <results>
+                  <test-case description="Returns a hashtable object" name="Resolve-IAMConfigProfiles.Simple format - ActiveDirectory key at the root level.Returns a hashtable object" time="0.0145" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="The hashtable contains a Default entry" name="Resolve-IAMConfigProfiles.Simple format - ActiveDirectory key at the root level.The hashtable contains a Default entry" time="0.0065" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="The Default profile contains the original ActiveDirectory section" name="Resolve-IAMConfigProfiles.Simple format - ActiveDirectory key at the root level.The Default profile contains the original ActiveDirectory section" time="0.0082" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Resolve-IAMConfigProfiles.Multi-profile format - named keys at the root level" executed="True" result="Success" success="True" time="0.0681" asserts="0" description="Resolve-IAMConfigProfiles.Multi-profile format - named keys at the root level">
+                <results>
+                  <test-case description="Returns a hashtable with as many entries as valid profiles" name="Resolve-IAMConfigProfiles.Multi-profile format - named keys at the root level.Returns a hashtable with as many entries as valid profiles" time="0.0078" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="All profile names are present in the hashtable" name="Resolve-IAMConfigProfiles.Multi-profile format - named keys at the root level.All profile names are present in the hashtable" time="0.0065" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Each profile exposes its own ActiveDirectory section" name="Resolve-IAMConfigProfiles.Multi-profile format - named keys at the root level.Each profile exposes its own ActiveDirectory section" time="0.0085" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Resolve-IAMConfigProfiles.Invalid config - no profile with an ActiveDirectory section" executed="True" result="Success" success="True" time="0.0883" asserts="0" description="Resolve-IAMConfigProfiles.Invalid config - no profile with an ActiveDirectory section">
+                <results>
+                  <test-case description="Throws an exception if no valid profile is found" name="Resolve-IAMConfigProfiles.Invalid config - no profile with an ActiveDirectory section.Throws an exception if no valid profile is found" time="0.0105" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Resolve-IAMConfigProfiles.Multi-profile format - profile without ActiveDirectory is skipped" executed="True" result="Success" success="True" time="0.1059" asserts="0" description="Resolve-IAMConfigProfiles.Multi-profile format - profile without ActiveDirectory is skipped">
+                <results>
+                  <test-case description="Skips profiles lacking an ActiveDirectory section" name="Resolve-IAMConfigProfiles.Multi-profile format - profile without ActiveDirectory is skipped.Skips profiles lacking an ActiveDirectory section" time="0.0112" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Resolve-IAMConfigProfiles.Case-insensitivity of profile keys" executed="True" result="Success" success="True" time="0.1218" asserts="0" description="Resolve-IAMConfigProfiles.Case-insensitivity of profile keys">
+                <results>
+                  <test-case description="ContainsKey is case-insensitive" name="Resolve-IAMConfigProfiles.Case-insensitivity of profile keys.ContainsKey is case-insensitive" time="0.009" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Resolve-IAMConfigProfiles.Backend plugin sections (-SectionName)" executed="True" result="Success" success="True" time="0.1703" asserts="0" description="Resolve-IAMConfigProfiles.Backend plugin sections (-SectionName)">
+                <results>
+                  <test-case description="Keeps only the profiles that have the named section" name="Resolve-IAMConfigProfiles.Backend plugin sections (-SectionName).Keeps only the profiles that have the named section" time="0.0116" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Never treats the Backends section as a profile, although it holds a block of that name" name="Resolve-IAMConfigProfiles.Backend plugin sections (-SectionName).Never treats the Backends section as a profile, although it holds a block of that name" time="0.0061" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Still defaults to ActiveDirectory" name="Resolve-IAMConfigProfiles.Backend plugin sections (-SectionName).Still defaults to ActiveDirectory" time="0.0066" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Accepts the simple format with the section at the root level, as Default" name="Resolve-IAMConfigProfiles.Backend plugin sections (-SectionName).Accepts the simple format with the section at the root level, as Default" time="0.0072" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Names the section in the error when no profile has it" name="Resolve-IAMConfigProfiles.Backend plugin sections (-SectionName).Names the section in the error when no profile has it" time="0.0084" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+            </results>
+          </test-suite>
+        </results>
+      </test-suite>
+      <test-suite type="TestFixture" name="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\Resolve-IAMTemplate.Tests.ps1" executed="True" result="Success" success="True" time="0.3001" asserts="0" description="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\Resolve-IAMTemplate.Tests.ps1">
+        <results>
+          <test-suite type="TestFixture" name="Resolve-IAMTemplate" executed="True" result="Success" success="True" time="0.2103" asserts="0" description="Resolve-IAMTemplate">
+            <results>
+              <test-suite type="TestFixture" name="Resolve-IAMTemplate.Token {Field} - full value" executed="True" result="Success" success="True" time="0.0487" asserts="0" description="Resolve-IAMTemplate.Token {Field} - full value">
+                <results>
+                  <test-case description="Substitutes a simple token" name="Resolve-IAMTemplate.Token {Field} - full value.Substitutes a simple token" time="0.0104" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Substitutes several tokens in the same template" name="Resolve-IAMTemplate.Token {Field} - full value.Substitutes several tokens in the same template" time="0.0108" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Preserves literal text around tokens" name="Resolve-IAMTemplate.Token {Field} - full value.Preserves literal text around tokens" time="0.0069" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Returns an empty string for a missing field" name="Resolve-IAMTemplate.Token {Field} - full value.Returns an empty string for a missing field" time="0.0071" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Returns an empty string for an empty field" name="Resolve-IAMTemplate.Token {Field} - full value.Returns an empty string for an empty field" time="0.0067" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Resolve-IAMTemplate.Token {Field:N} - first N characters" executed="True" result="Success" success="True" time="0.0974" asserts="0" description="Resolve-IAMTemplate.Token {Field:N} - first N characters">
+                <results>
+                  <test-case description="Returns the first 2 characters" name="Resolve-IAMTemplate.Token {Field:N} - first N characters.Returns the first 2 characters" time="0.0079" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Returns the first 1 character" name="Resolve-IAMTemplate.Token {Field:N} - first N characters.Returns the first 1 character" time="0.0068" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Returns the full value if N &gt;= field length" name="Resolve-IAMTemplate.Token {Field:N} - first N characters.Returns the full value if N &gt;= field length" time="0.0071" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Returns an empty string if N = 0" name="Resolve-IAMTemplate.Token {Field:N} - first N characters.Returns an empty string if N = 0" time="0.0069" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Combines a short token and a full token" name="Resolve-IAMTemplate.Token {Field:N} - first N characters.Combines a short token and a full token" time="0.0133" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Resolve-IAMTemplate.Token {Field:Start:Length} - substring" executed="True" result="Success" success="True" time="0.1356" asserts="0" description="Resolve-IAMTemplate.Token {Field:Start:Length} - substring">
+                <results>
+                  <test-case description="Extracts a substring starting at index 0" name="Resolve-IAMTemplate.Token {Field:Start:Length} - substring.Extracts a substring starting at index 0" time="0.0101" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Extracts a substring starting at a non-zero index" name="Resolve-IAMTemplate.Token {Field:Start:Length} - substring.Extracts a substring starting at a non-zero index" time="0.0071" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Truncates if Length exceeds the end of the string" name="Resolve-IAMTemplate.Token {Field:Start:Length} - substring.Truncates if Length exceeds the end of the string" time="0.0072" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Returns an empty string if Start &gt;= field length" name="Resolve-IAMTemplate.Token {Field:Start:Length} - substring.Returns an empty string if Start &gt;= field length" time="0.0071" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Resolve-IAMTemplate.FieldConstraints" executed="True" result="Success" success="True" time="0.204" asserts="0" description="Resolve-IAMTemplate.FieldConstraints">
+                <results>
+                  <test-case description="Truncates the field value before substitution (Truncate mode)" name="Resolve-IAMTemplate.FieldConstraints.Truncates the field value before substitution (Truncate mode)" time="0.0113" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Applies the constraint before explicit {Field:Start:Length} slicing" name="Resolve-IAMTemplate.FieldConstraints.Applies the constraint before explicit {Field:Start:Length} slicing" time="0.0075" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Throws when the field exceeds MaxLength and OnExceed is Error" name="Resolve-IAMTemplate.FieldConstraints.Throws when the field exceeds MaxLength and OnExceed is Error" time="0.0124" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Leaves the value unchanged when it is within MaxLength" name="Resolve-IAMTemplate.FieldConstraints.Leaves the value unchanged when it is within MaxLength" time="0.0073" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Does not affect fields not listed in FieldConstraints" name="Resolve-IAMTemplate.FieldConstraints.Does not affect fields not listed in FieldConstraints" time="0.0071" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Ignores a constraint entry without a MaxLength property" name="Resolve-IAMTemplate.FieldConstraints.Ignores a constraint entry without a MaxLength property" time="0.0083" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Behaves identically when FieldConstraints is omitted" name="Resolve-IAMTemplate.FieldConstraints.Behaves identically when FieldConstraints is omitted" time="0.0074" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+            </results>
+          </test-suite>
+        </results>
+      </test-suite>
+      <test-suite type="TestFixture" name="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\Test-IAMEventLogSourceExists.Tests.ps1" executed="True" result="Success" success="True" time="0.0959" asserts="0" description="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\Test-IAMEventLogSourceExists.Tests.ps1">
+        <results>
+          <test-suite type="TestFixture" name="Test-IAMEventLogSourceExists" executed="True" result="Success" success="True" time="0.0289" asserts="0" description="Test-IAMEventLogSourceExists">
+            <results>
+              <test-case description="Returns $false for a source name that is not registered" name="Test-IAMEventLogSourceExists.Returns $false for a source name that is not registered" time="0.0114" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Returns a boolean value" name="Test-IAMEventLogSourceExists.Returns a boolean value" time="0.0112" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+        </results>
+      </test-suite>
+      <test-suite type="TestFixture" name="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\Write-IAMEventLogEntry.Tests.ps1" executed="True" result="Success" success="True" time="0.8405" asserts="0" description="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\Write-IAMEventLogEntry.Tests.ps1">
+        <results>
+          <test-suite type="TestFixture" name="Write-IAMEventLogEntry" executed="True" result="Success" success="True" time="0.755" asserts="0" description="Write-IAMEventLogEntry">
+            <results>
+              <test-suite type="TestFixture" name="Write-IAMEventLogEntry.Defaults" executed="True" result="Success" success="True" time="0.429" asserts="0" description="Write-IAMEventLogEntry.Defaults">
+                <results>
+                  <test-case description="Uses LogName &quot;Application&quot; and Source &quot;IAMENGINE&quot; when not configured" name="Write-IAMEventLogEntry.Defaults.Uses LogName &quot;Application&quot; and Source &quot;IAMENGINE&quot; when not configured" time="0.3369" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Uses default event IDs 1000/2000/3000 for Information/Warning/Error" name="Write-IAMEventLogEntry.Defaults.Uses default event IDs 1000/2000/3000 for Information/Warning/Error" time="0.0844" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Write-IAMEventLogEntry.Config-driven event IDs and target" executed="True" result="Success" success="True" time="0.5315" asserts="0" description="Write-IAMEventLogEntry.Config-driven event IDs and target">
+                <results>
+                  <test-case description="Uses the per-level event IDs from EventLogConfig" name="Write-IAMEventLogEntry.Config-driven event IDs and target.Uses the per-level event IDs from EventLogConfig" time="0.0466" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Uses a custom LogName and Source when configured" name="Write-IAMEventLogEntry.Config-driven event IDs and target.Uses a custom LogName and Source when configured" time="0.0442" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Write-IAMEventLogEntry.Event source registration" executed="True" result="Success" success="True" time="0.6507" asserts="0" description="Write-IAMEventLogEntry.Event source registration">
+                <results>
+                  <test-case description="Registers the source via New-EventLog when it does not already exist" name="Write-IAMEventLogEntry.Event source registration.Registers the source via New-EventLog when it does not already exist" time="0.0673" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Skips New-EventLog when the source already exists" name="Write-IAMEventLogEntry.Event source registration.Skips New-EventLog when the source already exists" time="0.0391" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Write-IAMEventLogEntry.Failure handling" executed="True" result="Success" success="True" time="0.7485" asserts="0" description="Write-IAMEventLogEntry.Failure handling">
+                <results>
+                  <test-case description="Returns $false instead of throwing when Write-EventLog fails" name="Write-IAMEventLogEntry.Failure handling.Returns $false instead of throwing when Write-EventLog fails" time="0.0442" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Returns $false instead of throwing when source registration fails" name="Write-IAMEventLogEntry.Failure handling.Returns $false instead of throwing when source registration fails" time="0.0468" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+            </results>
+          </test-suite>
+        </results>
+      </test-suite>
+      <test-suite type="TestFixture" name="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\Write-IAMFileLogEntry.Tests.ps1" executed="True" result="Success" success="True" time="0.3158" asserts="0" description="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\Write-IAMFileLogEntry.Tests.ps1">
+        <results>
+          <test-suite type="TestFixture" name="Write-IAMFileLogEntry" executed="True" result="Success" success="True" time="0.2258" asserts="0" description="Write-IAMFileLogEntry">
+            <results>
+              <test-suite type="TestFixture" name="Write-IAMFileLogEntry.Explicit File config" executed="True" result="Success" success="True" time="0.0941" asserts="0" description="Write-IAMFileLogEntry.Explicit File config">
+                <results>
+                  <test-case description="Creates the target folder if it does not exist and returns $true" name="Write-IAMFileLogEntry.Explicit File config.Creates the target folder if it does not exist and returns $true" time="0.0288" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Appends successive lines to the same file" name="Write-IAMFileLogEntry.Explicit File config.Appends successive lines to the same file" time="0.0165" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Expands environment variables in Path" name="Write-IAMFileLogEntry.Explicit File config.Expands environment variables in Path" time="0.0121" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Substitutes {yyyyMMdd} in the filename with the current date" name="Write-IAMFileLogEntry.Explicit File config.Substitutes {yyyyMMdd} in the filename with the current date" time="0.0105" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Write-IAMFileLogEntry.Default path resolution (FileConfig absent)" executed="True" result="Success" success="True" time="0.1213" asserts="0" description="Write-IAMFileLogEntry.Default path resolution (FileConfig absent)">
+                <results>
+                  <test-case description="Falls back to USERPROFILE\Documents\Logs and the default filename pattern" name="Write-IAMFileLogEntry.Default path resolution (FileConfig absent).Falls back to USERPROFILE\Documents\Logs and the default filename pattern" time="0.0155" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Write-IAMFileLogEntry.Under -WhatIf (a cmdlet called with -WhatIf sets $WhatIfPreference for its callees)" executed="True" result="Success" success="True" time="0.1442" asserts="0" description="Write-IAMFileLogEntry.Under -WhatIf (a cmdlet called with -WhatIf sets $WhatIfPreference for its callees)">
+                <results>
+                  <test-case description="Still creates the folder and writes the line: the log is not a change to preview" name="Write-IAMFileLogEntry.Under -WhatIf (a cmdlet called with -WhatIf sets $WhatIfPreference for its callees).Still creates the folder and writes the line: the log is not a change to preview" time="0.0131" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Write-IAMFileLogEntry.Failure handling" executed="True" result="Success" success="True" time="0.218" asserts="0" description="Write-IAMFileLogEntry.Failure handling">
+                <results>
+                  <test-case description="Returns $false instead of throwing when the target cannot be written" name="Write-IAMFileLogEntry.Failure handling.Returns $false instead of throwing when the target cannot be written" time="0.062" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+            </results>
+          </test-suite>
+        </results>
+      </test-suite>
+      <test-suite type="TestFixture" name="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\Write-IAMLog.Tests.ps1" executed="True" result="Success" success="True" time="0.5515" asserts="0" description="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Private\Write-IAMLog.Tests.ps1">
+        <results>
+          <test-suite type="TestFixture" name="Write-IAMLog" executed="True" result="Success" success="True" time="0.4581" asserts="0" description="Write-IAMLog">
+            <results>
+              <test-suite type="TestFixture" name="Write-IAMLog.Logging disabled or absent" executed="True" result="Success" success="True" time="0.0551" asserts="0" description="Write-IAMLog.Logging disabled or absent">
+                <results>
+                  <test-case description="Does nothing when LogConfig is $null" name="Write-IAMLog.Logging disabled or absent.Does nothing when LogConfig is $null" time="0.0243" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Does nothing when Logging.Enabled is $false" name="Write-IAMLog.Logging disabled or absent.Does nothing when Logging.Enabled is $false" time="0.0241" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Write-IAMLog.MinimumLevel filtering" executed="True" result="Success" success="True" time="0.2003" asserts="0" description="Write-IAMLog.MinimumLevel filtering">
+                <results>
+                  <test-case description="Skips a level below MinimumLevel" name="Write-IAMLog.MinimumLevel filtering.Skips a level below MinimumLevel" time="0.0257" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Writes a level at or above MinimumLevel" name="Write-IAMLog.MinimumLevel filtering.Writes a level at or above MinimumLevel" time="0.0505" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Defaults to Information when MinimumLevel is absent" name="Write-IAMLog.MinimumLevel filtering.Defaults to Information when MinimumLevel is absent" time="0.0351" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Defaults to Information when MinimumLevel is an unrecognized value" name="Write-IAMLog.MinimumLevel filtering.Defaults to Information when MinimumLevel is an unrecognized value" time="0.0247" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Write-IAMLog.Mode dispatch" executed="True" result="Success" success="True" time="0.2965" asserts="0" description="Write-IAMLog.Mode dispatch">
+                <results>
+                  <test-case description="Uses file logging by default (Mode absent)" name="Write-IAMLog.Mode dispatch.Uses file logging by default (Mode absent)" time="0.0253" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Uses Event Log when Mode = EventLog and does not fall back to file on success" name="Write-IAMLog.Mode dispatch.Uses Event Log when Mode = EventLog and does not fall back to file on success" time="0.0368" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Falls back to file logging when the Event Log write fails" name="Write-IAMLog.Mode dispatch.Falls back to file logging when the Event Log write fails" time="0.0272" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Write-IAMLog.Message content" executed="True" result="Success" success="True" time="0.3678" asserts="0" description="Write-IAMLog.Message content">
+                <results>
+                  <test-case description="Passes a line containing the level tag and message text to the file writer" name="Write-IAMLog.Message content.Passes a line containing the level tag and message text to the file writer" time="0.0278" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Forwards the EventLog config section to the event log writer" name="Write-IAMLog.Message content.Forwards the EventLog config section to the event log writer" time="0.0367" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Write-IAMLog.Both targets fail" executed="True" result="Success" success="True" time="0.4518" asserts="0" description="Write-IAMLog.Both targets fail">
+                <results>
+                  <test-case description="Surfaces an Error-level failure via Write-Warning without throwing" name="Write-IAMLog.Both targets fail.Surfaces an Error-level failure via Write-Warning without throwing" time="0.0363" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Surfaces a non-Error failure via Write-Verbose without throwing" name="Write-IAMLog.Both targets fail.Surfaces a non-Error failure via Write-Verbose without throwing" time="0.0412" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+            </results>
+          </test-suite>
+        </results>
+      </test-suite>
+      <test-suite type="TestFixture" name="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Public\New-CustomADUser.Tests.ps1" executed="True" result="Success" success="True" time="3.2535" asserts="0" description="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Public\New-CustomADUser.Tests.ps1">
+        <results>
+          <test-suite type="TestFixture" name="New-CustomADUser" executed="True" result="Success" success="True" time="1.909" asserts="0" description="New-CustomADUser">
+            <results>
+              <test-suite type="TestFixture" name="New-CustomADUser.Successful creation" executed="True" result="Success" success="True" time="0.3519" asserts="0" description="New-CustomADUser.Successful creation">
+                <results>
+                  <test-case description="Returns a result object with Status = Created" name="New-CustomADUser.Successful creation.Returns a result object with Status = Created" time="0.0974" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="SamAccountName is correctly resolved from the template" name="New-CustomADUser.Successful creation.SamAccountName is correctly resolved from the template" time="0.0281" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="GeneratedPassword is not null and not empty" name="New-CustomADUser.Successful creation.GeneratedPassword is not null and not empty" time="0.0232" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Calls New-ADUser once" name="New-CustomADUser.Successful creation.Calls New-ADUser once" time="0.0421" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Passes the Path from DefaultOU to New-ADUser" name="New-CustomADUser.Successful creation.Passes the Path from DefaultOU to New-ADUser" time="0.0256" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Passes OtherAttributes to New-ADUser" name="New-CustomADUser.Successful creation.Passes OtherAttributes to New-ADUser" time="0.0268" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="ADUser is null without -PassThru" name="New-CustomADUser.Successful creation.ADUser is null without -PassThru" time="0.0202" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="ADUser is populated with -PassThru" name="New-CustomADUser.Successful creation.ADUser is populated with -PassThru" time="0.0345" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Disabled parameters (Enabled=false) are not passed" name="New-CustomADUser.Successful creation.Disabled parameters (Enabled=false) are not passed" time="0.0297" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="New-CustomADUser.Account already exists" executed="True" result="Success" success="True" time="0.4622" asserts="0" description="New-CustomADUser.Account already exists">
+                <results>
+                  <test-case description="Returns an object with Status = AlreadyExists" name="New-CustomADUser.Account already exists.Returns an object with Status = AlreadyExists" time="0.0302" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Does not call New-ADUser" name="New-CustomADUser.Account already exists.Does not call New-ADUser" time="0.0237" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="GeneratedPassword is null" name="New-CustomADUser.Account already exists.GeneratedPassword is null" time="0.0171" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Writes a non-terminating error" name="New-CustomADUser.Account already exists.Writes a non-terminating error" time="0.0209" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="New-CustomADUser.WhatIf mode" executed="True" result="Success" success="True" time="0.5327" asserts="0" description="New-CustomADUser.WhatIf mode">
+                <results>
+                  <test-case description="Returns an object with Status = WhatIf" name="New-CustomADUser.WhatIf mode.Returns an object with Status = WhatIf" time="0.0342" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Does not call New-ADUser" name="New-CustomADUser.WhatIf mode.Does not call New-ADUser" time="0.0201" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="New-CustomADUser.New-ADUser failure" executed="True" result="Success" success="True" time="0.6062" asserts="0" description="New-CustomADUser.New-ADUser failure">
+                <results>
+                  <test-case description="Returns an object with Status = Failed" name="New-CustomADUser.New-ADUser failure.Returns an object with Status = Failed" time="0.0356" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Error contains the exception message" name="New-CustomADUser.New-ADUser failure.Error contains the exception message" time="0.0208" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="New-CustomADUser.Processing multiple users" executed="True" result="Success" success="True" time="0.7006" asserts="0" description="New-CustomADUser.Processing multiple users">
+                <results>
+                  <test-case description="Returns as many objects as users in the CSV" name="New-CustomADUser.Processing multiple users.Returns as many objects as users in the CSV" time="0.0395" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Calls New-ADUser once per user" name="New-CustomADUser.Processing multiple users.Calls New-ADUser once per user" time="0.0343" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="New-CustomADUser.Entropy override via cmdlet parameter" executed="True" result="Success" success="True" time="0.7444" asserts="0" description="New-CustomADUser.Entropy override via cmdlet parameter">
+                <results>
+                  <test-case description="Uses the entropy provided as a parameter (256 bits -&gt; 42 chars)" name="New-CustomADUser.Entropy override via cmdlet parameter.Uses the entropy provided as a parameter (256 bits -&gt; 42 chars)" time="0.0256" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="New-CustomADUser.Loading errors" executed="True" result="Success" success="True" time="0.8028" asserts="0" description="New-CustomADUser.Loading errors">
+                <results>
+                  <test-case description="Throws a terminating error if ConfigPath does not exist" name="New-CustomADUser.Loading errors.Throws a terminating error if ConfigPath does not exist" time="0.01" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Throws a terminating error if CsvPath does not exist" name="New-CustomADUser.Loading errors.Throws a terminating error if CsvPath does not exist" time="0.0087" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Throws a terminating error if the JSON is invalid" name="New-CustomADUser.Loading errors.Throws a terminating error if the JSON is invalid" time="0.0173" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Throws a terminating error if the ActiveDirectory section is missing" name="New-CustomADUser.Loading errors.Throws a terminating error if the ActiveDirectory section is missing" time="0.012" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="New-CustomADUser.Role management" executed="True" result="Success" success="True" time="1.5253" asserts="0" description="New-CustomADUser.Role management">
+                <results>
+                  <test-suite type="TestFixture" name="New-CustomADUser.Role management.Single role - uses the specified profile" executed="True" result="Success" success="True" time="0.1565" asserts="0" description="New-CustomADUser.Role management.Single role - uses the specified profile">
+                    <results>
+                      <test-case description="Returns an object with Status = Created" name="New-CustomADUser.Role management.Single role - uses the specified profile.Returns an object with Status = Created" time="0.0282" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="The Role property contains the name of the role used" name="New-CustomADUser.Role management.Single role - uses the specified profile.The Role property contains the name of the role used" time="0.0257" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="SamAccountName is resolved via the Admin0 profile template" name="New-CustomADUser.Role management.Single role - uses the specified profile.SamAccountName is resolved via the Admin0 profile template" time="0.0205" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="New-ADUser is called with the DefaultOU of the Admin0 profile" name="New-CustomADUser.Role management.Single role - uses the specified profile.New-ADUser is called with the DefaultOU of the Admin0 profile" time="0.0291" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="New-ADUser is called exactly once" name="New-CustomADUser.Role management.Single role - uses the specified profile.New-ADUser is called exactly once" time="0.0288" asserts="0" success="True" result="Success" executed="True" />
+                    </results>
+                  </test-suite>
+                  <test-suite type="TestFixture" name="New-CustomADUser.Role management.Multiple roles - one account per role" executed="True" result="Success" success="True" time="0.3687" asserts="0" description="New-CustomADUser.Role management.Multiple roles - one account per role">
+                    <results>
+                      <test-case description="Returns 2 result objects for 1 CSV row with 2 roles" name="New-CustomADUser.Role management.Multiple roles - one account per role.Returns 2 result objects for 1 CSV row with 2 roles" time="0.0466" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="Calls New-ADUser once per role" name="New-CustomADUser.Role management.Multiple roles - one account per role.Calls New-ADUser once per role" time="0.0392" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="Results contain both roles in the Role property" name="New-CustomADUser.Role management.Multiple roles - one account per role.Results contain both roles in the Role property" time="0.0564" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="SamAccountNames are distinct for each role" name="New-CustomADUser.Role management.Multiple roles - one account per role.SamAccountNames are distinct for each role" time="0.0429" asserts="0" success="True" result="Success" executed="True" />
+                    </results>
+                  </test-suite>
+                  <test-suite type="TestFixture" name="New-CustomADUser.Role management.Empty Roles column - uses the Default profile" executed="True" result="Success" success="True" time="0.4477" asserts="0" description="New-CustomADUser.Role management.Empty Roles column - uses the Default profile">
+                    <results>
+                      <test-case description="Role = Default when the Roles column is empty" name="New-CustomADUser.Role management.Empty Roles column - uses the Default profile.Role = Default when the Roles column is empty" time="0.0254" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="SamAccountName is resolved via the Default profile template" name="New-CustomADUser.Role management.Empty Roles column - uses the Default profile.SamAccountName is resolved via the Default profile template" time="0.0287" asserts="0" success="True" result="Success" executed="True" />
+                    </results>
+                  </test-suite>
+                  <test-suite type="TestFixture" name="New-CustomADUser.Role management.Roles column absent from the CSV - uses the Default profile" executed="True" result="Success" success="True" time="0.4984" asserts="0" description="New-CustomADUser.Role management.Roles column absent from the CSV - uses the Default profile">
+                    <results>
+                      <test-case description="Role = Default when the Roles column is absent from the CSV" name="New-CustomADUser.Role management.Roles column absent from the CSV - uses the Default profile.Role = Default when the Roles column is absent from the CSV" time="0.0274" asserts="0" success="True" result="Success" executed="True" />
+                    </results>
+                  </test-suite>
+                  <test-suite type="TestFixture" name="New-CustomADUser.Role management.Unknown role - non-terminating error, row skipped" executed="True" result="Success" success="True" time="0.5498" asserts="0" description="New-CustomADUser.Role management.Unknown role - non-terminating error, row skipped">
+                    <results>
+                      <test-case description="Writes a non-terminating error for an unknown role" name="New-CustomADUser.Role management.Unknown role - non-terminating error, row skipped.Writes a non-terminating error for an unknown role" time="0.0151" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="New-ADUser is not called for an unknown role" name="New-CustomADUser.Role management.Unknown role - non-terminating error, row skipped.New-ADUser is not called for an unknown role" time="0.0159" asserts="0" success="True" result="Success" executed="True" />
+                    </results>
+                  </test-suite>
+                  <test-suite type="TestFixture" name="New-CustomADUser.Role management.Role name case-insensitivity" executed="True" result="Success" success="True" time="0.6025" asserts="0" description="New-CustomADUser.Role management.Role name case-insensitivity">
+                    <results>
+                      <test-case description="Lowercase admin0 matches the Admin0 profile in the JSON" name="New-CustomADUser.Role management.Role name case-insensitivity.Lowercase admin0 matches the Admin0 profile in the JSON" time="0.0309" asserts="0" success="True" result="Success" executed="True" />
+                    </results>
+                  </test-suite>
+                  <test-suite type="TestFixture" name="New-CustomADUser.Role management.Entropy defined per profile" executed="True" result="Success" success="True" time="0.7085" asserts="0" description="New-CustomADUser.Role management.Entropy defined per profile">
+                    <results>
+                      <test-case description="Admin0 (40 bits) generates a 7-character password" name="New-CustomADUser.Role management.Entropy defined per profile.Admin0 (40 bits) generates a 7-character password" time="0.043" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="Admin1 (256 bits) generates a 42-character password" name="New-CustomADUser.Role management.Entropy defined per profile.Admin1 (256 bits) generates a 42-character password" time="0.0389" asserts="0" success="True" result="Success" executed="True" />
+                    </results>
+                  </test-suite>
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="New-CustomADUser.Advanced security parameters" executed="True" result="Success" success="True" time="1.7399" asserts="0" description="New-CustomADUser.Advanced security parameters">
+                <results>
+                  <test-case description="AccountNotDelegated = true is passed to New-ADUser" name="New-CustomADUser.Advanced security parameters.AccountNotDelegated = true is passed to New-ADUser" time="0.0396" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="SmartcardLogonRequired = true is passed to New-ADUser" name="New-CustomADUser.Advanced security parameters.SmartcardLogonRequired = true is passed to New-ADUser" time="0.0252" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="CompoundIdentitySupported = true is passed to New-ADUser" name="New-CustomADUser.Advanced security parameters.CompoundIdentitySupported = true is passed to New-ADUser" time="0.0223" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="KerberosEncryptionType = AES256 is passed to New-ADUser" name="New-CustomADUser.Advanced security parameters.KerberosEncryptionType = AES256 is passed to New-ADUser" time="0.0231" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="AuthenticationPolicy = MyAuthPolicy is passed to New-ADUser" name="New-CustomADUser.Advanced security parameters.AuthenticationPolicy = MyAuthPolicy is passed to New-ADUser" time="0.0269" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="AuthenticationPolicySilo = MyAuthPolicySilo is passed to New-ADUser" name="New-CustomADUser.Advanced security parameters.AuthenticationPolicySilo = MyAuthPolicySilo is passed to New-ADUser" time="0.0246" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="A boolean value of false is passed through (not filtered out) to New-ADUser" name="New-CustomADUser.Advanced security parameters.A boolean value of false is passed through (not filtered out) to New-ADUser" time="0.0264" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="New-CustomADUser.FieldConstraints and MaxLength transform" executed="True" result="Success" success="True" time="1.8924" asserts="0" description="New-CustomADUser.FieldConstraints and MaxLength transform">
+                <results>
+                  <test-case description="Truncates a Field-type parameter per FieldConstraints (Truncate mode)" name="New-CustomADUser.FieldConstraints and MaxLength transform.Truncates a Field-type parameter per FieldConstraints (Truncate mode)" time="0.0333" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Applies FieldConstraints to a field referenced inside an OtherAttributes template" name="New-CustomADUser.FieldConstraints and MaxLength transform.Applies FieldConstraints to a field referenced inside an OtherAttributes template" time="0.0274" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Truncates the resolved attribute value per an attribute-level MaxLength transform" name="New-CustomADUser.FieldConstraints and MaxLength transform.Truncates the resolved attribute value per an attribute-level MaxLength transform" time="0.0205" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Writes a non-terminating error and skips the row when FieldConstraints OnExceed is Error and the field exceeds MaxLength" name="New-CustomADUser.FieldConstraints and MaxLength transform.Writes a non-terminating error and skips the row when FieldConstraints OnExceed is Error and the field exceeds MaxLength" time="0.0255" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Writes a non-terminating error and skips the row when an attribute-level MaxLength transform OnExceed is Error and exceeded" name="New-CustomADUser.FieldConstraints and MaxLength transform.Writes a non-terminating error and skips the row when an attribute-level MaxLength transform OnExceed is Error and exceeded" time="0.0184" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="ADGroupMember" executed="True" result="Success" success="True" time="2.7673" asserts="0" description="ADGroupMember">
+            <results>
+              <test-suite type="TestFixture" name="ADGroupMember.ADGroupMember section disabled (Enabled = false)" executed="True" result="Success" success="True" time="0.0719" asserts="0" description="ADGroupMember.ADGroupMember section disabled (Enabled = false)">
+                <results>
+                  <test-case description="Does not call Add-ADGroupMember when Enabled = false" name="ADGroupMember.ADGroupMember section disabled (Enabled = false).Does not call Add-ADGroupMember when Enabled = false" time="0.0294" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="GroupMembership is null in the result when Enabled = false" name="ADGroupMember.ADGroupMember section disabled (Enabled = false).GroupMembership is null in the result when Enabled = false" time="0.0197" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="ADGroupMember.ADGroupMember section absent from the JSON" executed="True" result="Success" success="True" time="0.1446" asserts="0" description="ADGroupMember.ADGroupMember section absent from the JSON">
+                <results>
+                  <test-case description="Does not call Add-ADGroupMember if the section is absent" name="ADGroupMember.ADGroupMember section absent from the JSON.Does not call Add-ADGroupMember if the section is absent" time="0.0243" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="GroupMembership is null if the section is absent" name="ADGroupMember.ADGroupMember section absent from the JSON.GroupMembership is null if the section is absent" time="0.018" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="ADGroupMember.add mode - Static ValueRule" executed="True" result="Success" success="True" time="0.4285" asserts="0" description="ADGroupMember.add mode - Static ValueRule">
+                <results>
+                  <test-case description="Add-ADGroupMember is called 2 times (once per group)" name="ADGroupMember.add mode - Static ValueRule.Add-ADGroupMember is called 2 times (once per group)" time="0.0469" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Add-ADGroupMember is called with GRP-TEST-1" name="ADGroupMember.add mode - Static ValueRule.Add-ADGroupMember is called with GRP-TEST-1" time="0.0313" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Add-ADGroupMember is called with GRP-TEST-2" name="ADGroupMember.add mode - Static ValueRule.Add-ADGroupMember is called with GRP-TEST-2" time="0.0265" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Add-ADGroupMember receives the correct SamAccountName in -Members" name="ADGroupMember.add mode - Static ValueRule.Add-ADGroupMember receives the correct SamAccountName in -Members" time="0.0276" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="GroupMembership.Behavior = add" name="ADGroupMember.add mode - Static ValueRule.GroupMembership.Behavior = add" time="0.0295" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="GroupMembership.Added contains the 2 groups" name="ADGroupMember.add mode - Static ValueRule.GroupMembership.Added contains the 2 groups" time="0.0252" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="GroupMembership.Removed is empty for a new account" name="ADGroupMember.add mode - Static ValueRule.GroupMembership.Removed is empty for a new account" time="0.0741" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="ADGroupMember.replace mode - same behavior as add for a new account" executed="True" result="Success" success="True" time="0.5356" asserts="0" description="ADGroupMember.replace mode - same behavior as add for a new account">
+                <results>
+                  <test-case description="Add-ADGroupMember is called for the desired groups" name="ADGroupMember.replace mode - same behavior as add for a new account.Add-ADGroupMember is called for the desired groups" time="0.0368" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Remove-ADGroupMember is not called for a new account" name="ADGroupMember.replace mode - same behavior as add for a new account.Remove-ADGroupMember is not called for a new account" time="0.0227" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="GroupMembership.Behavior = replace" name="ADGroupMember.replace mode - same behavior as add for a new account.GroupMembership.Behavior = replace" time="0.0211" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="ADGroupMember.Conditional ValueRule - null FalseValue skipped" executed="True" result="Success" success="True" time="0.6421" asserts="0" description="ADGroupMember.Conditional ValueRule - null FalseValue skipped">
+                <results>
+                  <test-case description="Only calls Add-ADGroupMember for the group whose value is not null" name="ADGroupMember.Conditional ValueRule - null FalseValue skipped.Only calls Add-ADGroupMember for the group whose value is not null" time="0.0273" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="GRP-TOUJOURS is added (non-null result)" name="ADGroupMember.Conditional ValueRule - null FalseValue skipped.GRP-TOUJOURS is added (non-null result)" time="0.0271" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="GroupMembership.Resolved contains only the non-null group" name="ADGroupMember.Conditional ValueRule - null FalseValue skipped.GroupMembership.Resolved contains only the non-null group" time="0.0236" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="ADGroupMember.WhatIf mode - no AD group call" executed="True" result="Success" success="True" time="0.7359" asserts="0" description="ADGroupMember.WhatIf mode - no AD group call">
+                <results>
+                  <test-case description="Does not call Add-ADGroupMember in WhatIf mode" name="ADGroupMember.WhatIf mode - no AD group call.Does not call Add-ADGroupMember in WhatIf mode" time="0.021" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="GroupMembership remains null in WhatIf mode" name="ADGroupMember.WhatIf mode - no AD group call.GroupMembership remains null in WhatIf mode" time="0.0168" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Shows a group value rule that fails as unresolved in the WhatIf preview" name="ADGroupMember.WhatIf mode - no AD group call.Shows a group value rule that fails as unresolved in the WhatIf preview" time="0.0312" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="ADGroupMember.Add-ADGroupMember error - non-terminating" executed="True" result="Success" success="True" time="0.8432" asserts="0" description="ADGroupMember.Add-ADGroupMember error - non-terminating">
+                <results>
+                  <test-case description="Writes a non-terminating error for each failed group" name="ADGroupMember.Add-ADGroupMember error - non-terminating.Writes a non-terminating error for each failed group" time="0.0349" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Status remains Created despite the group error" name="ADGroupMember.Add-ADGroupMember error - non-terminating.Status remains Created despite the group error" time="0.0246" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="GroupMembership.Errors contains the error message" name="ADGroupMember.Add-ADGroupMember error - non-terminating.GroupMembership.Errors contains the error message" time="0.0281" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="New-CustomADUser - batch pre-flight" executed="True" result="Success" success="True" time="2.9572" asserts="0" description="New-CustomADUser - batch pre-flight">
+            <results>
+              <test-case description="Creates neither namesake, writes IdentityCollision for each, and creates the other rows" name="New-CustomADUser - batch pre-flight.Creates neither namesake, writes IdentityCollision for each, and creates the other rows" time="0.0547" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Stops namesakes under -WhatIf too" name="New-CustomADUser - batch pre-flight.Stops namesakes under -WhatIf too" time="0.0172" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Is not a collision when the EmployeeID is the same (the same person twice)" name="New-CustomADUser - batch pre-flight.Is not a collision when the EmployeeID is the same (the same person twice)" time="0.036" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Is a collision when a profile has no EmployeeID, but not for one line under two roles" name="New-CustomADUser - batch pre-flight.Is a collision when a profile has no EmployeeID, but not for one line under two roles" time="0.0204" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Counts the collisions as Failed in the summary" name="New-CustomADUser - batch pre-flight.Counts the collisions as Failed in the summary" time="0.0347" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+        </results>
+      </test-suite>
+      <test-suite type="TestFixture" name="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Public\New-CustomBackendUser.Tests.ps1" executed="True" result="Success" success="True" time="2.8925" asserts="0" description="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Public\New-CustomBackendUser.Tests.ps1">
+        <results>
+          <test-suite type="TestFixture" name="New-CustomBackendUser" executed="True" result="Success" success="True" time="2.5807" asserts="0" description="New-CustomBackendUser">
+            <results>
+              <test-suite type="TestFixture" name="New-CustomBackendUser.Successful creation" executed="True" result="Success" success="True" time="0.3703" asserts="0" description="New-CustomBackendUser.Successful creation">
+                <results>
+                  <test-case description="Returns the plugin result for each account, with Status = Created" name="New-CustomBackendUser.Successful creation.Returns the plugin result for each account, with Status = Created" time="0.1349" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Sets InputRow to the CSV row" name="New-CustomBackendUser.Successful creation.Sets InputRow to the CSV row" time="0.0246" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Passes the resolved values of the enabled parameters only" name="New-CustomBackendUser.Successful creation.Passes the resolved values of the enabled parameters only" time="0.0383" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Does not pass parameters whose value resolves to an empty string" name="New-CustomBackendUser.Successful creation.Does not pass parameters whose value resolves to an empty string" time="0.0319" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Runs the contract in order: describe, check the configuration, find the identities, connect, create, disconnect" name="New-CustomBackendUser.Successful creation.Runs the contract in order: describe, check the configuration, find the identities, connect, create, disconnect" time="0.0352" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Gives the plugin the Backends block and a map of role to profile block" name="New-CustomBackendUser.Successful creation.Gives the plugin the Backends block and a map of role to profile block" time="0.0395" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Passes WhatIf = $false explicitly outside a preview" name="New-CustomBackendUser.Successful creation.Passes WhatIf = $false explicitly outside a preview" time="0.0524" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="New-CustomBackendUser.Roles" executed="True" result="Success" success="True" time="0.508" asserts="0" description="New-CustomBackendUser.Roles">
+                <results>
+                  <test-case description="Creates one account per role listed in the Roles column, with that role profile" name="New-CustomBackendUser.Roles.Creates one account per role listed in the Roles column, with that role profile" time="0.0556" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Writes RoleNotFoundInConfig for an unknown role and processes the other roles" name="New-CustomBackendUser.Roles.Writes RoleNotFoundInConfig for an unknown role and processes the other roles" time="0.0436" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Matches role names case-insensitively" name="New-CustomBackendUser.Roles.Matches role names case-insensitively" time="0.0271" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="New-CustomBackendUser.Per-account failures do not stop the run" executed="True" result="Success" success="True" time="0.614" asserts="0" description="New-CustomBackendUser.Per-account failures do not stop the run">
+                <results>
+                  <test-case description="Returns AlreadyExists and Failed results with the plugin errors, and goes on" name="New-CustomBackendUser.Per-account failures do not stop the run.Returns AlreadyExists and Failed results with the plugin errors, and goes on" time="0.0411" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Writes ValueRuleResolutionFailed for a value rule that fails, without calling the plugin for that row" name="New-CustomBackendUser.Per-account failures do not stop the run.Writes ValueRuleResolutionFailed for a value rule that fails, without calling the plugin for that row" time="0.0302" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Writes BackendNoResult when the plugin returns nothing" name="New-CustomBackendUser.Per-account failures do not stop the run.Writes BackendNoResult when the plugin returns nothing" time="0.0244" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="New-CustomBackendUser.-ErrorAction reaches the plugin" executed="True" result="Success" success="True" time="0.7413" asserts="0" description="New-CustomBackendUser.-ErrorAction reaches the plugin">
+                <results>
+                  <test-case description="Does not pass -ErrorAction when it is not given" name="New-CustomBackendUser.-ErrorAction reaches the plugin.Does not pass -ErrorAction when it is not given" time="0.0343" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="SilentlyContinue silences the plugin errors, and every result is still returned" name="New-CustomBackendUser.-ErrorAction reaches the plugin.SilentlyContinue silences the plugin errors, and every result is still returned" time="0.0342" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Stop stops the run at the first refused account, after disconnecting" name="New-CustomBackendUser.-ErrorAction reaches the plugin.Stop stops the run at the first refused account, after disconnecting" time="0.0485" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="New-CustomBackendUser.A plugin error that stops the run" executed="True" result="Success" success="True" time="0.791" asserts="0" description="New-CustomBackendUser.A plugin error that stops the run">
+                <results>
+                  <test-case description="Stops with the plugin error, after disconnecting, and processes no further row" name="New-CustomBackendUser.A plugin error that stops the run.Stops with the plugin error, after disconnecting, and processes no further row" time="0.0361" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="New-CustomBackendUser.WhatIf and Confirm" executed="True" result="Success" success="True" time="0.869" asserts="0" description="New-CustomBackendUser.WhatIf and Confirm">
+                <results>
+                  <test-case description="Passes -WhatIf to the plugin, which returns WhatIf results; connects and disconnects anyway" name="New-CustomBackendUser.WhatIf and Confirm.Passes -WhatIf to the plugin, which returns WhatIf results; connects and disconnects anyway" time="0.0247" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Passes -Confirm to the plugin when it is given" name="New-CustomBackendUser.WhatIf and Confirm.Passes -Confirm to the plugin when it is given" time="0.0206" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Does not pass -Confirm when it is not given" name="New-CustomBackendUser.WhatIf and Confirm.Does not pass -Confirm when it is not given" time="0.0219" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="New-CustomBackendUser.Backend selection" executed="True" result="Success" success="True" time="0.9778" asserts="0" description="New-CustomBackendUser.Backend selection">
+                <results>
+                  <test-case description="Uses -Backend, matched case-insensitively" name="New-CustomBackendUser.Backend selection.Uses -Backend, matched case-insensitively" time="0.0268" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Requires -Backend when several backends are declared" name="New-CustomBackendUser.Backend selection.Requires -Backend when several backends are declared" time="0.0221" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Refuses a backend that is not declared" name="New-CustomBackendUser.Backend selection.Refuses a backend that is not declared" time="0.0139" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Refuses a configuration without a Backends section" name="New-CustomBackendUser.Backend selection.Refuses a configuration without a Backends section" time="0.0184" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Refuses a backend that no profile uses (MissingConfigSection)" name="New-CustomBackendUser.Backend selection.Refuses a backend that no profile uses (MissingConfigSection)" time="0.0167" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="New-CustomBackendUser.Refusals before any account" executed="True" result="Success" success="True" time="1.094" asserts="0" description="New-CustomBackendUser.Refusals before any account">
+                <results>
+                  <test-case description="Stops with BackendPluginRejected when the plugin lacks the NewAccount capability" name="New-CustomBackendUser.Refusals before any account.Stops with BackendPluginRejected when the plugin lacks the NewAccount capability" time="0.0196" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Stops with BackendPluginRejected when the plugin module cannot be loaded" name="New-CustomBackendUser.Refusals before any account.Stops with BackendPluginRejected when the plugin module cannot be loaded" time="0.0247" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Stops with BackendInvalidConfiguration when the plugin refuses the configuration, before connecting" name="New-CustomBackendUser.Refusals before any account.Stops with BackendInvalidConfiguration when the plugin refuses the configuration, before connecting" time="0.0199" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Stops with the plugin connection error, and creates nothing" name="New-CustomBackendUser.Refusals before any account.Stops with the plugin connection error, and creates nothing" time="0.0208" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Stops with InvalidConfig when the file is not JSON" name="New-CustomBackendUser.Refusals before any account.Stops with InvalidConfig when the file is not JSON" time="0.0199" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="New-CustomBackendUser.Group membership" executed="True" result="Success" success="True" time="1.5507" asserts="0" description="New-CustomBackendUser.Group membership">
+                <results>
+                  <test-case description="Adds a created account to the resolved groups, skipping empty names, and sets GroupMembership" name="New-CustomBackendUser.Group membership.Adds a created account to the resolved groups, skipping empty names, and sets GroupMembership" time="0.0477" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Adds the groups after the account, in the contract order" name="New-CustomBackendUser.Group membership.Adds the groups after the account, in the contract order" time="0.0329" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Keeps the account Created when a group is pending or fails, and goes on" name="New-CustomBackendUser.Group membership.Keeps the account Created when a group is pending or fails, and goes on" time="0.0491" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Adds no group when GroupMember is disabled" name="New-CustomBackendUser.Group membership.Adds no group when GroupMember is disabled" time="0.0242" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Sends no group request under -WhatIf" name="New-CustomBackendUser.Group membership.Sends no group request under -WhatIf" time="0.0324" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Records a group value rule that fails in GroupMembership.Errors, and adds the other groups" name="New-CustomBackendUser.Group membership.Records a group value rule that fails in GroupMembership.Errors, and adds the other groups" time="0.0304" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Stops the run on a plugin error while adding groups, after disconnecting" name="New-CustomBackendUser.Group membership.Stops the run on a plugin error while adding groups, after disconnecting" time="0.0451" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Warns that groups are skipped when the plugin lacks the GroupMember capability" name="New-CustomBackendUser.Group membership.Warns that groups are skipped when the plugin lacks the GroupMember capability" time="0.0335" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Logs added, pending and failed groups, and the groups a preview would add" name="New-CustomBackendUser.Group membership.Logs added, pending and failed groups, and the groups a preview would add" time="0.0842" asserts="0" success="True" result="Success" executed="True" />
+                  <test-suite type="ParameterizedTest" name="New-CustomBackendUser.Group membership.Adds no group to an account that was not created: &lt;Outcome&gt;" executed="True" result="Success" success="True" time="0.0586" asserts="0" description="Adds no group to an account that was not created: &lt;Outcome&gt;">
+                    <results>
+                      <test-case description="Adds no group to an account that was not created: AlreadyExists" name="New-CustomBackendUser.Group membership.Adds no group to an account that was not created: AlreadyExists" time="0.0236" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="Adds no group to an account that was not created: Failed" name="New-CustomBackendUser.Group membership.Adds no group to an account that was not created: Failed" time="0.035" asserts="0" success="True" result="Success" executed="True" />
+                    </results>
+                  </test-suite>
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="New-CustomBackendUser.Stages and the statuses that are not failures (contract 1.1)" executed="True" result="Success" success="True" time="1.9838" asserts="0" description="New-CustomBackendUser.Stages and the statuses that are not failures (contract 1.1)">
+                <results>
+                  <test-case description="Prepare calls Initialize-IAMBackendAccount for each account, never New-IAMBackendAccount, and adds no group" name="New-CustomBackendUser.Stages and the statuses that are not failures (contract 1.1).Prepare calls Initialize-IAMBackendAccount for each account, never New-IAMBackendAccount, and adds no group" time="0.0526" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Prepare passes -WhatIf to the plugin" name="New-CustomBackendUser.Stages and the statuses that are not failures (contract 1.1).Prepare passes -WhatIf to the plugin" time="0.0419" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Prepare counts the plugin's AlreadyExists and Failed, and goes on" name="New-CustomBackendUser.Stages and the statuses that are not failures (contract 1.1).Prepare counts the plugin's AlreadyExists and Failed, and goes on" time="0.0406" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Complete calls New-IAMBackendAccount -Prepared, and adds the groups of a created account" name="New-CustomBackendUser.Stages and the statuses that are not failures (contract 1.1).Complete calls New-IAMBackendAccount -Prepared, and adds the groups of a created account" time="0.0536" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="All (the default) calls New-IAMBackendAccount without -Prepared" name="New-CustomBackendUser.Stages and the statuses that are not failures (contract 1.1).All (the default) calls New-IAMBackendAccount without -Prepared" time="0.0429" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Counts a Deferred account apart, adds no group to it, and ends with a warning to run Complete again" name="New-CustomBackendUser.Stages and the statuses that are not failures (contract 1.1).Counts a Deferred account apart, adds no group to it, and ends with a warning to run Complete again" time="0.0491" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Counts a Conflict apart, logs it as an error, and adds no group to it" name="New-CustomBackendUser.Stages and the statuses that are not failures (contract 1.1).Counts a Conflict apart, logs it as an error, and adds no group to it" time="0.0416" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Runs a contract 1.0 plugin as before with the default stage" name="New-CustomBackendUser.Stages and the statuses that are not failures (contract 1.1).Runs a contract 1.0 plugin as before with the default stage" time="0.042" asserts="0" success="True" result="Success" executed="True" />
+                  <test-suite type="ParameterizedTest" name="New-CustomBackendUser.Stages and the statuses that are not failures (contract 1.1).Stops with BackendPluginRejected before any call when the plugin lacks PrepareAccount, for -Stage &lt;Stage&gt;" executed="True" result="Success" success="True" time="0.0513" asserts="0" description="Stops with BackendPluginRejected before any call when the plugin lacks PrepareAccount, for -Stage &lt;Stage&gt;">
+                    <results>
+                      <test-case description="Stops with BackendPluginRejected before any call when the plugin lacks PrepareAccount, for -Stage Prepare" name="New-CustomBackendUser.Stages and the statuses that are not failures (contract 1.1).Stops with BackendPluginRejected before any call when the plugin lacks PrepareAccount, for -Stage Prepare" time="0.0299" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="Stops with BackendPluginRejected before any call when the plugin lacks PrepareAccount, for -Stage Complete" name="New-CustomBackendUser.Stages and the statuses that are not failures (contract 1.1).Stops with BackendPluginRejected before any call when the plugin lacks PrepareAccount, for -Stage Complete" time="0.0214" asserts="0" success="True" result="Success" executed="True" />
+                    </results>
+                  </test-suite>
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="New-CustomBackendUser.Batch pre-flight (contract 1.2)" executed="True" result="Success" success="True" time="2.4024" asserts="0" description="New-CustomBackendUser.Batch pre-flight (contract 1.2)">
+                <results>
+                  <test-case description="Stops both namesakes with IdentityCollision before any call for them, and creates the other rows" name="New-CustomBackendUser.Batch pre-flight (contract 1.2).Stops both namesakes with IdentityCollision before any call for them, and creates the other rows" time="0.0367" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Never puts the HR keys in the message" name="New-CustomBackendUser.Batch pre-flight (contract 1.2).Never puts the HR keys in the message" time="0.0282" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Runs under -WhatIf too, before the connection" name="New-CustomBackendUser.Batch pre-flight (contract 1.2).Runs under -WhatIf too, before the connection" time="0.0285" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Is not a collision when two lines share the identity and the key (the same person twice)" name="New-CustomBackendUser.Batch pre-flight (contract 1.2).Is not a collision when two lines share the identity and the key (the same person twice)" time="0.0279" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Is a collision when a key is missing" name="New-CustomBackendUser.Batch pre-flight (contract 1.2).Is a collision when a key is missing" time="0.0254" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Is not a collision for one line under two roles (one person)" name="New-CustomBackendUser.Batch pre-flight (contract 1.2).Is not a collision for one line under two roles (one person)" time="0.0256" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Gives the plugin the resolved values and the role, with -ErrorAction SilentlyContinue and no -WhatIf" name="New-CustomBackendUser.Batch pre-flight (contract 1.2).Gives the plugin the resolved values and the role, with -ErrorAction SilentlyContinue and no -WhatIf" time="0.0278" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Leaves out the rows whose value rules fail; they are reported as before" name="New-CustomBackendUser.Batch pre-flight (contract 1.2).Leaves out the rows whose value rules fail; they are reported as before" time="0.0248" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Silences a plugin error for one row: the account call reports that row" name="New-CustomBackendUser.Batch pre-flight (contract 1.2).Silences a plugin error for one row: the account call reports that row" time="0.0299" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Stops the run before connecting when the plugin throws" name="New-CustomBackendUser.Batch pre-flight (contract 1.2).Stops the run before connecting when the plugin throws" time="0.0247" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Runs a plugin without the Identity capability as before, with one warning" name="New-CustomBackendUser.Batch pre-flight (contract 1.2).Runs a plugin without the Identity capability as before, with one warning" time="0.0246" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Logs each collision as an error and counts it as Failed" name="New-CustomBackendUser.Batch pre-flight (contract 1.2).Logs each collision as an error and counts it as Failed" time="0.0471" asserts="0" success="True" result="Success" executed="True" />
+                  <test-suite type="ParameterizedTest" name="New-CustomBackendUser.Batch pre-flight (contract 1.2).Stops namesakes in the &lt;Stage&gt; stage too" executed="True" result="Success" success="True" time="0.0506" asserts="0" description="Stops namesakes in the &lt;Stage&gt; stage too">
+                    <results>
+                      <test-case description="Stops namesakes in the Prepare stage too" name="New-CustomBackendUser.Batch pre-flight (contract 1.2).Stops namesakes in the Prepare stage too" time="0.0259" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="Stops namesakes in the Complete stage too" name="New-CustomBackendUser.Batch pre-flight (contract 1.2).Stops namesakes in the Complete stage too" time="0.0248" asserts="0" success="True" result="Success" executed="True" />
+                    </results>
+                  </test-suite>
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="New-CustomBackendUser.Logging" executed="True" result="Success" success="True" time="2.5427" asserts="0" description="New-CustomBackendUser.Logging">
+                <results>
+                  <test-case description="Counts a one-row CSV as 1 user (a single object has no Count on Windows PowerShell 5.1)" name="New-CustomBackendUser.Logging.Counts a one-row CSV as 1 user (a single object has no Count on Windows PowerShell 5.1)" time="0.0435" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Logs the start, each result and the summary, from the result only" name="New-CustomBackendUser.Logging.Logs the start, each result and the summary, from the result only" time="0.0414" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Never logs the generated password or the resolved values" name="New-CustomBackendUser.Logging.Never logs the generated password or the resolved values" time="0.0393" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="New-CustomBackendUser.Simple format" executed="True" result="Success" success="True" time="2.5745" asserts="0" description="New-CustomBackendUser.Simple format">
+                <results>
+                  <test-case description="Accepts the backend block at the root level, as the Default profile" name="New-CustomBackendUser.Simple format.Accepts the backend block at the root level, as the Default profile" time="0.0217" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+            </results>
+          </test-suite>
+        </results>
+      </test-suite>
+      <test-suite type="TestFixture" name="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Public\Set-CustomADUser.Tests.ps1" executed="True" result="Success" success="True" time="3.0019" asserts="0" description="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Public\Set-CustomADUser.Tests.ps1">
+        <results>
+          <test-suite type="TestFixture" name="Set-CustomADUser" executed="True" result="Success" success="True" time="1.7634" asserts="0" description="Set-CustomADUser">
+            <results>
+              <test-suite type="TestFixture" name="Set-CustomADUser.Successful update" executed="True" result="Success" success="True" time="0.193" asserts="0" description="Set-CustomADUser.Successful update">
+                <results>
+                  <test-case description="Returns an object with Status = Updated" name="Set-CustomADUser.Successful update.Returns an object with Status = Updated" time="0.0638" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="SamAccountName is correct in the result object" name="Set-CustomADUser.Successful update.SamAccountName is correct in the result object" time="0.0191" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Calls Set-ADUser once" name="Set-CustomADUser.Successful update.Calls Set-ADUser once" time="0.0262" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Uses SamAccountName as -Identity" name="Set-CustomADUser.Successful update.Uses SamAccountName as -Identity" time="0.0284" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="ADUser is null without -PassThru" name="Set-CustomADUser.Successful update.ADUser is null without -PassThru" time="0.0187" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="ADUser is populated with -PassThru" name="Set-CustomADUser.Successful update.ADUser is populated with -PassThru" time="0.0191" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Set-CustomADUser.Parameters excluded from Set-ADUser" executed="True" result="Success" success="True" time="0.2883" asserts="0" description="Set-CustomADUser.Parameters excluded from Set-ADUser">
+                <results>
+                  <test-case description="Name is not passed to Set-ADUser" name="Set-CustomADUser.Parameters excluded from Set-ADUser.Name is not passed to Set-ADUser" time="0.0251" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Path is not passed to Set-ADUser" name="Set-CustomADUser.Parameters excluded from Set-ADUser.Path is not passed to Set-ADUser" time="0.0206" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="SamAccountName is not passed as a modification parameter" name="Set-CustomADUser.Parameters excluded from Set-ADUser.SamAccountName is not passed as a modification parameter" time="0.0307" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Set-CustomADUser.OtherAttributes routing - attribute absent on the account -&gt; -Add" executed="True" result="Success" success="True" time="0.3929" asserts="0" description="Set-CustomADUser.OtherAttributes routing - attribute absent on the account -&gt; -Add">
+                <results>
+                  <test-case description="Calls Set-ADUser with -Add containing telephoneNumber" name="Set-CustomADUser.OtherAttributes routing - attribute absent on the account -&gt; -Add.Calls Set-ADUser with -Add containing telephoneNumber" time="0.029" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Calls Set-ADUser with -Add containing extensionAttribute1" name="Set-CustomADUser.OtherAttributes routing - attribute absent on the account -&gt; -Add.Calls Set-ADUser with -Add containing extensionAttribute1" time="0.0275" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Does not call Set-ADUser with -Replace when all attributes are absent" name="Set-CustomADUser.OtherAttributes routing - attribute absent on the account -&gt; -Add.Does not call Set-ADUser with -Replace when all attributes are absent" time="0.0282" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Set-CustomADUser.OtherAttributes routing - attribute present on the account -&gt; -Replace" executed="True" result="Success" success="True" time="0.4957" asserts="0" description="Set-CustomADUser.OtherAttributes routing - attribute present on the account -&gt; -Replace">
+                <results>
+                  <test-case description="Calls Set-ADUser with -Replace containing telephoneNumber" name="Set-CustomADUser.OtherAttributes routing - attribute present on the account -&gt; -Replace.Calls Set-ADUser with -Replace containing telephoneNumber" time="0.0314" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Calls Set-ADUser with -Replace containing the new value" name="Set-CustomADUser.OtherAttributes routing - attribute present on the account -&gt; -Replace.Calls Set-ADUser with -Replace containing the new value" time="0.0265" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Does not call Set-ADUser with -Add when all attributes are present" name="Set-CustomADUser.OtherAttributes routing - attribute present on the account -&gt; -Replace.Does not call Set-ADUser with -Add when all attributes are present" time="0.0245" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Set-CustomADUser.OtherAttributes routing - mixed case (some present, some absent)" executed="True" result="Success" success="True" time="0.5716" asserts="0" description="Set-CustomADUser.OtherAttributes routing - mixed case (some present, some absent)">
+                <results>
+                  <test-case description="Calls Set-ADUser with -Add for the absent attribute" name="Set-CustomADUser.OtherAttributes routing - mixed case (some present, some absent).Calls Set-ADUser with -Add for the absent attribute" time="0.0337" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Calls Set-ADUser with -Replace for the present attribute" name="Set-CustomADUser.OtherAttributes routing - mixed case (some present, some absent).Calls Set-ADUser with -Replace for the present attribute" time="0.023" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Set-CustomADUser.Get-ADUser call with -Properties" executed="True" result="Success" success="True" time="0.623" asserts="0" description="Set-CustomADUser.Get-ADUser call with -Properties">
+                <results>
+                  <test-case description="Calls Get-ADUser with -Properties including the OtherAttributes names" name="Set-CustomADUser.Get-ADUser call with -Properties.Calls Get-ADUser with -Properties including the OtherAttributes names" time="0.0346" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Set-CustomADUser.Account not found" executed="True" result="Success" success="True" time="0.7196" asserts="0" description="Set-CustomADUser.Account not found">
+                <results>
+                  <test-case description="Returns an object with Status = NotFound" name="Set-CustomADUser.Account not found.Returns an object with Status = NotFound" time="0.0284" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Does not call Set-ADUser" name="Set-CustomADUser.Account not found.Does not call Set-ADUser" time="0.0202" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Writes a non-terminating error" name="Set-CustomADUser.Account not found.Writes a non-terminating error" time="0.015" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="The error message mentions the SamAccountName" name="Set-CustomADUser.Account not found.The error message mentions the SamAccountName" time="0.016" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Set-CustomADUser.WhatIf mode" executed="True" result="Success" success="True" time="0.7835" asserts="0" description="Set-CustomADUser.WhatIf mode">
+                <results>
+                  <test-case description="Returns an object with Status = WhatIf" name="Set-CustomADUser.WhatIf mode.Returns an object with Status = WhatIf" time="0.0245" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Does not call Set-ADUser" name="Set-CustomADUser.WhatIf mode.Does not call Set-ADUser" time="0.0197" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Set-CustomADUser.Set-ADUser failure" executed="True" result="Success" success="True" time="0.8442" asserts="0" description="Set-CustomADUser.Set-ADUser failure">
+                <results>
+                  <test-case description="Returns an object with Status = Failed" name="Set-CustomADUser.Set-ADUser failure.Returns an object with Status = Failed" time="0.0268" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Error contains the exception message" name="Set-CustomADUser.Set-ADUser failure.Error contains the exception message" time="0.0181" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Set-CustomADUser.Processing multiple users" executed="True" result="Success" success="True" time="0.9294" asserts="0" description="Set-CustomADUser.Processing multiple users">
+                <results>
+                  <test-case description="Returns as many objects as users in the CSV" name="Set-CustomADUser.Processing multiple users.Returns as many objects as users in the CSV" time="0.0315" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Calls Set-ADUser once per user" name="Set-CustomADUser.Processing multiple users.Calls Set-ADUser once per user" time="0.0318" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Set-CustomADUser.Loading errors" executed="True" result="Success" success="True" time="0.9862" asserts="0" description="Set-CustomADUser.Loading errors">
+                <results>
+                  <test-case description="Throws a terminating error if ConfigPath does not exist" name="Set-CustomADUser.Loading errors.Throws a terminating error if ConfigPath does not exist" time="0.0094" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Throws a terminating error if CsvPath does not exist" name="Set-CustomADUser.Loading errors.Throws a terminating error if CsvPath does not exist" time="0.0088" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Throws a terminating error if the JSON is invalid" name="Set-CustomADUser.Loading errors.Throws a terminating error if the JSON is invalid" time="0.0132" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Throws a terminating error if the ActiveDirectory section is missing" name="Set-CustomADUser.Loading errors.Throws a terminating error if the ActiveDirectory section is missing" time="0.0122" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Set-CustomADUser.Role management" executed="True" result="Success" success="True" time="1.4551" asserts="0" description="Set-CustomADUser.Role management">
+                <results>
+                  <test-suite type="TestFixture" name="Set-CustomADUser.Role management.Single role - uses the specified profile" executed="True" result="Success" success="True" time="0.113" asserts="0" description="Set-CustomADUser.Role management.Single role - uses the specified profile">
+                    <results>
+                      <test-case description="Returns an object with Status = Updated" name="Set-CustomADUser.Role management.Single role - uses the specified profile.Returns an object with Status = Updated" time="0.0245" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="The Role property contains the name of the role used" name="Set-CustomADUser.Role management.Single role - uses the specified profile.The Role property contains the name of the role used" time="0.023" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="SamAccountName is resolved via the Admin0 profile template" name="Set-CustomADUser.Role management.Single role - uses the specified profile.SamAccountName is resolved via the Admin0 profile template" time="0.0199" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="Set-ADUser is called exactly once" name="Set-CustomADUser.Role management.Single role - uses the specified profile.Set-ADUser is called exactly once" time="0.0255" asserts="0" success="True" result="Success" executed="True" />
+                    </results>
+                  </test-suite>
+                  <test-suite type="TestFixture" name="Set-CustomADUser.Role management.Multiple roles - one account updated per role" executed="True" result="Success" success="True" time="0.2049" asserts="0" description="Set-CustomADUser.Role management.Multiple roles - one account updated per role">
+                    <results>
+                      <test-case description="Returns 2 result objects for 1 CSV row with 2 roles" name="Set-CustomADUser.Role management.Multiple roles - one account updated per role.Returns 2 result objects for 1 CSV row with 2 roles" time="0.0373" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="Calls Set-ADUser once per role" name="Set-CustomADUser.Role management.Multiple roles - one account updated per role.Calls Set-ADUser once per role" time="0.0308" asserts="0" success="True" result="Success" executed="True" />
+                    </results>
+                  </test-suite>
+                  <test-suite type="TestFixture" name="Set-CustomADUser.Role management.Empty Roles column - uses the Default profile" executed="True" result="Success" success="True" time="0.2602" asserts="0" description="Set-CustomADUser.Role management.Empty Roles column - uses the Default profile">
+                    <results>
+                      <test-case description="Role = Default when the Roles column is empty" name="Set-CustomADUser.Role management.Empty Roles column - uses the Default profile.Role = Default when the Roles column is empty" time="0.0328" asserts="0" success="True" result="Success" executed="True" />
+                    </results>
+                  </test-suite>
+                  <test-suite type="TestFixture" name="Set-CustomADUser.Role management.Roles column absent from the CSV - uses the Default profile" executed="True" result="Success" success="True" time="0.3105" asserts="0" description="Set-CustomADUser.Role management.Roles column absent from the CSV - uses the Default profile">
+                    <results>
+                      <test-case description="Role = Default when the Roles column is absent from the CSV" name="Set-CustomADUser.Role management.Roles column absent from the CSV - uses the Default profile.Role = Default when the Roles column is absent from the CSV" time="0.0264" asserts="0" success="True" result="Success" executed="True" />
+                    </results>
+                  </test-suite>
+                  <test-suite type="TestFixture" name="Set-CustomADUser.Role management.Unknown role - non-terminating error, row skipped" executed="True" result="Success" success="True" time="0.3574" asserts="0" description="Set-CustomADUser.Role management.Unknown role - non-terminating error, row skipped">
+                    <results>
+                      <test-case description="Writes a non-terminating error for an unknown role" name="Set-CustomADUser.Role management.Unknown role - non-terminating error, row skipped.Writes a non-terminating error for an unknown role" time="0.0144" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="Set-ADUser is not called for an unknown role" name="Set-CustomADUser.Role management.Unknown role - non-terminating error, row skipped.Set-ADUser is not called for an unknown role" time="0.0115" asserts="0" success="True" result="Success" executed="True" />
+                    </results>
+                  </test-suite>
+                  <test-suite type="TestFixture" name="Set-CustomADUser.Role management.Role name case-insensitivity" executed="True" result="Success" success="True" time="0.4068" asserts="0" description="Set-CustomADUser.Role management.Role name case-insensitivity">
+                    <results>
+                      <test-case description="Lowercase admin0 matches the Admin0 profile in the JSON" name="Set-CustomADUser.Role management.Role name case-insensitivity.Lowercase admin0 matches the Admin0 profile in the JSON" time="0.0277" asserts="0" success="True" result="Success" executed="True" />
+                    </results>
+                  </test-suite>
+                  <test-suite type="TestFixture" name="Set-CustomADUser.Role management.Get-ADUser -Properties matched to the active profile" executed="True" result="Success" success="True" time="0.4572" asserts="0" description="Set-CustomADUser.Role management.Get-ADUser -Properties matched to the active profile">
+                    <results>
+                      <test-case description="Get-ADUser is called with the Admin0 profile OtherAttributes in -Properties" name="Set-CustomADUser.Role management.Get-ADUser -Properties matched to the active profile.Get-ADUser is called with the Admin0 profile OtherAttributes in -Properties" time="0.0276" asserts="0" success="True" result="Success" executed="True" />
+                    </results>
+                  </test-suite>
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Set-CustomADUser.Advanced security parameters" executed="True" result="Success" success="True" time="1.6535" asserts="0" description="Set-CustomADUser.Advanced security parameters">
+                <results>
+                  <test-case description="AccountNotDelegated = true is passed to Set-ADUser" name="Set-CustomADUser.Advanced security parameters.AccountNotDelegated = true is passed to Set-ADUser" time="0.0265" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="SmartcardLogonRequired = true is passed to Set-ADUser" name="Set-CustomADUser.Advanced security parameters.SmartcardLogonRequired = true is passed to Set-ADUser" time="0.025" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="CompoundIdentitySupported = true is passed to Set-ADUser" name="Set-CustomADUser.Advanced security parameters.CompoundIdentitySupported = true is passed to Set-ADUser" time="0.0224" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="KerberosEncryptionType = AES256 is passed to Set-ADUser" name="Set-CustomADUser.Advanced security parameters.KerberosEncryptionType = AES256 is passed to Set-ADUser" time="0.0242" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="AuthenticationPolicy = MyAuthPolicy is passed to Set-ADUser" name="Set-CustomADUser.Advanced security parameters.AuthenticationPolicy = MyAuthPolicy is passed to Set-ADUser" time="0.0255" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="AuthenticationPolicySilo = MyAuthPolicySilo is passed to Set-ADUser" name="Set-CustomADUser.Advanced security parameters.AuthenticationPolicySilo = MyAuthPolicySilo is passed to Set-ADUser" time="0.0228" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="A boolean value of false is passed through (not filtered out) to Set-ADUser" name="Set-CustomADUser.Advanced security parameters.A boolean value of false is passed through (not filtered out) to Set-ADUser" time="0.0241" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Set-CustomADUser.FieldConstraints and MaxLength transform" executed="True" result="Success" success="True" time="1.7485" asserts="0" description="Set-CustomADUser.FieldConstraints and MaxLength transform">
+                <results>
+                  <test-case description="Truncates a Field-type parameter per FieldConstraints (Truncate mode)" name="Set-CustomADUser.FieldConstraints and MaxLength transform.Truncates a Field-type parameter per FieldConstraints (Truncate mode)" time="0.0285" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Truncates the resolved attribute value per an attribute-level MaxLength transform" name="Set-CustomADUser.FieldConstraints and MaxLength transform.Truncates the resolved attribute value per an attribute-level MaxLength transform" time="0.0235" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Writes a non-terminating error and skips the row when FieldConstraints OnExceed is Error and the field exceeds MaxLength" name="Set-CustomADUser.FieldConstraints and MaxLength transform.Writes a non-terminating error and skips the row when FieldConstraints OnExceed is Error and the field exceeds MaxLength" time="0.0168" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="ADGroupMember" executed="True" result="Success" success="True" time="2.6494" asserts="0" description="ADGroupMember">
+            <results>
+              <test-suite type="TestFixture" name="ADGroupMember.ADGroupMember section disabled or absent" executed="True" result="Success" success="True" time="0.0948" asserts="0" description="ADGroupMember.ADGroupMember section disabled or absent">
+                <results>
+                  <test-case description="Does not call Add-ADGroupMember if the section is absent" name="ADGroupMember.ADGroupMember section disabled or absent.Does not call Add-ADGroupMember if the section is absent" time="0.0271" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Does not call Get-ADGroupMember if the section is absent" name="ADGroupMember.ADGroupMember section disabled or absent.Does not call Get-ADGroupMember if the section is absent" time="0.0176" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="GroupMembership is null if the section is absent" name="ADGroupMember.ADGroupMember section disabled or absent.GroupMembership is null if the section is absent" time="0.0174" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="ADGroupMember.add mode - Get-ADGroupMember for verification" executed="True" result="Success" success="True" time="0.2626" asserts="0" description="ADGroupMember.add mode - Get-ADGroupMember for verification">
+                <results>
+                  <test-case description="Get-ADGroupMember is called for each resolved group" name="ADGroupMember.add mode - Get-ADGroupMember for verification.Get-ADGroupMember is called for each resolved group" time="0.0523" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Add-ADGroupMember is called if the user is not yet a member" name="ADGroupMember.add mode - Get-ADGroupMember for verification.Add-ADGroupMember is called if the user is not yet a member" time="0.0289" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="GroupMembership.Added contains the 2 groups" name="ADGroupMember.add mode - Get-ADGroupMember for verification.GroupMembership.Added contains the 2 groups" time="0.0294" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="GroupMembership.Behavior = add" name="ADGroupMember.add mode - Get-ADGroupMember for verification.GroupMembership.Behavior = add" time="0.033" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="ADGroupMember.add mode - already a member, Add-ADGroupMember not called" executed="True" result="Success" success="True" time="0.3479" asserts="0" description="ADGroupMember.add mode - already a member, Add-ADGroupMember not called">
+                <results>
+                  <test-case description="Add-ADGroupMember is not called if the user is already a member" name="ADGroupMember.add mode - already a member, Add-ADGroupMember not called.Add-ADGroupMember is not called if the user is already a member" time="0.0288" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="GroupMembership.Added still contains the groups (visited)" name="ADGroupMember.add mode - already a member, Add-ADGroupMember not called.GroupMembership.Added still contains the groups (visited)" time="0.027" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="ADGroupMember.replace mode - Remove + Add" executed="True" result="Success" success="True" time="0.5877" asserts="0" description="ADGroupMember.replace mode - Remove + Add">
+                <results>
+                  <test-case description="Get-ADUser is called with MemberOf in -Properties" name="ADGroupMember.replace mode - Remove + Add.Get-ADUser is called with MemberOf in -Properties" time="0.0426" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Remove-ADGroupMember is called for each current group" name="ADGroupMember.replace mode - Remove + Add.Remove-ADGroupMember is called for each current group" time="0.0301" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Remove-ADGroupMember is called with the correct DN" name="ADGroupMember.replace mode - Remove + Add.Remove-ADGroupMember is called with the correct DN" time="0.0309" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Add-ADGroupMember is called for the desired group" name="ADGroupMember.replace mode - Remove + Add.Add-ADGroupMember is called for the desired group" time="0.0276" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="GroupMembership.Removed contains the 2 removed DNs" name="ADGroupMember.replace mode - Remove + Add.GroupMembership.Removed contains the 2 removed DNs" time="0.0271" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="GroupMembership.Added contains the desired group" name="ADGroupMember.replace mode - Remove + Add.GroupMembership.Added contains the desired group" time="0.0267" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="GroupMembership.Behavior = replace" name="ADGroupMember.replace mode - Remove + Add.GroupMembership.Behavior = replace" time="0.0278" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="ADGroupMember.replace mode - no current membership" executed="True" result="Success" success="True" time="0.6671" asserts="0" description="ADGroupMember.replace mode - no current membership">
+                <results>
+                  <test-case description="Remove-ADGroupMember is not called if MemberOf is empty" name="ADGroupMember.replace mode - no current membership.Remove-ADGroupMember is not called if MemberOf is empty" time="0.0296" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Add-ADGroupMember is called for the desired group" name="ADGroupMember.replace mode - no current membership.Add-ADGroupMember is called for the desired group" time="0.0225" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="ADGroupMember.WhatIf mode - no AD group call" executed="True" result="Success" success="True" time="0.7615" asserts="0" description="ADGroupMember.WhatIf mode - no AD group call">
+                <results>
+                  <test-case description="Does not call Add-ADGroupMember in WhatIf mode" name="ADGroupMember.WhatIf mode - no AD group call.Does not call Add-ADGroupMember in WhatIf mode" time="0.0201" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Does not call Get-ADGroupMember in WhatIf mode" name="ADGroupMember.WhatIf mode - no AD group call.Does not call Get-ADGroupMember in WhatIf mode" time="0.0168" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Shows a group value rule that fails as unresolved in the WhatIf preview" name="ADGroupMember.WhatIf mode - no AD group call.Shows a group value rule that fails as unresolved in the WhatIf preview" time="0.0268" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="ADGroupMember.Remove-ADGroupMember error - non-terminating" executed="True" result="Success" success="True" time="0.8712" asserts="0" description="ADGroupMember.Remove-ADGroupMember error - non-terminating">
+                <results>
+                  <test-case description="Writes a non-terminating error if Remove-ADGroupMember fails" name="ADGroupMember.Remove-ADGroupMember error - non-terminating.Writes a non-terminating error if Remove-ADGroupMember fails" time="0.0338" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Status remains Updated despite the group removal error" name="ADGroupMember.Remove-ADGroupMember error - non-terminating.Status remains Updated despite the group removal error" time="0.0233" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="GroupMembership.Errors contains the error message" name="ADGroupMember.Remove-ADGroupMember error - non-terminating.GroupMembership.Errors contains the error message" time="0.0262" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="Set-CustomADUser - batch pre-flight" executed="True" result="Success" success="True" time="2.7629" asserts="0" description="Set-CustomADUser - batch pre-flight">
+            <results>
+              <test-suite type="ParameterizedTest" name="Set-CustomADUser - batch pre-flight.Updates neither namesake, under -WhatIf too, and updates the other rows" executed="True" result="Success" success="True" time="0.0598" asserts="0" description="Updates neither namesake, under -WhatIf too, and updates the other rows">
+                <results>
+                  <test-case description="Updates neither namesake, under -WhatIf too, and updates the other rows" name="Set-CustomADUser - batch pre-flight.Updates neither namesake, under -WhatIf too, and updates the other rows(False)" time="0.0373" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Updates neither namesake, under -WhatIf too, and updates the other rows" name="Set-CustomADUser - batch pre-flight.Updates neither namesake, under -WhatIf too, and updates the other rows(True)" time="0.0224" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-case description="Is not a collision when the EmployeeID is the same" name="Set-CustomADUser - batch pre-flight.Is not a collision when the EmployeeID is the same" time="0.032" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+        </results>
+      </test-suite>
+      <test-suite type="TestFixture" name="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Public\Set-CustomBackendUser.Tests.ps1" executed="True" result="Success" success="True" time="0.6616" asserts="0" description="C:\Users\Shadow\Documents\AzureDevOPS\IAMENGINE\Tests\Public\Set-CustomBackendUser.Tests.ps1">
+        <results>
+          <test-suite type="TestFixture" name="Set-CustomBackendUser" executed="True" result="Success" success="True" time="0.4966" asserts="0" description="Set-CustomBackendUser">
+            <results>
+              <test-suite type="TestFixture" name="Set-CustomBackendUser.Successful update" executed="True" result="Success" success="True" time="0.1022" asserts="0" description="Set-CustomBackendUser.Successful update">
+                <results>
+                  <test-case description="Returns the plugin result for each account, with Status = Updated and InputRow set" name="Set-CustomBackendUser.Successful update.Returns the plugin result for each account, with Status = Updated and InputRow set" time="0.0415" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Calls Set-IAMBackendAccount, never New-IAMBackendAccount, in the contract order" name="Set-CustomBackendUser.Successful update.Calls Set-IAMBackendAccount, never New-IAMBackendAccount, in the contract order" time="0.02" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Passes the resolved values, such as Enabled from a Conditional rule" name="Set-CustomBackendUser.Successful update.Passes the resolved values, such as Enabled from a Conditional rule" time="0.0299" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Set-CustomBackendUser.Per-account outcomes do not stop the run" executed="True" result="Success" success="True" time="0.1423" asserts="0" description="Set-CustomBackendUser.Per-account outcomes do not stop the run">
+                <results>
+                  <test-case description="Returns NotFound and Failed results with the plugin errors, and goes on" name="Set-CustomBackendUser.Per-account outcomes do not stop the run.Returns NotFound and Failed results with the plugin errors, and goes on" time="0.0298" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Set-CustomBackendUser.Batch pre-flight (contract 1.2)" executed="True" result="Success" success="True" time="0.2386" asserts="0" description="Set-CustomBackendUser.Batch pre-flight (contract 1.2)">
+                <results>
+                  <test-suite type="ParameterizedTest" name="Set-CustomBackendUser.Batch pre-flight (contract 1.2).Updates neither namesake (no HR key here), under -WhatIf too, and updates the other rows" executed="True" result="Success" success="True" time="0.0617" asserts="0" description="Updates neither namesake (no HR key here), under -WhatIf too, and updates the other rows">
+                    <results>
+                      <test-case description="Updates neither namesake (no HR key here), under -WhatIf too, and updates the other rows" name="Set-CustomBackendUser.Batch pre-flight (contract 1.2).Updates neither namesake (no HR key here), under -WhatIf too, and updates the other rows(False)" time="0.0318" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="Updates neither namesake (no HR key here), under -WhatIf too, and updates the other rows" name="Set-CustomBackendUser.Batch pre-flight (contract 1.2).Updates neither namesake (no HR key here), under -WhatIf too, and updates the other rows(True)" time="0.0299" asserts="0" success="True" result="Success" executed="True" />
+                    </results>
+                  </test-suite>
+                  <test-case description="Runs a plugin without the Identity capability as before, with one warning" name="Set-CustomBackendUser.Batch pre-flight (contract 1.2).Runs a plugin without the Identity capability as before, with one warning" time="0.0239" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Set-CustomBackendUser.Plugin requirements" executed="True" result="Success" success="True" time="0.3013" asserts="0" description="Set-CustomBackendUser.Plugin requirements">
+                <results>
+                  <test-case description="Stops with BackendPluginRejected when the plugin lacks the SetAccount capability, before connecting" name="Set-CustomBackendUser.Plugin requirements.Stops with BackendPluginRejected when the plugin lacks the SetAccount capability, before connecting" time="0.018" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Stops with the plugin error that stops the run, after disconnecting" name="Set-CustomBackendUser.Plugin requirements.Stops with the plugin error that stops the run, after disconnecting" time="0.0345" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Set-CustomBackendUser.WhatIf, Confirm and ErrorAction" executed="True" result="Success" success="True" time="0.3809" asserts="0" description="Set-CustomBackendUser.WhatIf, Confirm and ErrorAction">
+                <results>
+                  <test-case description="Passes -WhatIf to the plugin, which returns WhatIf results" name="Set-CustomBackendUser.WhatIf, Confirm and ErrorAction.Passes -WhatIf to the plugin, which returns WhatIf results" time="0.0212" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Passes -Confirm and -ErrorAction when they are given" name="Set-CustomBackendUser.WhatIf, Confirm and ErrorAction.Passes -Confirm and -ErrorAction when they are given" time="0.021" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Stops at the first account the plugin refuses with -ErrorAction Stop" name="Set-CustomBackendUser.WhatIf, Confirm and ErrorAction.Stops at the first account the plugin refuses with -ErrorAction Stop" time="0.0271" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Set-CustomBackendUser.Logging and warnings" executed="True" result="Success" success="True" time="0.4895" asserts="0" description="Set-CustomBackendUser.Logging and warnings">
+                <results>
+                  <test-case description="Logs Updated, not found and a summary with the update statuses" name="Set-CustomBackendUser.Logging and warnings.Logs Updated, not found and a summary with the update statuses" time="0.0437" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Logs a preview as &quot;would update&quot;" name="Set-CustomBackendUser.Logging and warnings.Logs a preview as &quot;would update&quot;" time="0.029" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Warns that groups are skipped when a profile enables GroupMember" name="Set-CustomBackendUser.Logging and warnings.Warns that groups are skipped when a profile enables GroupMember" time="0.0254" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+            </results>
+          </test-suite>
+        </results>
+      </test-suite>
+    </results>
+  </test-suite>
+</test-results>

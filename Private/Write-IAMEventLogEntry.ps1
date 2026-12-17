@@ -3,7 +3,7 @@ function Write-IAMEventLogEntry {
     .SYNOPSIS
         Writes one entry to the Windows Event Log using the configured per-level event ID.
     .DESCRIPTION
-        Registers the event source on first use if it does not already exist. Never throws —
+        Registers the event source on first use if it does not already exist. Never throws -
         returns $false on any failure (e.g. insufficient rights to register the source) so the
         caller can fall back to file logging.
     .PARAMETER Level

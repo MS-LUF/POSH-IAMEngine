@@ -12,7 +12,7 @@ BeforeAll {
 
 Describe 'Resolve-IAMTemplate' {
 
-    Context 'Token {Field} — full value' {
+    Context 'Token {Field} - full value' {
         It 'Substitutes a simple token' {
             Resolve-IAMTemplate -Template '{Prenom}' -Data $script:Row | Should -Be 'Jean'
         }
@@ -35,7 +35,7 @@ Describe 'Resolve-IAMTemplate' {
         }
     }
 
-    Context 'Token {Field:N} — first N characters' {
+    Context 'Token {Field:N} - first N characters' {
         It 'Returns the first 2 characters' {
             Resolve-IAMTemplate -Template '{Prenom:2}' -Data $script:Row | Should -Be 'Je'
         }
@@ -57,7 +57,7 @@ Describe 'Resolve-IAMTemplate' {
         }
     }
 
-    Context 'Token {Field:Start:Length} — substring' {
+    Context 'Token {Field:Start:Length} - substring' {
         It 'Extracts a substring starting at index 0' {
             Resolve-IAMTemplate -Template '{Nom:0:3}' -Data $script:Row | Should -Be 'Dup'
         }

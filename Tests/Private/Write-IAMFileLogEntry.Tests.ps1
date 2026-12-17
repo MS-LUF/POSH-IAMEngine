@@ -59,6 +59,19 @@ Describe 'Write-IAMFileLogEntry' {
         }
     }
 
+    Context 'Under -WhatIf (a cmdlet called with -WhatIf sets $WhatIfPreference for its callees)' {
+        It 'Still creates the folder and writes the line: the log is not a change to preview' {
+            $WhatIfPreference = $true
+            $folder = Join-Path $TestDrive 'WhatIfFolder'
+            $cfg = [PSCustomObject]@{ Path = $folder; FileName = 'test.log' }
+
+            Write-IAMFileLogEntry -Line 'previewed' -FileConfig $cfg | Should -BeTrue
+
+            Test-Path (Join-Path $folder 'test.log') | Should -BeTrue
+            @(Get-Content (Join-Path $folder 'test.log')) | Should -Be @('previewed')
+        }
+    }
+
     Context 'Failure handling' {
         It 'Returns $false instead of throwing when the target cannot be written' {
             Mock Add-Content { throw 'Simulated I/O failure' }

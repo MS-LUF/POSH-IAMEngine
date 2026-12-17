@@ -4,7 +4,10 @@ BeforeAll {
     . "$PSScriptRoot\..\..\Private\Limit-IAMFieldLength.ps1"
     . "$PSScriptRoot\..\..\Private\Resolve-IAMTemplate.ps1"
     . "$PSScriptRoot\..\..\Private\Invoke-IAMValueRule.ps1"
+    . "$PSScriptRoot\..\..\Private\Find-IAMIdentityCollision.ps1"
+    . "$PSScriptRoot\..\..\Private\Get-IAMADIdentityEntry.ps1"
     . "$PSScriptRoot\..\..\Private\New-IAMRandomPassword.ps1"
+    . "$PSScriptRoot\..\..\Private\ConvertTo-IAMSecureString.ps1"
     . "$PSScriptRoot\..\..\Private\Resolve-IAMConfigProfiles.ps1"
     . "$PSScriptRoot\..\..\Private\Test-IAMEventLogSourceExists.ps1"
     . "$PSScriptRoot\..\..\Private\Write-IAMFileLogEntry.ps1"
@@ -41,7 +44,7 @@ Describe 'New-CustomADUser' {
 }
 '@ | Set-Content $script:ConfigPath -Encoding UTF8
 
-        # Base CSV — a single user
+        # Base CSV - a single user
         "Prenom;Nom;Telephone`nJean;Dupont;+33123456701" |
             Set-Content $script:CsvPath -Encoding UTF8
     }
@@ -213,7 +216,7 @@ Describe 'New-CustomADUser' {
             }
         }
 
-        It 'Uses the entropy provided as a parameter (256 bits → 42 chars)' {
+        It 'Uses the entropy provided as a parameter (256 bits -> 42 chars)' {
             $result = New-CustomADUser -ConfigPath $script:ConfigPath -CsvPath $script:CsvPath `
                 -PasswordEntropyBits 256
             $result.GeneratedPassword.Length | Should -Be 42
@@ -250,9 +253,9 @@ Describe 'New-CustomADUser' {
         BeforeAll {
             $script:RolesConfigPath = Join-Path $TestDrive 'roles-config.json'
             # Multi-profile config:
-            #   Default — template n-{Prenom}.{Nom}, entropy 40 bits
-            #   Admin0  — template a0-{Prenom}.{Nom}, entropy 40 bits, OtherAttributes.telephoneNumber
-            #   Admin1  — template a1-{Prenom}.{Nom}, entropy 256 bits
+            #   Default - template n-{Prenom}.{Nom}, entropy 40 bits
+            #   Admin0  - template a0-{Prenom}.{Nom}, entropy 40 bits, OtherAttributes.telephoneNumber
+            #   Admin1  - template a1-{Prenom}.{Nom}, entropy 256 bits
             @'
 {
   "Default": {
@@ -301,7 +304,7 @@ Describe 'New-CustomADUser' {
 '@ | Set-Content $script:RolesConfigPath -Encoding UTF8
         }
 
-        Context 'Single role — uses the specified profile' {
+        Context 'Single role - uses the specified profile' {
             BeforeAll {
                 "Prenom;Nom;Roles`nJean;Dupont;Admin0" |
                     Set-Content (Join-Path $TestDrive 'roles-single.csv') -Encoding UTF8
@@ -344,7 +347,7 @@ Describe 'New-CustomADUser' {
             }
         }
 
-        Context 'Multiple roles — one account per role' {
+        Context 'Multiple roles - one account per role' {
             BeforeAll {
                 "Prenom;Nom;Roles`nJean;Dupont;Admin0,Admin1" |
                     Set-Content (Join-Path $TestDrive 'roles-multi.csv') -Encoding UTF8
@@ -380,7 +383,7 @@ Describe 'New-CustomADUser' {
             }
         }
 
-        Context 'Empty Roles column — uses the Default profile' {
+        Context 'Empty Roles column - uses the Default profile' {
             BeforeAll {
                 "Prenom;Nom;Roles`nJean;Dupont;" |
                     Set-Content (Join-Path $TestDrive 'roles-empty.csv') -Encoding UTF8
@@ -403,7 +406,7 @@ Describe 'New-CustomADUser' {
             }
         }
 
-        Context 'Roles column absent from the CSV — uses the Default profile' {
+        Context 'Roles column absent from the CSV - uses the Default profile' {
             BeforeAll {
                 "Prenom;Nom`nJean;Dupont" |
                     Set-Content (Join-Path $TestDrive 'roles-no-col.csv') -Encoding UTF8
@@ -420,7 +423,7 @@ Describe 'New-CustomADUser' {
             }
         }
 
-        Context 'Unknown role — non-terminating error, row skipped' {
+        Context 'Unknown role - non-terminating error, row skipped' {
             BeforeAll {
                 "Prenom;Nom;Roles`nJean;Dupont;RoleInconnu" |
                     Set-Content (Join-Path $TestDrive 'roles-unknown.csv') -Encoding UTF8
@@ -818,7 +821,7 @@ Describe 'New-CustomADUser' {
               }
           }
 
-          Context 'add mode — Static ValueRule' {
+          Context 'add mode - Static ValueRule' {
               BeforeAll {
                   Mock 'Get-ADUser' { return $null }
                   Mock 'New-ADUser' { [PSCustomObject]@{ SamAccountName = $SamAccountName; ObjectClass = 'user' } }
@@ -875,7 +878,7 @@ Describe 'New-CustomADUser' {
               }
           }
 
-          Context 'replace mode — same behavior as add for a new account' {
+          Context 'replace mode - same behavior as add for a new account' {
               BeforeAll {
                   $replCfg = Join-Path $TestDrive 'grp-replace.json'
                   @'
@@ -930,7 +933,7 @@ Describe 'New-CustomADUser' {
               }
           }
 
-          Context 'Conditional ValueRule — null FalseValue skipped' {
+          Context 'Conditional ValueRule - null FalseValue skipped' {
               BeforeAll {
                   $condCfg = Join-Path $TestDrive 'grp-cond.json'
                   @'
@@ -996,7 +999,7 @@ Describe 'New-CustomADUser' {
               }
           }
 
-          Context 'WhatIf mode — no AD group call' {
+          Context 'WhatIf mode - no AD group call' {
               BeforeAll {
                   Mock 'Get-ADUser' { return $null }
                   Mock 'New-ADUser' {}
@@ -1016,9 +1019,23 @@ Describe 'New-CustomADUser' {
                       -WhatIf -InformationAction SilentlyContinue
                   $result.GroupMembership | Should -BeNullOrEmpty
               }
+
+              It 'Shows a group value rule that fails as unresolved in the WhatIf preview' {
+                  $cfg = Get-Content $script:GrpAddConfigPath -Raw | ConvertFrom-Json
+                  $cfg.ActiveDirectory.ADGroupMember.Membership += [PSCustomObject]@{ ValueRule = [PSCustomObject]@{ Type = 'Field' } }
+                  $badCfg = Join-Path $TestDrive 'grp-whatif-unresolved.json'
+                  $cfg | ConvertTo-Json -Depth 10 | Set-Content $badCfg -Encoding UTF8
+
+                  New-CustomADUser -ConfigPath $badCfg -CsvPath (Join-Path $TestDrive 'grp-users.csv') `
+                      -WhatIf -InformationAction SilentlyContinue -InformationVariable iv | Out-Null
+
+                  $preview = ($iv | ForEach-Object { "$($_.MessageData)" }) -join "`n"
+                  $preview | Should -Match 'ADGroupMember \(add\): GRP-TEST-1, GRP-TEST-2, <unresolved: .*Field'
+                  Should -Invoke 'Add-ADGroupMember' -Times 0
+              }
           }
 
-          Context 'Add-ADGroupMember error — non-terminating' {
+          Context 'Add-ADGroupMember error - non-terminating' {
               BeforeAll {
                   Mock 'Get-ADUser' { return $null }
                   Mock 'New-ADUser' { [PSCustomObject]@{ SamAccountName = $SamAccountName; ObjectClass = 'user' } }
@@ -1048,3 +1065,99 @@ Describe 'New-CustomADUser' {
               }
           }
       }
+
+Describe 'New-CustomADUser - batch pre-flight' {
+    BeforeAll {
+        # SamAccountName is the last name only, so two Duponts are namesakes; EmployeeID is the HR key.
+        $script:PfConfigPath = Join-Path $TestDrive 'preflight.json'
+        $script:PfCsvPath    = Join-Path $TestDrive 'preflight.csv'
+        @'
+{
+  "Default": {
+    "ActiveDirectory": {
+      "DefaultOU": "OU=Users,DC=test,DC=local",
+      "PasswordPolicy": { "EntropyBits": 40 },
+      "Parameters": {
+        "Name":           { "Enabled": true, "ValueRule": { "Type": "Template", "Template": "{Prenom} {Nom}", "Transforms": [] } },
+        "SamAccountName": { "Enabled": true, "ValueRule": { "Type": "Template", "Template": "{Nom}", "Transforms": ["ToLower"] } },
+        "EmployeeID":     { "Enabled": true, "ValueRule": { "Type": "Field", "Field": "IdentifiantRH", "Transforms": [] } }
+      }
+    }
+  },
+  "Admin0": {
+    "ActiveDirectory": {
+      "Parameters": {
+        "Name":           { "Enabled": true, "ValueRule": { "Type": "Template", "Template": "{Prenom} {Nom} adm", "Transforms": [] } },
+        "SamAccountName": { "Enabled": true, "ValueRule": { "Type": "Template", "Template": "{Nom}", "Transforms": ["ToLower"] } }
+      }
+    }
+  }
+}
+'@ | Set-Content $script:PfConfigPath -Encoding UTF8
+
+        function script:Set-PreflightCsv {
+            [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseShouldProcessForStateChangingFunctions', '', Justification = 'Writes test input to TestDrive only.')]
+            param([string[]]$Row)
+            Set-Content -Path $script:PfCsvPath -Value (@('Prenom;Nom;IdentifiantRH;Roles') + $Row) -Encoding UTF8
+        }
+
+        Mock 'Get-ADUser' { return $null }
+        Mock 'New-ADUser' { [PSCustomObject]@{ SamAccountName = $SamAccountName; ObjectClass = 'user' } }
+    }
+
+    It 'Creates neither namesake, writes IdentityCollision for each, and creates the other rows' {
+        Set-PreflightCsv -Row 'Jean;Dupont;RH1;', 'Anna;Smith;RH2;', 'Marie;Dupont;RH3;'
+
+        $output = @(New-CustomADUser -ConfigPath $script:PfConfigPath -CsvPath $script:PfCsvPath 2>&1)
+
+        $errors = @($output | Where-Object { $_ -is [System.Management.Automation.ErrorRecord] })
+        @($errors.FullyQualifiedErrorId) | Should -Be @('IdentityCollision,New-CustomADUser', 'IdentityCollision,New-CustomADUser')
+        $errors[0].Exception.Message | Should -Be ("AD account 'dupont' (CSV line 2, Role: Default) is also the identity of CSV line 4 (Role: Default), " +
+            'with a different or missing HR key: none of these rows is processed. Check for namesakes.')
+        $errors | ForEach-Object { $_.Exception.Message | Should -Not -BeLike '*RH*' }
+        @($output | Where-Object { $_ -isnot [System.Management.Automation.ErrorRecord] } | ForEach-Object { $_.SamAccountName }) | Should -Be @('smith')
+        Should -Invoke 'New-ADUser' -Times 1 -Exactly
+        Should -Invoke 'Get-ADUser' -Times 1 -Exactly
+    }
+
+    It 'Stops namesakes under -WhatIf too' {
+        Set-PreflightCsv -Row 'Jean;Dupont;RH1;', 'Marie;Dupont;RH3;'
+
+        $output = @(New-CustomADUser -ConfigPath $script:PfConfigPath -CsvPath $script:PfCsvPath -WhatIf 2>&1)
+
+        @($output | Where-Object { $_ -is [System.Management.Automation.ErrorRecord] }) | Should -HaveCount 2
+        @($output | Where-Object { $_ -isnot [System.Management.Automation.ErrorRecord] }) | Should -HaveCount 0
+    }
+
+    It 'Is not a collision when the EmployeeID is the same (the same person twice)' {
+        Set-PreflightCsv -Row 'Jean;Dupont;RH1;', 'Jean;Dupont;RH1;'
+
+        $output = @(New-CustomADUser -ConfigPath $script:PfConfigPath -CsvPath $script:PfCsvPath 2>&1)
+
+        @($output | Where-Object { $_ -is [System.Management.Automation.ErrorRecord] }) | Should -HaveCount 0
+        Should -Invoke 'New-ADUser' -Times 2 -Exactly
+    }
+
+    It 'Is a collision when a profile has no EmployeeID, but not for one line under two roles' {
+        Set-PreflightCsv -Row 'Jean;Dupont;RH1;Default,Admin0', 'Marie;Dupont;RH3;Admin0'
+
+        $output = @(New-CustomADUser -ConfigPath $script:PfConfigPath -CsvPath $script:PfCsvPath 2>&1)
+
+        $errors = @($output | Where-Object { $_ -is [System.Management.Automation.ErrorRecord] })
+        $errors | Should -HaveCount 3
+        $errors[0].Exception.Message | Should -BeLike "*(CSV line 2, Role: Default) is also the identity of CSV line 3 (Role: Admin0),*"
+        Should -Invoke 'New-ADUser' -Times 0 -Exactly
+    }
+
+    It 'Counts the collisions as Failed in the summary' {
+        $logFolder = Join-Path $TestDrive 'pflogs'
+        $config = (Get-Content $script:PfConfigPath -Raw) -replace '^\{', ('{ "Logging": { "Enabled": true, "Mode": "File", "File": { "Path": "' + ($logFolder -replace '\\', '\\') + '", "FileName": "run.log" } },')
+        $loggedConfig = Join-Path $TestDrive 'preflight-log.json'
+        Set-Content -Path $loggedConfig -Value $config -Encoding UTF8
+        Set-PreflightCsv -Row 'Jean;Dupont;RH1;', 'Marie;Dupont;RH3;'
+
+        $null = New-CustomADUser -ConfigPath $loggedConfig -CsvPath $script:PfCsvPath 2>&1
+
+        Get-Content -Path (Join-Path $logFolder 'run.log') -Raw | Should -BeLike '*Created=0, AlreadyExists=0, Failed=2, WhatIf=0*'
+    }
+}

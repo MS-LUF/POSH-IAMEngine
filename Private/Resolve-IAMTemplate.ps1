@@ -10,8 +10,12 @@ function Resolve-IAMTemplate {
 
         If FieldConstraints declares a MaxLength for a referenced field, the raw field value
         is capped (truncated or rejected, per OnExceed) before any {FieldName:N} slicing is
-        applied — the explicit slicing always operates on the already-capped value.
+        applied - the explicit slicing always operates on the already-capped value.
     #>
+    [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSReviewUnusedParameter', 'Data',
+        Justification = 'Used inside the MatchEvaluator scriptblock passed to Regex.Replace, which the rule does not inspect.')]
+    [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSReviewUnusedParameter', 'FieldConstraints',
+        Justification = 'Used inside the MatchEvaluator scriptblock passed to Regex.Replace, which the rule does not inspect.')]
     param(
         [Parameter(Mandatory)]
         [string]$Template,
@@ -46,7 +50,7 @@ function Resolve-IAMTemplate {
                     $value.Substring($arg1, [Math]::Min($len, $value.Length - $arg1))
                 } else { '' }
             } else {
-                # {Field:N} — first N chars
+                # {Field:N} - first N chars
                 $value = $value.Substring(0, [Math]::Min($arg1, $value.Length))
             }
         }

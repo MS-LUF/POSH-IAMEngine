@@ -4,6 +4,8 @@ BeforeAll {
     . "$PSScriptRoot\..\..\Private\Limit-IAMFieldLength.ps1"
     . "$PSScriptRoot\..\..\Private\Resolve-IAMTemplate.ps1"
     . "$PSScriptRoot\..\..\Private\Invoke-IAMValueRule.ps1"
+    . "$PSScriptRoot\..\..\Private\Find-IAMIdentityCollision.ps1"
+    . "$PSScriptRoot\..\..\Private\Get-IAMADIdentityEntry.ps1"
     . "$PSScriptRoot\..\..\Private\New-IAMRandomPassword.ps1"
     . "$PSScriptRoot\..\..\Private\Resolve-IAMConfigProfiles.ps1"
     . "$PSScriptRoot\..\..\Private\Test-IAMEventLogSourceExists.ps1"
@@ -126,13 +128,13 @@ Describe 'Set-CustomADUser' {
     }
 
     # -----------------------------------------------------------------------
-    Context 'OtherAttributes routing — attribute absent on the account → -Add' {
+    Context 'OtherAttributes routing - attribute absent on the account -> -Add' {
         BeforeAll {
             Mock 'Get-ADUser' {
                 [PSCustomObject]@{
                     SamAccountName      = 'jean.dupont'
-                    telephoneNumber     = $null      # absent → -Add
-                    extensionAttribute1 = $null      # absent → -Add
+                    telephoneNumber     = $null      # absent -> -Add
+                    extensionAttribute1 = $null      # absent -> -Add
                 }
             }
             Mock 'Set-ADUser' {
@@ -163,13 +165,13 @@ Describe 'Set-CustomADUser' {
     }
 
     # -----------------------------------------------------------------------
-    Context 'OtherAttributes routing — attribute present on the account → -Replace' {
+    Context 'OtherAttributes routing - attribute present on the account -> -Replace' {
         BeforeAll {
             Mock 'Get-ADUser' {
                 [PSCustomObject]@{
                     SamAccountName      = 'jean.dupont'
-                    telephoneNumber     = '+33000000000'   # present → -Replace
-                    extensionAttribute1 = 'OLD'            # present → -Replace
+                    telephoneNumber     = '+33000000000'   # present -> -Replace
+                    extensionAttribute1 = 'OLD'            # present -> -Replace
                 }
             }
             Mock 'Set-ADUser' {
@@ -200,13 +202,13 @@ Describe 'Set-CustomADUser' {
     }
 
     # -----------------------------------------------------------------------
-    Context 'OtherAttributes routing — mixed case (some present, some absent)' {
+    Context 'OtherAttributes routing - mixed case (some present, some absent)' {
         BeforeAll {
             Mock 'Get-ADUser' {
                 [PSCustomObject]@{
                     SamAccountName      = 'jean.dupont'
-                    telephoneNumber     = $null            # absent → -Add
-                    extensionAttribute1 = 'OLD'            # present → -Replace
+                    telephoneNumber     = $null            # absent -> -Add
+                    extensionAttribute1 = 'OLD'            # present -> -Replace
                 }
             }
             Mock 'Set-ADUser' {
@@ -378,9 +380,9 @@ Describe 'Set-CustomADUser' {
         BeforeAll {
             $script:RolesConfigPath = Join-Path $TestDrive 'roles-config.json'
             # Multi-profile config:
-            #   Default — template n-{Prenom}.{Nom}
-            #   Admin0  — template a0-{Prenom}.{Nom}, OtherAttributes.telephoneNumber
-            #   Admin1  — template a1-{Prenom}.{Nom}
+            #   Default - template n-{Prenom}.{Nom}
+            #   Admin0  - template a0-{Prenom}.{Nom}, OtherAttributes.telephoneNumber
+            #   Admin1  - template a1-{Prenom}.{Nom}
             @'
 {
   "Default": {
@@ -423,7 +425,7 @@ Describe 'Set-CustomADUser' {
 '@ | Set-Content $script:RolesConfigPath -Encoding UTF8
         }
 
-        Context 'Single role — uses the specified profile' {
+        Context 'Single role - uses the specified profile' {
             BeforeAll {
                 "Prenom;Nom;Roles`nJean;Dupont;Admin0" |
                     Set-Content (Join-Path $TestDrive 'roles-single.csv') -Encoding UTF8
@@ -460,7 +462,7 @@ Describe 'Set-CustomADUser' {
             }
         }
 
-        Context 'Multiple roles — one account updated per role' {
+        Context 'Multiple roles - one account updated per role' {
             BeforeAll {
                 "Prenom;Nom;Roles`nJean;Dupont;Admin0,Admin1" |
                     Set-Content (Join-Path $TestDrive 'roles-multi.csv') -Encoding UTF8
@@ -485,7 +487,7 @@ Describe 'Set-CustomADUser' {
             }
         }
 
-        Context 'Empty Roles column — uses the Default profile' {
+        Context 'Empty Roles column - uses the Default profile' {
             BeforeAll {
                 "Prenom;Nom;Roles`nJean;Dupont;" |
                     Set-Content (Join-Path $TestDrive 'roles-empty.csv') -Encoding UTF8
@@ -504,7 +506,7 @@ Describe 'Set-CustomADUser' {
             }
         }
 
-        Context 'Roles column absent from the CSV — uses the Default profile' {
+        Context 'Roles column absent from the CSV - uses the Default profile' {
             BeforeAll {
                 "Prenom;Nom`nJean;Dupont" |
                     Set-Content (Join-Path $TestDrive 'roles-no-col.csv') -Encoding UTF8
@@ -523,7 +525,7 @@ Describe 'Set-CustomADUser' {
             }
         }
 
-        Context 'Unknown role — non-terminating error, row skipped' {
+        Context 'Unknown role - non-terminating error, row skipped' {
             BeforeAll {
                 "Prenom;Nom;Roles`nJean;Dupont;RoleInconnu" |
                     Set-Content (Join-Path $TestDrive 'roles-unknown.csv') -Encoding UTF8
@@ -842,7 +844,7 @@ Describe 'Set-CustomADUser' {
               }
           }
 
-          Context 'add mode — Get-ADGroupMember for verification' {
+          Context 'add mode - Get-ADGroupMember for verification' {
               BeforeAll {
                   Mock 'Get-ADUser' { [PSCustomObject]@{ SamAccountName = 'jean.dupont' } }
                   Mock 'Set-ADUser' { [PSCustomObject]@{ SamAccountName = $Identity; ObjectClass = 'user' } }
@@ -878,7 +880,7 @@ Describe 'Set-CustomADUser' {
               }
           }
 
-          Context 'add mode — already a member, Add-ADGroupMember not called' {
+          Context 'add mode - already a member, Add-ADGroupMember not called' {
               BeforeAll {
                   Mock 'Get-ADUser' { [PSCustomObject]@{ SamAccountName = 'jean.dupont' } }
                   Mock 'Set-ADUser' { [PSCustomObject]@{ SamAccountName = $Identity; ObjectClass = 'user' } }
@@ -901,7 +903,7 @@ Describe 'Set-CustomADUser' {
               }
           }
 
-          Context 'replace mode — Remove + Add' {
+          Context 'replace mode - Remove + Add' {
               BeforeAll {
                   $replCfg = Join-Path $TestDrive 'grp-replace.json'
                   @'
@@ -987,7 +989,7 @@ Describe 'Set-CustomADUser' {
               }
           }
 
-          Context 'replace mode — no current membership' {
+          Context 'replace mode - no current membership' {
               BeforeAll {
                   $replCfg = Join-Path $TestDrive 'grp-replace-empty.json'
                   @'
@@ -1039,7 +1041,7 @@ Describe 'Set-CustomADUser' {
               }
           }
 
-          Context 'WhatIf mode — no AD group call' {
+          Context 'WhatIf mode - no AD group call' {
               BeforeAll {
                   Mock 'Get-ADUser' { [PSCustomObject]@{ SamAccountName = 'jean.dupont' } }
                   Mock 'Set-ADUser' {}
@@ -1061,9 +1063,23 @@ Describe 'Set-CustomADUser' {
                       -WhatIf -InformationAction SilentlyContinue | Out-Null
                   Should -Invoke 'Get-ADGroupMember' -Times 0
               }
+
+              It 'Shows a group value rule that fails as unresolved in the WhatIf preview' {
+                  $cfg = Get-Content $script:GrpAddConfigPath -Raw | ConvertFrom-Json
+                  $cfg.ActiveDirectory.ADGroupMember.Membership += [PSCustomObject]@{ ValueRule = [PSCustomObject]@{ Type = 'Field' } }
+                  $badCfg = Join-Path $TestDrive 'grp-whatif-unresolved.json'
+                  $cfg | ConvertTo-Json -Depth 10 | Set-Content $badCfg -Encoding UTF8
+
+                  Set-CustomADUser -ConfigPath $badCfg -CsvPath (Join-Path $TestDrive 'grp-users.csv') `
+                      -WhatIf -InformationAction SilentlyContinue -InformationVariable iv | Out-Null
+
+                  $preview = ($iv | ForEach-Object { "$($_.MessageData)" }) -join "`n"
+                  $preview | Should -Match 'ADGroupMember \(add\): GRP-TEST-1, GRP-TEST-2, <unresolved: .*Field'
+                  Should -Invoke 'Add-ADGroupMember' -Times 0
+              }
           }
 
-          Context 'Remove-ADGroupMember error — non-terminating' {
+          Context 'Remove-ADGroupMember error - non-terminating' {
               BeforeAll {
                   $replCfg = Join-Path $TestDrive 'grp-replace-err.json'
                   @'
@@ -1123,3 +1139,49 @@ Describe 'Set-CustomADUser' {
               }
           }
       }
+
+Describe 'Set-CustomADUser - batch pre-flight' {
+    BeforeAll {
+        # SamAccountName is the last name only, so two Duponts are namesakes; EmployeeID is the HR key.
+        $script:PfConfigPath = Join-Path $TestDrive 'preflight.json'
+        $script:PfCsvPath    = Join-Path $TestDrive 'preflight.csv'
+        @'
+{
+  "ActiveDirectory": {
+    "Parameters": {
+      "SamAccountName": { "Enabled": true, "ValueRule": { "Type": "Template", "Template": "{Nom}", "Transforms": ["ToLower"] } },
+      "GivenName":      { "Enabled": true, "ValueRule": { "Type": "Field", "Field": "Prenom", "Transforms": [] } },
+      "EmployeeID":     { "Enabled": true, "ValueRule": { "Type": "Field", "Field": "IdentifiantRH", "Transforms": [] } }
+    }
+  }
+}
+'@ | Set-Content $script:PfConfigPath -Encoding UTF8
+
+        Mock 'Get-ADUser' { [PSCustomObject]@{ SamAccountName = 'someone' } }
+        Mock 'Set-ADUser' { [PSCustomObject]@{ SamAccountName = 'someone'; ObjectClass = 'user' } }
+    }
+
+    It 'Updates neither namesake, under -WhatIf too, and updates the other rows' -ForEach @(
+        @{ WhatIf = $false }
+        @{ WhatIf = $true }
+    ) {
+        Set-Content -Path $script:PfCsvPath -Value 'Prenom;Nom;IdentifiantRH', 'Jean;Dupont;RH1', 'Anna;Smith;RH2', 'Marie;Dupont;RH3' -Encoding UTF8
+
+        $output = @(Set-CustomADUser -ConfigPath $script:PfConfigPath -CsvPath $script:PfCsvPath -WhatIf:$WhatIf 2>&1)
+
+        $errors = @($output | Where-Object { $_ -is [System.Management.Automation.ErrorRecord] })
+        @($errors.FullyQualifiedErrorId) | Should -Be @('IdentityCollision,Set-CustomADUser', 'IdentityCollision,Set-CustomADUser')
+        $errors[1].Exception.Message | Should -BeLike "AD account 'dupont' (CSV line 4, Role: Default) is also the identity of CSV line 2 (Role: Default),*"
+        @($output | Where-Object { $_ -isnot [System.Management.Automation.ErrorRecord] } | ForEach-Object { $_.SamAccountName }) | Should -Be @('smith')
+        Should -Invoke 'Get-ADUser' -Times 1 -Exactly
+    }
+
+    It 'Is not a collision when the EmployeeID is the same' {
+        Set-Content -Path $script:PfCsvPath -Value 'Prenom;Nom;IdentifiantRH', 'Jean;Dupont;RH1', 'Jean;Dupont;rh1' -Encoding UTF8
+
+        $output = @(Set-CustomADUser -ConfigPath $script:PfConfigPath -CsvPath $script:PfCsvPath 2>&1)
+
+        @($output | Where-Object { $_ -is [System.Management.Automation.ErrorRecord] }) | Should -HaveCount 0
+        Should -Invoke 'Set-ADUser' -Times 2 -Exactly
+    }
+}
